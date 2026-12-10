@@ -78,7 +78,7 @@ window.DATA = {
       lead: 'Un ERP en producción: funcionalidades nuevas, el PHP heredado y la migración del frontend a React. Mi etapa más larga en un entorno profesional.',
       items: ['Implementé funcionalidades y mejoras nuevas en una plataforma ERP en producción.', 'Mantuve y optimicé aplicaciones PHP heredadas, reduciendo deuda técnica con refactorización continua.', 'Participé en la migración del frontend antiguo a React, Next.js y Tailwind CSS.', 'Desarrollé un chat colaborativo en tiempo real dentro del ERP, para que los empleados hablen desde la propia plataforma.', 'Corregí incidencias en producción junto a equipos de otras áreas.', 'Después volví a trabajar con ellos en momentos puntuales: unas semanas de marzo, agosto, la mitad de octubre y noviembre de 2026.'],
       extraTitle: 'Con qué', extra: ['PHP', 'JavaScript', 'jQuery', 'SQL', 'HTML', 'Bootstrap', 'React', 'Next.js', 'Tailwind CSS'] },
-    { y: 'Hoy', t: 'Ahora', where: 'Estudiante y freelance', when: 'Desde marzo de 2026', from: [2026, 3], to: null,
+    { y: 'Hoy', t: 'Ingeniería Informática en la UNIR', short: 'Ingeniería Informática', where: 'Estudiante y freelance', when: 'Desde marzo de 2026', from: [2026, 3], to: null,
       lead: 'Estudio Ingeniería Informática en la UNIR a tiempo completo y hago algún encargo freelance, como la web de Jorge Hache Film.',
       items: [], extraTitle: '', extra: [] }
   ]

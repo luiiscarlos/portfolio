@@ -31,7 +31,7 @@
 .b1-row b{display:block;font-weight:400;font-size:var(--t-sm);white-space:nowrap;margin-bottom:10px}
 .b1-row i{display:block;height:2px;background:var(--ink);transform-origin:left}
 .b1-row.fuzzy i{background:linear-gradient(90deg,transparent,var(--ink) 18%,var(--ink) 82%,transparent)}
-.b1-row.end b{text-align:right}
+.b1-row.end b{display:flex;justify-content:flex-end}
 .b1-chart.focus .b1-row{opacity:.3}
 .b1-chart.focus .b1-row.on{opacity:1}
 .b1-row:focus-visible b{text-decoration:underline;text-underline-offset:4px}
@@ -62,7 +62,7 @@
 .b-pick button[aria-pressed=true]{background:#fff;color:#000}
 .b-pick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:860px){
- .b1-chart{display:block}.b1-yr,.b1-now,.b1-grid{display:none}.b1-row{display:block;width:100%;padding:18px 0}.b1-row b{white-space:normal}.b1-row.end b{text-align:left}
+ .b1-chart{display:block}.b1-yr,.b1-now,.b1-grid{display:none}.b1-row{display:block;width:100%;padding:18px 0}.b1-row b{white-space:normal}.b1-row.end b{display:block}
  .b3-cols{grid-template-columns:1fr;gap:6vh}
 }`;
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -88,7 +88,7 @@
   var s1 = document.createElement('section'); s1.className = 'b-sec b1';
   var years = ''; for (var y = Y0; y <= Y1; y++) years += '<span class="b1-yr it" style="grid-column:' + ((y - Y0) * 12 + 1) + '/span 12">' + (y === now.getFullYear() ? y : y) + '</span>';
   var rows = D.map(function (e, i) {
-    var a = m(R[i][0]), b = m(R[i][1]), c = R[i][2] ? m(R[i][2]) : b, end = MONTHS - a < 6; // si empieza al final, el nombre se alinea a la derecha para no salirse
+    var a = m(R[i][0]), b = m(R[i][1]), c = R[i][2] ? m(R[i][2]) : b, end = MONTHS - a < 12; // si empieza al final, el nombre se alinea a la derecha para no salirse
     // el tercer valor, si lo hay, alarga la barra con un tramo discontinuo: trabajo suelto, sin contrato
     var solid = (b - a + 1) / (c - a + 1) * 100, bar = c > b ? ' style="background:linear-gradient(90deg,var(--ink) 0 ' + solid + '%,transparent ' + solid + '%),repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px)"' : '';
     return '<button type="button" class="b1-row' + (end ? ' end' : '') + '" style="grid-row:' + (i + 2) + ';grid-column:' + (a + 1) + '/' + (c + 2) + '" aria-label="' + e.t + ', ' + e.s + '"><b>' + e.t + '</b><i' + bar + '></i></button>';
@@ -106,7 +106,7 @@
     'y en septiembre, el grado superior en DAM, hasta junio de 2025.',
     '<span class="it">2024</span>, técnico informático en el Hospital General Universitario Reina Sofía, de enero a mayo.',
     '<span class="it">2025</span>, desarrollador de software en Parker Work Systems, hasta febrero de 2026.',
-    '<span class="it">Hoy</span>, estudiante y freelance.'
+    '<span class="it">Hoy</span>, estudiante de Ingeniería Informática en la UNIR y freelance.'
   ];
   s2.innerHTML = H + '<p class="txt">' + P.map(function (t) { return '<button type="button">' + t + '</button>'; }).join(' ') + '</p><div class="b-detail" aria-live="polite"></div>';
   hookDetail(s2, '.txt button', 0);

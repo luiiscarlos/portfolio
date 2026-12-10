@@ -1,0 +1,76 @@
+---
+// Generada desde design-ref/trabajo.html. Mientras siga así, los cambios se hacen aquí.
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabajo · Luis Carlos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/sub.css">
+<style is:inline>
+.w-hero{padding:24vh var(--gut) 10vh;display:flex;justify-content:space-between;align-items:flex-end;gap:4vw;flex-wrap:wrap}
+.w-hero h1{margin:0;font-size:clamp(72px,15vw,260px);line-height:.82;letter-spacing:-.05em;font-weight:400}
+.w-hero p{margin:0;max-width:30ch;font-size:var(--t-m);line-height:1.15;letter-spacing:-.03em}
+/* lista: un proyecto por fila con su miniatura; sin captura, el hueco queda vacío */
+.w-list{list-style:none;margin:0;padding:0 var(--gut);border-top:1px solid var(--line)}
+.w-list li{border-bottom:1px solid var(--line)}
+.w-row{display:grid;grid-template-columns:clamp(140px,16vw,260px) minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr);gap:0 3vw;align-items:center;padding:3vh 0;text-decoration:none;transition:opacity .4s}
+.w-name{font-size:var(--t-l);letter-spacing:-.045em;line-height:1;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.w-name .it{font-size:1.08em}
+.w-meta{font-size:var(--t-sm);color:var(--dim);line-height:1.5}
+.w-meta b{display:block;font-weight:400;color:var(--ink);font-size:var(--t-body)}
+.w-stack{font-size:var(--t-sm);color:var(--dim);line-height:1.5}
+.w-th{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#111}
+.w-th img{width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:grayscale(.4);transform:scale(1.02);transition:filter .6s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.w-row:hover .w-th img,.w-row:focus-visible .w-th img{filter:none;transform:scale(1.08)}
+.w-th.none{background:none}
+.w-list:hover .w-row{opacity:.35}
+.w-list .w-row:hover,.w-list .w-row:focus-visible{opacity:1}
+.w-row:hover .w-name,.w-row:focus-visible .w-name{transform:translateX(.8vw)}
+.w-row:focus-visible{outline:2px solid #fff;outline-offset:6px}
+@media(max-width:860px){
+ .w-row{grid-template-columns:1fr;gap:8px;padding:6vh 0}
+ .w-th{margin-bottom:12px}.w-th.none{display:none}
+ .w-list:hover .w-row{opacity:1}
+}
+</style>
+</head>
+<body>
+<main id="top"></main>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script is:inline src="/js/cube-up.js"></script>
+<script is:inline src="/js/data.js"></script>
+<script is:inline>
+(function () {
+  var S = SUB, D = S.D, g = S.g, esc = S.esc;
+  S.chrome('trabajo');
+  var P = D.projects, main = document.getElementById('top');
+  function name(p) { return p.nIt ? esc(p.n.slice(0, -p.nIt.length)) + '<span class="it">' + esc(p.nIt) + '</span>' : esc(p.n); }
+  main.innerHTML = '<section class="w-hero"><h1>Trabajo</h1><p>Los ' + P.length + ' proyectos: apps, webs y backend, del trabajo en empresa a lo que hago por mi cuenta.</p></section>' +
+    '<ul class="w-list">' + P.map(function (p, k) {
+      var img = p.gallery[0];
+      return '<li><a class="w-row" href="/proyecto?p=' + p.id + '" data-k="' + k + '">' +
+        (img ? '<span class="w-th"><img src="' + img[0] + '" alt="" loading="lazy"></span>' : '<span class="w-th none"></span>') +
+        '<span class="w-name">' + name(p) + '</span>' +
+        '<span class="w-meta"><b>' + esc(p.kind) + '</b>' + esc(p.role) + ', ' + esc(p.status.charAt(0).toLowerCase() + p.status.slice(1)) + '</span>' +
+        '<span class="w-stack">' + p.stack.map(esc).join(', ') + '</span></a></li>';
+    }).join('') + '</ul>';
+
+  if (!S.MOTION) return;
+  var chs = S.split(main.querySelector('.w-hero h1'));
+  document.fonts.ready.then(function () {
+    g.timeline({ defaults: { ease: 'expo.out' } })
+      .from(chs, { yPercent: 100, opacity: 0, filter: 'blur(20px)', duration: 1.5, stagger: 0.05 }, 0.1)
+      .from('.w-hero p', { opacity: 0, y: 20, filter: 'blur(10px)', duration: 1.2 }, 0.6)
+      .from('.w-list li', { opacity: 0, y: 50, filter: 'blur(10px)', duration: 1.2, stagger: 0.07, clearProps: 'filter' }, 0.8);
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -189,7 +189,8 @@
   var PRESETS = {
     home: [['car', -0.24, 0.18, 0.31], ['dragon', 0.21, 0.24, 0.22], ['ball', -0.01, -0.02, 0.11], ['clapper', 0.3, -0.06, 0.16]],
     bio: [['ball', 0.41, 0.36, 0.07], ['car', 0.415, -0.12, 0.13]],
-    trabajo: [['dragon', 0.27, 0.22, 0.17], ['clapper', 0.07, 0.1, 0.12]]
+    trabajo: [['dragon', 0.27, 0.22, 0.17], ['clapper', 0.07, 0.1, 0.12]],
+    contacto: [['dragon', 0.3, 0.3, 0.15], ['ball', 0.3, -0.02, 0.08]]
   };
   var items = (PRESETS[preset] || PRESETS.home).map(function (p) { return { n: p[0], o: MAKE[p[0]](), fx: p[1], fy: p[2], k: p[3] }; });
   canvas.setAttribute('aria-label', 'Cosas que me gustan: ' + items.map(function (it) { return NAMES[it.n]; }).join(', ').replace(/, ([^,]*)$/, ' y $1'));
@@ -270,5 +271,5 @@
     renderer.render(scene, camera);
   }
   frame();
-  window.SITE_OBJECTS = { items: items, renderer: renderer };
+  window.SITE_OBJECTS = { items: items, renderer: renderer, camera: camera, canvas: canvas };
 })();

@@ -33,19 +33,17 @@
 /* lista compacta: una fila por etapa, se despliega para ver el detalle */
 .t-list{list-style:none;margin:6vh 0 0;padding:0;border-top:1px solid var(--line)}
 .t-list>li{border-bottom:1px solid var(--line)}
-.t-list summary,.t-list .t-row{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.1fr) 24px;gap:0 3vw;align-items:baseline;padding:2.6vh 0;list-style:none}
-.t-list summary{cursor:pointer}
-.t-list summary::-webkit-details-marker{display:none}
+.t-list .t-row{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.1fr) 24px;gap:0 3vw;align-items:baseline;padding:2.6vh 0;list-style:none}
 .t-list .y{font-size:var(--t-m);line-height:1}
-.t-list summary b,.t-list .t-row b{font-weight:400;font-size:var(--t-m);letter-spacing:-.035em;line-height:1.1}
+.t-list .t-row b{font-weight:400;font-size:var(--t-m);letter-spacing:-.035em;line-height:1.1}
 .t-list .w{display:block;white-space:normal;color:var(--dim);font-size:var(--t-sm)}
 .t-list .pm{justify-self:end;width:14px;height:14px;position:relative}
 .t-list .pm::before,.t-list .pm::after{content:"";position:absolute;left:0;top:6px;width:14px;height:1.5px;background:var(--ink);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .t-list .pm::after{transform:rotate(90deg)}
-.t-list details[open] .pm::after{transform:rotate(0)}
-.t-list summary:hover b,.t-list summary:focus-visible b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.t-more{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 3vw;padding:0 0 4vh}
-.t-more>div{grid-column:2;max-width:62ch}
+.t-list .open .pm::after{transform:rotate(0)}
+.t-more{overflow:hidden}
+.t-in{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 3vw;padding:0 0 4vh}
+.t-in>div{grid-column:2;max-width:62ch}
 .t-more .lead{margin:0;font-size:var(--t-body)}
 .t-more ul{list-style:none;margin:2vh 0 0;padding:0}
 .t-more li{padding:10px 0;border-top:1px solid var(--line);font-size:var(--t-body);line-height:1.5}
@@ -55,10 +53,10 @@
  .t-scale{display:none}
  .t-about{grid-template-columns:1fr;gap:6vh 0;padding-top:16vh}
  .t-about figure{max-width:60%}
- .t-list summary,.t-list .t-row{grid-template-columns:64px minmax(0,1fr) 24px}
+ .t-list .t-row{grid-template-columns:64px minmax(0,1fr) 24px}
  .t-list .w{grid-column:2;grid-row:2;margin-top:4px}
  .t-list .pm{grid-column:3;grid-row:1}
- .t-more{grid-template-columns:64px minmax(0,1fr)}
+ .t-in{grid-template-columns:64px minmax(0,1fr)}
 }
 </style>
 </head>
@@ -107,15 +105,14 @@
     '<ol class="t-list">' + T.map(function (st, k) {
       var head = '<span class="y it">' + esc(st.y) + '</span><b>' + esc(st.t) + '</b><span class="w">' + esc(st.where) + ', ' + esc(st.when.charAt(0).toLowerCase() + st.when.slice(1)) + '</span>';
       var body = more(st);
-      return '<li id="cap-' + k + '">' + (body ? '<details><summary>' + head + '<i class="pm" aria-hidden="true"></i></summary><div class="t-more"><div>' + body + '</div></div></details>' : '<div class="t-row">' + head + '</div>') + '</li>';
+      return '<li id="cap-' + k + '" class="open"><div class="t-row">' + head + (body ? '<i class="pm" aria-hidden="true"></i>' : '') + '</div>' + (body ? '<div class="t-more"><div class="t-in"><div>' + body + '</div></div></div>' : '') + '</li>';
     }).join('') + '</ol></section>';
 
   // los tramos de la regla llevan a su capítulo
   main.querySelectorAll('.t-seg').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var el = document.getElementById('cap-' + a.dataset.k), d = el.querySelector('details');
-      if (d) d.open = true;
+      var el = document.getElementById('cap-' + a.dataset.k);
       if (S.lenis) S.lenis.scrollTo(el, { duration: 1.6 }); else el.scrollIntoView();
     });
   });
@@ -137,6 +134,18 @@
     .from('.t-seg', { scaleX: 0, duration: 1.2, stagger: 0.15, ease: 'power3.out' }, 0.7)
     .from('.t-seg span', { opacity: 0, duration: 0.6, stagger: 0.15 }, 1.1)
     .from('.t-loose', { scaleX: 0, duration: 1, ease: 'power2.out' }, 1.8);
+  // cada etapa se despliega sola al llegar a la mitad de la pantalla y se recoge si vuelves hacia arriba
+  main.querySelectorAll('.t-list > li').forEach(function (li) {
+    var more = li.querySelector('.t-more'); if (!more) return;
+    var inner = more.querySelector('.t-in > div');
+    li.classList.remove('open'); g.set(more, { height: 0 });
+    function set(on) {
+      li.classList.toggle('open', on);
+      g.to(more, { height: on ? 'auto' : 0, duration: on ? 1 : 0.6, ease: on ? 'expo.out' : 'power2.inOut', overwrite: true, onComplete: function () { ST.refresh(); } });
+      if (on) g.fromTo(inner.children, { opacity: 0, y: 16, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.05, ease: 'expo.out', delay: 0.1 });
+    }
+    ST.create({ trigger: li, start: 'top 60%', onEnter: function () { set(true); }, onLeaveBack: function () { set(false); } });
+  });
   g.from('.t-list > li', { opacity: 0, y: 24, filter: 'blur(8px)', duration: 1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: '.t-list', start: 'top 85%' } });
 })();
 </script>

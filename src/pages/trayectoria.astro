@@ -134,18 +134,29 @@
     .from('.t-seg', { scaleX: 0, duration: 1.2, stagger: 0.15, ease: 'power3.out' }, 0.7)
     .from('.t-seg span', { opacity: 0, duration: 0.6, stagger: 0.15 }, 1.1)
     .from('.t-loose', { scaleX: 0, duration: 1, ease: 'power2.out' }, 1.8);
-  // cada etapa se despliega sola al llegar a la mitad de la pantalla y se recoge si vuelves hacia arriba
+  // cada etapa se despliega sola al llegar a la mitad de la pantalla y se recoge si vuelves hacia arriba.
+  // Se mira la posición real de cada fila en cada scroll (no una calculada al cargar), porque abrir una
+  // etapa mueve las de debajo; abre por encima del 60 % de la pantalla y cierra por debajo del 72 %.
+  var folds = [];
   main.querySelectorAll('.t-list > li').forEach(function (li) {
     var more = li.querySelector('.t-more'); if (!more) return;
     var inner = more.querySelector('.t-in > div');
     li.classList.remove('open'); g.set(more, { height: 0 });
-    function set(on) {
+    folds.push({ li: li, set: function (on) {
       li.classList.toggle('open', on);
-      g.to(more, { height: on ? 'auto' : 0, duration: on ? 1 : 0.6, ease: on ? 'expo.out' : 'power2.inOut', overwrite: true, onComplete: function () { ST.refresh(); } });
+      g.to(more, { height: on ? 'auto' : 0, duration: on ? 1 : 0.6, ease: on ? 'expo.out' : 'power2.inOut', overwrite: true });
       if (on) g.fromTo(inner.children, { opacity: 0, y: 16, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.05, ease: 'expo.out', delay: 0.1 });
-    }
-    ST.create({ trigger: li, start: 'top 60%', onEnter: function () { set(true); }, onLeaveBack: function () { set(false); } });
+    } });
   });
+  function fold() {
+    var h = innerHeight;
+    folds.forEach(function (f) {
+      var top = f.li.getBoundingClientRect().top, on = f.li.classList.contains('open');
+      if (!on && top < h * 0.6) f.set(true);
+      else if (on && top > h * 0.72) f.set(false);
+    });
+  }
+  addEventListener('scroll', fold, { passive: true }); addEventListener('resize', fold); fold();
   g.from('.t-list > li', { opacity: 0, y: 24, filter: 'blur(8px)', duration: 1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: '.t-list', start: 'top 85%' } });
 })();
 </script>

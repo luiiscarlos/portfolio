@@ -1,16 +1,18 @@
-// Inicio: cosas que le gustan a Luis, como objetos 3D sueltos bajo luz de estudio.
+// Cosas que le gustan a Luis, como objetos 3D sueltos bajo luz de estudio.
+// La portada los lleva todos; Bio y Trabajo, dos cada una (data-objs en el contenedor).
 // Todos son diseños propios: un Fórmula 1 genérico, un dragón verde de bloques,
 // un balón de fútbol y una claqueta. Se arrastran con el ratón o el dedo y giran.
 (function () {
-  var hero = document.querySelector('.hb');
+  var hero = document.querySelector('[data-objs]') || document.querySelector('.hb');
   if (!hero || !window.THREE) return;
+  var preset = hero.dataset.objs || 'home';
   var T = THREE;
   var MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var canvas = document.createElement('canvas');
   canvas.className = 'objs';
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'Cosas que me gustan: un Fórmula 1, un dragón verde de bloques, un balón de fútbol y una claqueta de cine');
+  var NAMES = { car: 'un Fórmula 1', dragon: 'un dragón verde de bloques', ball: 'un balón de fútbol', clapper: 'una claqueta de cine' };
   hero.appendChild(canvas);
 
   var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
@@ -183,12 +185,14 @@
   }
 
   // posición en fracción del ancho/alto visible (0,0 es el centro); escala respecto al ancho
-  var items = [
-    { o: car(), fx: -0.24, fy: 0.18, k: 0.31 },
-    { o: dragon(), fx: 0.21, fy: 0.24, k: 0.22 },
-    { o: ball(), fx: -0.01, fy: -0.02, k: 0.11 },
-    { o: clapper(), fx: 0.3, fy: -0.06, k: 0.16 }
-  ];
+  var MAKE = { car: car, dragon: dragon, ball: ball, clapper: clapper };
+  var PRESETS = {
+    home: [['car', -0.24, 0.18, 0.31], ['dragon', 0.21, 0.24, 0.22], ['ball', -0.01, -0.02, 0.11], ['clapper', 0.3, -0.06, 0.16]],
+    bio: [['ball', 0.41, 0.36, 0.07], ['car', 0.415, -0.12, 0.13]],
+    trabajo: [['dragon', 0.27, 0.22, 0.17], ['clapper', 0.07, 0.1, 0.12]]
+  };
+  var items = (PRESETS[preset] || PRESETS.home).map(function (p) { return { n: p[0], o: MAKE[p[0]](), fx: p[1], fy: p[2], k: p[3] }; });
+  canvas.setAttribute('aria-label', 'Cosas que me gustan: ' + items.map(function (it) { return NAMES[it.n]; }).join(', ').replace(/, ([^,]*)$/, ' y $1'));
   items.forEach(function (it, i) {
     var holder = new T.Group(); holder.add(it.o); scene.add(holder);
     it.h = holder; it.base = it.o.rotation.clone(); it.vx = 0; it.vy = 0; it.ph = i * 1.7;
@@ -253,14 +257,16 @@
     items.forEach(function (it, i) {
       var o = it.o;
       o.rotation.y += it.vy; o.rotation.x += it.vx; it.vy *= 0.94; it.vx *= 0.94;
-      if (MOTION) o.rotation.y += dt * (i === 2 ? 0.5 : 0.12);
+      if (MOTION) o.rotation.y += dt * (it.n === 'ball' ? 0.5 : 0.12);
       var bob = MOTION ? Math.sin(t * 0.9 + it.ph) * visH * 0.008 : 0;
       it.h.position.set(it.pos.x, it.pos.y + bob + lift * visH * (0.45 + i * 0.1), MOTION ? Math.sin(t * 0.8 + it.ph) * 0.4 : 0);
     });
-    var c = items[0].o; if (MOTION) c.userData.wheels.forEach(function (w) { w.rotation.z -= dt * 4; });
-    var d = items[1].o.userData.inner; d.userData.wings.forEach(function (w) { w.p.rotation.x = w.sd * (MOTION ? Math.sin(t * 5) * 0.55 : 0.3); });
-    var hg = items[3].o.userData.hinge, cyc = (t % 3.2) / 3.2;
-    hg.rotation.z = MOTION ? (cyc < 0.55 ? 0.32 : cyc < 0.62 ? 0.32 * (1 - (cyc - 0.55) / 0.07) : cyc < 0.8 ? 0 : 0.32 * (cyc - 0.8) / 0.2) : 0.32;
+    items.forEach(function (it) {
+      var u = it.o.userData;
+      if (it.n === 'car' && MOTION) u.wheels.forEach(function (w) { w.rotation.z -= dt * 4; });
+      if (it.n === 'dragon') u.inner.userData.wings.forEach(function (w) { w.p.rotation.x = w.sd * (MOTION ? Math.sin(t * 5) * 0.55 : 0.3); });
+      if (it.n === 'clapper') { var cyc = (t % 3.2) / 3.2; u.hinge.rotation.z = MOTION ? (cyc < 0.55 ? 0.32 : cyc < 0.62 ? 0.32 * (1 - (cyc - 0.55) / 0.07) : cyc < 0.8 ? 0 : 0.32 * (cyc - 0.8) / 0.2) : 0.32; }
+    });
     renderer.render(scene, camera);
   }
   frame();

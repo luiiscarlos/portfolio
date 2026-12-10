@@ -11,7 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/sub.css">
 <style is:inline>
-.w-hero{padding:24vh var(--gut) 10vh;display:flex;justify-content:space-between;align-items:flex-end;gap:4vw;flex-wrap:wrap}
+.w-hero{position:relative;padding:24vh var(--gut) 10vh;display:flex;justify-content:space-between;align-items:flex-end;gap:4vw;flex-wrap:wrap}
+.w-hero>:not(.objs){position:relative;z-index:3}
+.objs{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
 .w-hero h1{margin:0;font-size:clamp(72px,15vw,260px);line-height:.82;letter-spacing:-.05em;font-weight:400}
 .w-hero p{margin:0;max-width:30ch;font-size:var(--t-m);line-height:1.15;letter-spacing:-.03em}
 /* lista: un proyecto por fila con su miniatura; sin captura, el hueco queda vacío */
@@ -43,6 +45,7 @@
 <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script is:inline src="/js/cube-up.js"></script>
 <script is:inline src="/js/data.js"></script>
 <script is:inline>
@@ -51,7 +54,7 @@
   S.chrome('trabajo');
   var P = D.projects, main = document.getElementById('top');
   function name(p) { return p.nIt ? esc(p.n.slice(0, -p.nIt.length)) + '<span class="it">' + esc(p.nIt) + '</span>' : esc(p.n); }
-  main.innerHTML = '<section class="w-hero"><h1>Trabajo</h1><p>Los ' + P.length + ' proyectos: apps, webs y backend, del trabajo en empresa a lo que hago por mi cuenta.</p></section>' +
+  main.innerHTML = '<section class="w-hero" data-objs="trabajo"><h1>Trabajo</h1><p>Los ' + P.length + ' proyectos: apps, webs y backend, del trabajo en empresa a lo que hago por mi cuenta.</p></section>' +
     '<ul class="w-list">' + P.map(function (p, k) {
       var img = p.gallery[0];
       return '<li><a class="w-row" href="/proyecto?p=' + p.id + '" data-k="' + k + '">' +
@@ -72,5 +75,6 @@
 
 })();
 </script>
+<script is:inline src="/js/objects.js"></script>
 </body>
 </html>

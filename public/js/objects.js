@@ -224,14 +224,29 @@
       geo.translate(0, 0, -d / 2); return new T.Mesh(geo, mat);
     }
     var g = new T.Group();
-    var glass = new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.22, envMapIntensity: 2.5, depthWrite: false });
-    var juice = new T.MeshStandardMaterial({ color: 0x7a3304, roughness: 0.22, metalness: 0.45 });
-    var silver = new T.MeshStandardMaterial({ color: 0xd6d7db, roughness: 0.2, metalness: 1 });
+    var glass = new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.12, envMapIntensity: 2.5, depthWrite: false });
+    var juice = new T.MeshStandardMaterial({ color: 0x2a0e01, roughness: 0.25, metalness: 0.3 });
+    var silver = new T.MeshStandardMaterial({ color: 0xeaeaee, roughness: 0.26, metalness: 0.85 });
     var liquid = slab(1.66, 1.9, 0.66, 0.26, juice); liquid.position.y = -0.04; g.add(liquid);
     var bottle = slab(1.8, 2.1, 0.8, 0.3, glass); bottle.renderOrder = 2; g.add(bottle);
-    var collar = new T.Mesh(new T.CylinderGeometry(0.3, 0.3, 0.06, 40), silver); collar.position.y = 1.16; g.add(collar);
-    var cap = new T.Mesh(new T.CylinderGeometry(0.4, 0.4, 0.55, 48), silver); cap.position.y = 1.465; g.add(cap);
-    var top = new T.Mesh(new T.SphereGeometry(0.4, 48, 12, 0, Math.PI * 2, 0, Math.PI / 2), silver); top.scale.y = 0.18; top.position.y = 1.74; g.add(top);
+    // tapón: una bola plateada sostenida por una columna de aros, como una bufanda enrollada
+    [[0.26, 1.19], [0.23, 1.29], [0.2, 1.38], [0.18, 1.46]].forEach(function (r) {
+      var ring = new T.Mesh(new T.TorusGeometry(r[0], 0.055, 16, 48), silver); ring.rotation.x = Math.PI / 2; ring.position.y = r[1]; g.add(ring);
+    });
+    var knob = new T.Mesh(new T.SphereGeometry(0.34, 48, 32), silver); knob.position.y = 1.8; g.add(knob);
+    // etiqueta en el frente: «working with you» en el centro, con «you» grande, y «Luis Carlos» abajo
+    var lc = document.createElement('canvas'); lc.width = 512; lc.height = 600;
+    var lx = lc.getContext('2d'), ltex = new T.CanvasTexture(lc); ltex.encoding = T.sRGBEncoding; ltex.anisotropy = 4;
+    function label() {
+      lx.clearRect(0, 0, 512, 600); lx.fillStyle = '#f3dcae'; lx.textAlign = 'center'; lx.textBaseline = 'alphabetic';
+      lx.font = '500 46px "Inter Tight", Arial, sans-serif'; lx.fillText('working with', 256, 250);
+      lx.font = 'italic 500 150px "Cormorant Garamond", Georgia, serif'; lx.fillText('you', 256, 365);
+      lx.font = '600 30px "Inter Tight", Arial, sans-serif'; lx.fillText('LUIS CARLOS', 256, 560);
+      ltex.needsUpdate = true;
+    }
+    label(); if (document.fonts) document.fonts.ready.then(label);
+    var tag = new T.Mesh(new T.PlaneGeometry(1.6, 1.875), new T.MeshBasicMaterial({ map: ltex, transparent: true, depthWrite: false }));
+    tag.position.set(0, 0, 0.49); tag.renderOrder = 3; g.add(tag);
     g.position.y = -0.3;
     var w = new T.Group(); w.add(g); w.rotation.set(0.12, -0.5, 0.1); w.userData.size = 3.2; return w;
   }

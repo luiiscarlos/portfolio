@@ -68,9 +68,9 @@
     var black = new T.MeshStandardMaterial({ color: 0x080808, roughness: 0.7 });
     var rubber = new T.MeshStandardMaterial({ color: 0x121212, roughness: 0.88 });
     var metal = new T.MeshStandardMaterial({ color: 0xb5b5b5, metalness: 1, roughness: 0.25 });
-    // librea propia: blanco con morado, el color del dragón, y una línea naranja
-    var violet = new T.MeshPhysicalMaterial({ color: 0x5a2db8, metalness: 0.15, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05 });
-    var orange = new T.MeshPhysicalMaterial({ color: 0xff6a1f, metalness: 0.1, roughness: 0.3, clearcoat: 1 });
+    // colores al estilo del coche de Senna de 1988: blanco arriba, rojo fluorescente abajo y el 12; sin logotipos ni patrocinadores
+    var red = new T.MeshPhysicalMaterial({ color: 0xff1505, emissive: 0x5a0500, metalness: 0.05, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05 });
+    var trim = new T.MeshPhysicalMaterial({ color: 0xf2f2ef, metalness: 0.1, roughness: 0.3, clearcoat: 1 });
     function ext(pts, depth, bevel, mat, z) {
       var sh = new T.Shape(); pts.forEach(function (q, i) { i ? sh.lineTo(q[0], q[1]) : sh.moveTo(q[0], q[1]); });
       var geo = new T.ExtrudeGeometry(sh, { depth: depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 16 });
@@ -81,32 +81,34 @@
     // monocasco con la cubierta del motor y la toma de aire encima del piloto
     ext([[4.35, 0.32], [4.35, 0.42], [3.2, 0.56], [1.9, 0.74], [0.75, 0.92], [0.2, 0.98], [-0.25, 1.05], [-0.45, 1.5], [-1.0, 1.5], [-1.5, 1.28], [-3.1, 0.9], [-3.55, 0.7], [-3.55, 0.3], [4.35, 0.3]], 0.62, 0.1, paint);
     // franja oscura a lo largo del morro y la cubierta
-    ext([[4.3, 0.44], [3.2, 0.58], [1.9, 0.76], [1.9, 0.7], [3.2, 0.52], [4.3, 0.38]], 0.66, 0.03, violet);
+    ext([[4.3, 0.44], [3.2, 0.58], [1.9, 0.76], [1.9, 0.7], [3.2, 0.52], [4.3, 0.38]], 0.66, 0.03, red);
     box(0.08, 0.32, 0.5, -0.32, 1.3, 0, black); // boca de la toma de aire
+    ext([[4.36, 0.31], [4.36, 0.4], [3.2, 0.5], [1.9, 0.62], [1.0, 0.66], [1.0, 0.31]], 0.7, 0.03, red); // parte baja del morro
     // pontones planos y anchos, con la boca del radiador delante
-    ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, violet);
-    [1, -1].forEach(function (sd) { box(0.06, 0.3, 0.5, 1.12, 0.5, sd * 0.68, black); box(3.0, 0.05, 0.06, -0.8, 0.7, sd * 1.0, orange); });
+    ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, red);
+    [1, -1].forEach(function (sd) { box(0.06, 0.3, 0.5, 1.12, 0.5, sd * 0.68, black); box(3.0, 0.05, 0.06, -0.8, 0.7, sd * 1.0, trim); });
     // fondo plano que asoma por los lados
     box(6.6, 0.05, 2.1, -0.6, 0.27, 0, accent);
     // cabina abierta, parabrisas pequeño, casco y retrovisores
     var hole = new T.Mesh(new T.SphereGeometry(1, 28, 12), black); hole.scale.set(0.62, 0.1, 0.3); hole.position.set(0.25, 0.98, 0); g.add(hole);
     var screen = new T.Mesh(new T.BoxGeometry(0.04, 0.18, 0.5), new T.MeshPhysicalMaterial({ color: 0x9fb4bd, roughness: 0.05, transparent: true, opacity: 0.5 })); screen.position.set(0.82, 1.02, 0); screen.rotation.z = -0.5; g.add(screen);
-    var helmet = new T.Mesh(new T.SphereGeometry(0.25, 32, 24), new T.MeshPhysicalMaterial({ color: 0xf4f4f4, roughness: 0.22, clearcoat: 1 })); helmet.position.set(0.1, 1.2, 0); g.add(helmet);
+    var helmet = new T.Mesh(new T.SphereGeometry(0.25, 32, 24), new T.MeshPhysicalMaterial({ color: 0xf5cf00, roughness: 0.22, clearcoat: 1 })); helmet.position.set(0.1, 1.2, 0); g.add(helmet);
     var visor = new T.Mesh(new T.BoxGeometry(0.1, 0.09, 0.34), black); visor.position.set(0.31, 1.22, 0); g.add(visor);
-    var stripe = new T.Mesh(new T.TorusGeometry(0.252, 0.025, 8, 40, Math.PI), violet); stripe.position.copy(helmet.position); stripe.rotation.y = Math.PI / 2; g.add(stripe);
+    var stripe = new T.Mesh(new T.TorusGeometry(0.252, 0.025, 8, 40, Math.PI), red); stripe.position.copy(helmet.position); stripe.rotation.y = Math.PI / 2; g.add(stripe);
     [1, -1].forEach(function (sd) { box(0.04, 0.04, 0.25, 0.6, 1.0, sd * 0.42, accent); box(0.06, 0.1, 0.16, 0.6, 1.05, sd * 0.56, accent); });
     // alerón delantero de dos planos con derivas
-    box(0.75, 0.05, 3.0, 4.2, 0.2, 0, accent); box(0.4, 0.04, 2.9, 3.95, 0.3, 0, violet, 0.22);
+    box(0.75, 0.05, 3.0, 4.2, 0.2, 0, accent); box(0.4, 0.04, 2.9, 3.95, 0.3, 0, red, 0.22);
     [1, -1].forEach(function (sd) { box(0.85, 0.34, 0.04, 4.18, 0.3, sd * 1.5, accent); });
     // alerón trasero alto, de dos planos, con derivas grandes
-    box(0.75, 0.07, 1.95, -3.85, 1.72, 0, violet, -0.12); box(0.45, 0.06, 1.95, -3.62, 1.5, 0, paint, -0.3);
+    box(0.75, 0.07, 1.95, -3.85, 1.72, 0, red, -0.12); box(0.45, 0.06, 1.95, -3.62, 1.5, 0, paint, -0.3);
     box(0.6, 0.05, 1.7, -3.7, 0.55, 0, accent, -0.15);
-    [1, -1].forEach(function (sd) { box(1.0, 1.35, 0.04, -3.75, 1.2, sd * 0.99, paint); box(1.0, 0.18, 0.045, -3.75, 1.78, sd * 0.99, violet); box(1.0, 0.05, 0.05, -3.75, 1.66, sd * 0.99, orange); });
+    [1, -1].forEach(function (sd) { box(1.0, 1.35, 0.04, -3.75, 1.2, sd * 0.99, red); box(1.0, 0.18, 0.045, -3.75, 1.78, sd * 0.99, red); box(1.0, 0.05, 0.05, -3.75, 1.66, sd * 0.99, trim); });
     box(0.12, 0.9, 0.08, -3.4, 1.05, 0, accent);
     // número
-    var num = tex(256, 256, function (c, W) { c.fillStyle = '#f6f6f6'; c.fillRect(0, 0, W, W); c.fillStyle = '#111'; c.font = '700 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('26', W / 2, W / 2 + 8); });
+    var num = tex(256, 256, function (c, W) { c.fillStyle = '#f6f6f6'; c.fillRect(0, 0, W, W); c.fillStyle = '#111'; c.font = '700 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('12', W / 2, W / 2 + 8); });
     var numMat = new T.MeshStandardMaterial({ map: num, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -2 });
     var dn = new T.Mesh(new T.PlaneGeometry(0.42, 0.42), numMat); dn.position.set(2.7, 0.68, 0); dn.rotation.set(-Math.PI / 2 + 0.15, 0, -Math.PI / 2); g.add(dn);
+    [1, -1].forEach(function (sd) { var sn = new T.Mesh(new T.PlaneGeometry(0.4, 0.4), numMat); sn.position.set(-0.4, 0.52, sd * 1.045); if (sd < 0) sn.rotation.y = Math.PI; g.add(sn); });
     // ruedas lisas: las traseras, más grandes y mucho más anchas
     g.userData.wheels = [];
     [[2.95, 0.55, 0.5, 1.25], [-2.6, 0.66, 0.78, 1.38]].forEach(function (q) {

@@ -33,7 +33,7 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
 <meta name="description" content={description ?? t("meta.description")} />
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="sitemap" href="/sitemap.xml" />
 <link rel="canonical" href={canonical} />
 
 {alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}

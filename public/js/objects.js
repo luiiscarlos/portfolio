@@ -295,10 +295,23 @@
     var ZL = 0.5, slope = (H(ZL + 0.01) - H(ZL - 0.01)) / 0.02;
     var lc = new T.Mesh(new T.PlaneGeometry(0.34, 0.17), new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 }));
     lc.position.set(0, H(ZL) + 0.006, ZL); lc.rotation.x = -Math.PI / 2 - Math.atan(slope); g.add(lc);
-    // patines (gliders) de teflón bajo la base: uno ancho delante y otro detrás, asomando un poco
+    // patines (gliders) de teflón bajo la base: un arco algo mayor que medio círculo bajo la palma,
+    // un aro completo alrededor del sensor y un semicírculo relleno delante
     var skate = new T.MeshStandardMaterial({ color: 0x1c1c1c, roughness: 0.25 });
-    [[-0.66, 0.3, 0.12], [0.62, 0.32, 0.14]].forEach(function (f) {
-      var pad = new T.Mesh(new T.CylinderGeometry(1, 1, 0.025, 32), skate); pad.scale.set(f[1], 1, f[2]); pad.position.set(0, -0.012, f[0]); g.add(pad);
+    function arc(sh, cx, cy, r, a0, a1, back) { var n = 40; for (var q = 0; q <= n; q++) { var an = back ? a1 - (a1 - a0) * q / n : a0 + (a1 - a0) * q / n; var px = cx + r * Math.cos(an), py = cy + r * Math.sin(an); if (q || !sh.started) { if (!sh.started) { sh.moveTo(px, py); sh.started = true; } else sh.lineTo(px, py); } else sh.lineTo(px, py); } }
+    function foot(sh) { var m = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: 0.022, bevelEnabled: false, curveSegments: 24 }), skate); m.rotation.x = Math.PI / 2; m.position.y = 0.0; g.add(m); }
+    var D = Math.PI / 180, rear = new T.Shape();
+    arc(rear, 0, 0.5, 0.38, -12 * D, 192 * D); arc(rear, 0, 0.5, 0.31, -12 * D, 192 * D, true); foot(rear);
+    var ring = new T.Shape(); ring.absarc(0, -0.05, 0.17, 0, Math.PI * 2, false);
+    var hole = new T.Path(); hole.absarc(0, -0.05, 0.12, 0, Math.PI * 2, true); ring.holes.push(hole); foot(ring);
+    var lens = new T.Mesh(new T.CircleGeometry(0.05, 24), new T.MeshStandardMaterial({ color: 0x050505, roughness: 0.2, side: T.DoubleSide }));
+    lens.rotation.x = Math.PI / 2; lens.position.set(0, -0.002, -0.05); g.add(lens);
+    var nose = new T.Shape(); arc(nose, 0, -0.6, 0.3, Math.PI, Math.PI * 2); nose.closePath(); foot(nose);
+    // botones laterales en el lado del pulgar (izquierdo), en la zona hundida
+    var sideMat = new T.MeshStandardMaterial({ color: 0xd2d2d0, roughness: 0.35 });
+    [-0.36, -0.06].forEach(function (zb) {
+      var bt = new T.Mesh(new T.SphereGeometry(1, 24, 16), sideMat);
+      bt.scale.set(0.03, 0.045, 0.13); bt.position.set(-W(zb) * 0.82 - 0.012, H(zb) * 0.62, zb); g.add(bt);
     });
     g.scale.z = 0.84; // un poco más corto de delante a atrás
     g.position.y = -0.2;

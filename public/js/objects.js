@@ -81,11 +81,11 @@
     // monocasco con la cubierta del motor y la toma de aire encima del piloto
     ext([[4.35, 0.32], [4.35, 0.42], [3.2, 0.56], [1.9, 0.74], [0.75, 0.92], [0.2, 0.98], [-0.25, 1.05], [-0.45, 1.5], [-1.0, 1.5], [-1.5, 1.28], [-3.1, 0.9], [-3.55, 0.7], [-3.55, 0.3], [4.35, 0.3]], 0.62, 0.1, paint);
     // franja oscura a lo largo del morro y la cubierta
-    ext([[4.3, 0.44], [3.2, 0.58], [1.9, 0.76], [1.9, 0.7], [3.2, 0.52], [4.3, 0.38]], 0.66, 0.03, red);
+    ext([[4.3, 0.46], [3.2, 0.6], [1.9, 0.78], [1.9, 0.66], [3.2, 0.48], [4.3, 0.36]], 0.68, 0.03, red); // línea roja a lo largo del morro
     box(0.08, 0.32, 0.5, -0.32, 1.3, 0, black); // boca de la toma de aire
-    ext([[4.36, 0.31], [4.36, 0.4], [3.2, 0.5], [1.9, 0.62], [1.0, 0.66], [1.0, 0.31]], 0.7, 0.03, red); // parte baja del morro
     // pontones planos y anchos, con la boca del radiador delante
-    ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, red);
+    ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, paint);
+    ext([[-1.1, 0.29], [-1.1, 0.76], [-2.3, 0.76], [-3.08, 0.5], [-3.08, 0.29]], 1.95, 0.08, red); // parte de atrás de los pontones, en rojo
     [1, -1].forEach(function (sd) { box(0.06, 0.3, 0.5, 1.12, 0.5, sd * 0.68, black); box(3.0, 0.05, 0.06, -0.8, 0.7, sd * 1.0, trim); });
     // fondo plano que asoma por los lados
     box(6.6, 0.05, 2.1, -0.6, 0.27, 0, accent);

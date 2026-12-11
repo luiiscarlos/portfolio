@@ -108,6 +108,19 @@
     var num = tex(256, 256, function (c, W) { c.fillStyle = '#f6f6f6'; c.fillRect(0, 0, W, W); c.fillStyle = '#111'; c.font = '700 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('21', W / 2, W / 2 + 8); });
     var numMat = new T.MeshStandardMaterial({ map: num, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -2 });
     var dn = new T.Mesh(new T.PlaneGeometry(0.42, 0.42), numMat); dn.position.set(2.7, 0.68, 0); dn.rotation.set(-Math.PI / 2 + 0.15, 0, -Math.PI / 2); g.add(dn);
+    // «patrocinadores»: tecnologías que usa, escritas como texto, sin sus logotipos
+    function decal(txt, w, h, color, x, y, z, ry, rx) {
+      var t = tex(512, 128, function (c, W, H) { c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle'; var fs = 96; do { c.font = 'italic 800 ' + fs + 'px Inter Tight, Arial'; fs -= 4; } while (c.measureText(txt).width > W - 16); c.fillText(txt, W / 2, H / 2 + 4); });
+      var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -3 }));
+      m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0); g.add(m);
+    }
+    [1, -1].forEach(function (sd) {
+      var ry = sd < 0 ? Math.PI : 0;
+      decal('SPRING', 1.1, 0.27, '#b8000a', -1.55, 0.98, sd * 0.42, ry);   // lateral de la cubierta del motor
+      decal('REACT', 0.62, 0.16, '#111111', 0.5, 0.52, sd * 1.06, ry);      // parte blanca, delante del número
+      decal('JAVA', 0.8, 0.22, '#ffffff', -3.75, 1.15, sd * 1.015, ry);     // derivas del alerón trasero
+    });
+    decal('DOCKER', 0.75, 0.19, '#111111', 3.55, 0.56, 0, -Math.PI / 2, -Math.PI / 2 + 0.12); // encima del morro
     [1, -1].forEach(function (sd) { var sn = new T.Mesh(new T.PlaneGeometry(0.4, 0.4), numMat); sn.position.set(-0.4, 0.52, sd * 1.045); if (sd < 0) sn.rotation.y = Math.PI; g.add(sn); });
     // ruedas lisas: las traseras, más grandes y mucho más anchas
     g.userData.wheels = [];

@@ -216,14 +216,14 @@
       var h = hash(x, y, z);
       return dy > 0.55 ? C.top : h < 0.06 ? C.light : h > 0.85 ? C.top : C.mid; // solo unas pocas escamas grises
     }
-    // cuerpo: cola larga, tronco, cuello en S y cabeza
+    // cuerpo: cola larga, tronco, cuello y cabeza
     var B = grid();
-    var spine = [[-4.7, -0.5, -0.8], [-4.0, -0.2, -0.45], [-3.1, 0.15, 0.05], [-2.1, 0.38, 0.12], [-1.0, 0.5, 0], [0.1, 0.55, 0], [0.9, 0.62, 0], [1.45, 0.95, 0], [1.8, 1.5, 0], [2.1, 1.95, 0], [2.55, 2.08, 0], [3.05, 1.98, 0], [3.5, 1.86, 0]];
+    var spine = [[-4.7, -0.5, -0.8], [-4.0, -0.2, -0.45], [-3.1, 0.15, 0.05], [-2.1, 0.38, 0.12], [-1.0, 0.5, 0], [0.1, 0.55, 0], [0.9, 0.62, 0], [1.45, 0.8, 0], [1.85, 1.05, 0], [2.2, 1.22, 0], [2.55, 1.28, 0], [3.05, 1.18, 0], [3.5, 1.06, 0]]; // cuello casi recto: la cabeza poco más alta que el lomo
     var R = ramp([[0, 0.06], [0.1, 0.09], [0.28, 0.22], [0.42, 0.46], [0.52, 0.55], [0.6, 0.5], [0.68, 0.3], [0.76, 0.2], [0.83, 0.28], [0.88, 0.28], [0.95, 0.18], [1, 0.08]]);
     // el vientre del cuerpo, negro como el lomo
     function torso(t, dy, x, y, z) { return dy < -0.35 ? C.top : skin(t, dy, x, y, z); }
     var body = limb(B, spine, R, torso, 260);
-    limb(B, [[2.55, 1.85, 0], [2.95, 1.74, 0], [3.35, 1.66, 0]], ramp([[0, 0.17], [1, 0.07]]), function (t, dy) { return dy < 0 ? C.top : C.mid; }, 30); // mandíbula
+    limb(B, [[2.55, 1.05, 0], [2.95, 0.94, 0], [3.35, 0.86, 0]], ramp([[0, 0.17], [1, 0.07]]), function (t, dy) { return dy < 0 ? C.top : C.mid; }, 30); // mandíbula
     // patas con garras
     [[[0.85, 0.42], [1.15, -0.05], [1.0, -0.55], [1.25, -0.7]], [[-1.15, 0.38], [-1.6, -0.08], [-1.25, -0.5], [-0.98, -0.7]]].forEach(function (L) {
       [1, -1].forEach(function (sd) {
@@ -241,7 +241,7 @@
     }
     // cuernos pequeños hacia arriba
     [1, -1].forEach(function (sd) {
-      for (var i = 0; i < 5; i++) B.add(Math.round(2.5 / s) - Math.floor(i / 3), Math.round(2.2 / s) + i, Math.round(sd * 0.15 / s), C.horn); // cortos y hacia arriba
+      for (var i = 0; i < 5; i++) B.add(Math.round(2.5 / s) - Math.floor(i / 3), Math.round(1.4 / s) + i, Math.round(sd * 0.15 / s), C.horn); // cortos y hacia arriba
     });
     function mesh(G, shine) {
       var keys = Object.keys(G.m), cells = [];
@@ -255,7 +255,7 @@
     g.add(mesh(B, 0.35));
     [1, -1].forEach(function (sd) {
       var eye = new T.Mesh(new T.BoxGeometry(s, s, s * 0.6), new T.MeshStandardMaterial({ color: 0xd9a6ff, emissive: 0xa64dff, emissiveIntensity: 1.8 }));
-      eye.position.set(Math.round(2.88 / s) * s, Math.round(2.1 / s) * s, sd * (Math.round(0.2 / s) * s + s * 0.3)); g.add(eye);
+      eye.position.set(Math.round(2.88 / s) * s, Math.round(1.3 / s) * s, sd * (Math.round(0.2 / s) * s + s * 0.3)); g.add(eye);
     });
     // alas: pivote en el hombro; membrana en dos tonos y huesos más oscuros
     g.userData.wings = [];

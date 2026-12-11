@@ -6,10 +6,14 @@ window.shuffleText = function (el) {
   var GL = 'abcdefghijklmnopqrstuvwxyz0123456789#/+';
   if (el._sh || el.children.length || !el.textContent.trim()) return;
   el._sh = 1; var txt = el.textContent, n = 0;
+  // ancho fijo mientras baraja: las letras de relleno miden distinto y movían lo que hay al lado (el cubo)
+  var st = el.style, keep = [st.display, st.width, st.whiteSpace];
+  st.width = el.getBoundingClientRect().width + 'px'; st.whiteSpace = 'nowrap';
+  if (getComputedStyle(el).display === 'inline') st.display = 'inline-block';
   var id = setInterval(function () {
     n++;
     el.textContent = txt.split('').map(function (c, i) { return c === ' ' || i < n / 2 ? c : GL[Math.random() * GL.length | 0]; }).join('');
-    if (n / 2 >= txt.length) { clearInterval(id); el.textContent = txt; el._sh = 0; }
+    if (n / 2 >= txt.length) { clearInterval(id); el.textContent = txt; st.display = keep[0]; st.width = keep[1]; st.whiteSpace = keep[2]; el._sh = 0; }
   }, 26);
 };
 window.cubeUp = function (btn) {

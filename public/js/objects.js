@@ -333,7 +333,7 @@
   // --- mando de videojuegos negro, diseño propio: no copia el de ninguna consola (sin letras ni símbolos en los botones) ---
   function pad() {
     var g = new T.Group();
-    var shell = new T.MeshPhysicalMaterial({ color: 0x060607, roughness: 0.6, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+    var shell = new T.MeshStandardMaterial({ color: 0x08080a, roughness: 0.78, metalness: 0 }); // mate: la luz lila de contra no lo tiñe
     var dark = new T.MeshPhysicalMaterial({ color: 0x34343a, roughness: 0.45, clearcoat: 0.4 });
     var violet = new T.MeshPhysicalMaterial({ color: 0x5a2db8, roughness: 0.35, clearcoat: 0.8 });
     var red = new T.MeshPhysicalMaterial({ color: 0xb8000a, roughness: 0.35, clearcoat: 0.8 });
@@ -355,7 +355,6 @@
     function D(x, y, z) {
       var grip = sstep(-0.25, -1.2, y) * sstep(0.85, 1.55, Math.abs(x));
       var zz = z * (1 + 0.25 * grip) - 0.1 * grip; // empuñaduras poco más gruesas que el cuerpo: tumbado, el mando queda bajo
-      if (z > 0) zz += 0.14 * Math.max(0, 1 - (x / 2.5) * (x / 2.5) - ((y - 0.2) / 1.7) * ((y - 0.2) / 1.7)) * (z / Zf);
       return zz;
     }
     function F(x, y) { return D(x, y, Zf); }
@@ -391,8 +390,8 @@
     [-0.74, 0.74].forEach(function (x) { cyl(0.05, 0.08, x, 0.66, 0.0, dark, 16); }); // botones de menú a los lados del panel
     // cruceta
     var dx = -1.5, dy = 0.3, dzz = F(dx, dy);
-    cyl(0.33, 0.04, dx, dy, -0.005, new T.MeshStandardMaterial({ color: 0x1d1d21, roughness: 0.6 }), 40);
-    [[0.52, 0.17], [0.17, 0.52]].forEach(function (d) { var b = new T.Mesh(new T.BoxGeometry(d[0], d[1], 0.08), dark); b.position.set(dx, dy, dzz + 0.03); g.add(b); });
+    cyl(0.33, 0.04, dx, dy, 0.01, new T.MeshStandardMaterial({ color: 0x1d1d21, roughness: 0.6 }), 40); // asoma entera sobre la cara
+    [[0.52, 0.17], [0.17, 0.52]].forEach(function (d) { var b = new T.Mesh(new T.BoxGeometry(d[0], d[1], 0.08), dark); b.position.set(dx, dy, dzz + 0.06); g.add(b); });
     // cuatro botones: dos oscuros, uno morado y uno rojo
     [[0, 0.29, dark], [0.29, 0, red], [0, -0.29, dark], [-0.29, 0, violet]].forEach(function (b) { cyl(0.12, 0.1, 1.5 + b[0], 0.3 + b[1], 0.02, b[2]); });
     // palancas simétricas abajo, con base hundida y capuchón que se inclina

@@ -24,6 +24,7 @@
   else hero.appendChild(canvas);
 
   var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.localClippingEnabled = true; // el líquido del perfume se recorta por su superficie
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -228,6 +229,23 @@
     var juice = new T.MeshStandardMaterial({ color: 0x2a0e01, roughness: 0.25, metalness: 0.3 });
     var silver = new T.MeshStandardMaterial({ color: 0xeaeaee, roughness: 0.26, metalness: 0.85 });
     var liquid = slab(1.66, 1.9, 0.66, 0.26, juice); liquid.position.y = -0.04; g.add(liquid);
+    // líquido lleno al 62 %: un plano recorta lo de arriba; queda horizontal aunque el frasco gire
+    // y se balancea con un muelle cuando el frasco se acelera de lado (al arrastrarlo o lanzarlo)
+    juice.side = T.DoubleSide;
+    var clip = new T.Plane(new T.Vector3(0, -1, 0), 0); juice.clippingPlanes = [clip];
+    var FILL = (0.62 - 0.5) * 1.9, cNow = new T.Vector3(), cPrev = null, vPrev = 0, tilt = 0, tiltV = 0, sc = new T.Vector3(), nrm = new T.Vector3(), pt = new T.Vector3();
+    function slosh(dt) {
+      liquid.getWorldPosition(cNow); liquid.getWorldScale(sc);
+      if (cPrev && dt > 0) {
+        var v = (cNow.x - cPrev.x) / dt, acc = (v - vPrev) / dt; vPrev = v;
+        var target = Math.max(-0.6, Math.min(0.6, -acc * 0.004));
+        tiltV += ((target - tilt) * 60 - tiltV * 5) * dt; tilt += tiltV * dt;
+      } else cPrev = new T.Vector3();
+      cPrev.copy(cNow);
+      nrm.set(Math.sin(tilt), -Math.cos(tilt), 0);
+      pt.copy(cNow); pt.y += FILL * sc.y;
+      clip.setFromNormalAndCoplanarPoint(nrm, pt);
+    }
     var bottle = slab(1.8, 2.1, 0.8, 0.3, glass); bottle.renderOrder = 2; g.add(bottle);
     // tapón: una bola plateada sostenida por dos aros iguales, rectos
     [[0.22, 1.19], [0.22, 1.3]].forEach(function (r) {
@@ -248,7 +266,7 @@
     var tag = new T.Mesh(new T.PlaneGeometry(1.6, 1.875), new T.MeshBasicMaterial({ map: ltex, transparent: true, depthWrite: false }));
     tag.position.set(0, 0, 0.49); tag.renderOrder = 3; g.add(tag);
     g.position.y = -0.3;
-    var w = new T.Group(); w.add(g); w.rotation.set(0.12, -0.5, 0.1); w.userData.size = 3.2; return w;
+    var w = new T.Group(); w.add(g); w.rotation.set(0.12, -0.5, 0.1); w.userData.size = 3.2; w.userData.slosh = slosh; return w;
   }
 
   // ratón inalámbrico blanco y ergonómico: frontal recto de perfil y redondeado visto desde arriba, lomo alto hacia atrás, laterales algo hundidos,
@@ -812,6 +830,7 @@
       if (it.n === 'car' && MOTION) u.wheels.forEach(function (w) { w.rotation.z -= dt * 4; });
       if (it.n === 'dragon') u.inner.userData.wings.forEach(function (w) { w.p.rotation.x = w.sd * (MOTION ? Math.sin(t * 5) * 0.55 : 0.3); });
       if (it.n === 'pad' && MOTION) u.sticks.forEach(function (st, i) { st.rotation.x = Math.sin(t * 1.3 + i * 2) * 0.25; st.rotation.y = Math.cos(t * 1.1 + i) * 0.25; });
+      if (it.n === 'perfume') u.slosh(dt);
       if (it.n === 'laptop') { if (MOTION) u.tick(dt); else if (!u.done) { u.done = true; u.full(); } }
       if (it.n === 'clapper') { var cyc = (t % 3.2) / 3.2; u.hinge.rotation.z = MOTION ? (cyc < 0.55 ? 0.32 : cyc < 0.62 ? 0.32 * (1 - (cyc - 0.55) / 0.07) : cyc < 0.8 ? 0 : 0.32 * (cyc - 0.8) / 0.2) : 0.32; }
     });

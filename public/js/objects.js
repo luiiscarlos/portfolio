@@ -2119,6 +2119,8 @@
     function grabAt(e) {
       // con el menú del móvil abierto, los toques son para el menú
       if (document.documentElement.classList.contains("mn-open")) return null;
+      // la capa suelta sin pintar deja sus objetos en el centro, invisibles: no se pueden coger (si no, ningún toque hace scroll)
+      if (fl && !visible) return null;
       pick(e);
       var h = ray.intersectObjects(scene.children, true)[0];
       return h && h.object.userData.item;

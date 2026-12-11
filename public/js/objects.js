@@ -239,9 +239,9 @@
       var x0 = Math.round(P.x / s), y0 = Math.round((P.y + r) / s), z0 = Math.round(P.z / s);
       for (var i = 0; i < hgt; i++) B.add(x0 - Math.round(i * 0.5), y0 + i, z0, C.spike);
     }
-    // cuernos hacia atrás y ojos
+    // cuernos pequeños hacia arriba
     [1, -1].forEach(function (sd) {
-      for (var i = 0; i < 9; i++) B.add(Math.round(2.5 / s) - i, Math.round(2.2 / s) + Math.round(i * 0.6 - i * i * 0.04), Math.round(sd * 0.15 / s) + sd * Math.round(i / 4), C.horn);
+      for (var i = 0; i < 5; i++) B.add(Math.round(2.5 / s) - Math.floor(i / 3), Math.round(2.2 / s) + i, Math.round(sd * 0.15 / s), C.horn); // cortos y hacia arriba
     });
     function mesh(G, shine) {
       var keys = Object.keys(G.m), cells = [];
@@ -254,7 +254,7 @@
     }
     g.add(mesh(B, 0.35));
     [1, -1].forEach(function (sd) {
-      var eye = new T.Mesh(new T.BoxGeometry(s, s, s * 0.6), new T.MeshStandardMaterial({ color: 0xe8e8e8, emissive: 0xbdbdbd, emissiveIntensity: 1.2 }));
+      var eye = new T.Mesh(new T.BoxGeometry(s, s, s * 0.6), new T.MeshStandardMaterial({ color: 0xd9a6ff, emissive: 0xa64dff, emissiveIntensity: 1.8 }));
       eye.position.set(Math.round(2.88 / s) * s, Math.round(2.1 / s) * s, sd * (Math.round(0.2 / s) * s + s * 0.3)); g.add(eye);
     });
     // alas: pivote en el hombro; membrana en dos tonos y huesos más oscuros

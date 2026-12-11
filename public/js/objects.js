@@ -66,8 +66,8 @@
     var paint = new T.MeshPhysicalMaterial({ color: 0xf2f2ef, metalness: 0.1, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.05 });
     var accent = new T.MeshPhysicalMaterial({ color: 0x1c1c1c, metalness: 0.2, roughness: 0.35, clearcoat: 0.8 });
     var black = new T.MeshStandardMaterial({ color: 0x080808, roughness: 0.7 });
-    var rubber = new T.MeshStandardMaterial({ color: 0x121212, roughness: 0.88 });
-    var metal = new T.MeshStandardMaterial({ color: 0xb5b5b5, metalness: 1, roughness: 0.25 });
+    var rubber = new T.MeshStandardMaterial({ color: 0x0b0b0c, roughness: 0.95 });
+    var metal = new T.MeshStandardMaterial({ color: 0x4b4b50, metalness: 0.9, roughness: 0.35 }); // llantas oscuras, sin llegar a negro
     // colores al estilo del coche de Senna de 1988: blanco arriba, rojo abajo y el 21; sin logotipos ni patrocinadores
     var red = new T.MeshPhysicalMaterial({ color: 0xb8000a, emissive: 0x1a0000, metalness: 0.05, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.05 });
     var trim = new T.MeshPhysicalMaterial({ color: 0xf2f2ef, metalness: 0.1, roughness: 0.3, clearcoat: 1 });
@@ -91,6 +91,24 @@
     ext([[-1.1, 0.29], [-1.1, 0.76], [-2.3, 0.76], [-3.08, 0.5], [-3.08, 0.29]], 1.95, 0.08, red); // parte de atrás de los pontones, en rojo
     // la cola de la carrocería, también roja, une los dos pontones por detrás: vista desde arriba forma una U
     ext([[-2.3, 0.19], [-2.3, 1.13], [-3.1, 1.0], [-3.62, 0.8], [-3.66, 0.19]], 0.84, 0.03, red);
+    // cubierta del motor: una sola superficie lisa que sube desde los pontones hasta la toma de aire, sin escalones
+    function cover(x, z) {
+      var hs = x > -2.3 ? 0.85 : Math.max(0.3, 0.85 - (-2.3 - x) * 0.45);         // altura de los pontones
+      var P = [[-0.4, 1.17], [-1.5, 1.26], [-3.1, 1.02]], hc = P[2][1];             // altura del centro (lomo del monocasco)
+      for (var i = 1; i < P.length; i++) if (x >= P[i][0]) { var f = (x - P[i - 1][0]) / (P[i][0] - P[i - 1][0]); hc = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f; break; }
+      var u = Math.min(1, Math.max(0, (0.85 - Math.abs(z)) / 0.6)); u = u * u * (3 - 2 * u);
+      return hs + (hc - hs) * u;
+    }
+    (function () {
+      var NX = 70, NZ = 36, pos = [], col = [], idx = [], cW = new T.Color(0xf2f2ef), cR = new T.Color(0xb8000a);
+      for (var a = 0; a <= NX; a++) for (var b = 0; b <= NZ; b++) {
+        var x = -0.4 - a / NX * 2.7, z = -0.85 + b / NZ * 1.7, c = (x < -2.3 || (x < -1.1 && Math.abs(z) > 0.5)) ? cR : cW; // rojo: la U de atrás
+        pos.push(x, cover(x, z), z); col.push(c.r, c.g, c.b);
+        if (a < NX && b < NZ) { var q = a * (NZ + 1) + b; idx.push(q, q + 1, q + NZ + 1, q + 1, q + NZ + 2, q + NZ + 1); }
+      }
+      var geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new T.Float32BufferAttribute(col, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+      g.add(new T.Mesh(geo, new T.MeshPhysicalMaterial({ vertexColors: true, metalness: 0.1, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05, side: T.DoubleSide })));
+    })();
     [1, -1].forEach(function (sd) { box(0.06, 0.3, 0.5, 1.12, 0.5, sd * 0.68, black); box(3.0, 0.05, 0.06, -0.8, 0.7, sd * 1.0, trim); });
     // cabina abierta, parabrisas pequeño, casco y retrovisores
     var hole = new T.Mesh(new T.SphereGeometry(1, 28, 12), black); hole.scale.set(0.62, 0.1, 0.3); hole.position.set(0.25, 0.98, 0); g.add(hole);
@@ -119,7 +137,7 @@
     }
     [1, -1].forEach(function (sd) {
       var ry = sd < 0 ? Math.PI : 0;
-      decal('SPRING', 1.1, 0.27, '#111111', -1.55, 0.98, sd * 0.42, ry);   // lateral de la cubierta del motor
+      decal('SPRING', 0.7, 0.18, '#111111', -0.78, cover(-0.78, 0.55) + 0.012, sd * 0.55, ry, -sd * 0.72); // en la ladera de la cubierta
       decal('REACT', 0.62, 0.16, '#111111', 0.5, 0.52, sd * 1.06, ry);      // parte blanca, delante del número
       decal('JAVA', 0.8, 0.22, '#111111', -3.75, 1.15, sd * 1.015, ry);     // derivas del alerón trasero
       decal('DOCKER', 0.72, 0.18, '#111111', 3.58, 0.3, sd * 1.525, ry);    // derivas del alerón delantero
@@ -185,7 +203,7 @@
   // --- dragón negro y gris de bloques, diseño propio: cuerpo, patas y alas hechos de cubos pequeños ---
   // las formas se definen con curvas y radios y luego se pasan a una rejilla; solo se pintan los cubos de la superficie
   function dragon() {
-    var g = new T.Group(), s = 0.11;
+    var g = new T.Group(), s = 0.14; // bloques algo más grandes
     function hash(x, y, z) { var h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); }
     function grid() { return { m: {}, add: function (x, y, z, c) { this.m[x + ',' + y + ',' + z] = [x, y, z, c]; }, has: function (x, y, z) { return (x + ',' + y + ',' + z) in this.m; } }; }
     // rellena esferas a lo largo de una curva; col(t, dy) decide el tono de cada cubo
@@ -253,9 +271,12 @@
       return im;
     }
     g.add(mesh(B, 0.35));
+    var eyeMat = new T.MeshStandardMaterial({ color: 0x5a1f9e, emissive: 0x3a0f70, emissiveIntensity: 1.2, roughness: 0.4 });
     [1, -1].forEach(function (sd) {
-      var eye = new T.Mesh(new T.BoxGeometry(s * 2.2, s * 1.4, s * 0.8), new T.MeshStandardMaterial({ color: 0x8a2be2, emissive: 0x7a1fe0, emissiveIntensity: 1.3 }));
-      eye.position.set(Math.round(2.88 / s) * s, Math.round(1.3 / s) * s, sd * 0.34); g.add(eye); // asoma fuera de la piel para que se vea
+      var ex = Math.round(2.85 / s), ey = Math.round(1.3 / s), ez = 0;
+      while (B.has(ex, ey, ez + sd)) ez += sd; // el cubo de piel más exterior a esa altura
+      var eye = new T.Mesh(new T.BoxGeometry(s * 0.98, s * 0.98, s * 0.3), eyeMat);
+      eye.position.set(ex * s, ey * s, (ez + sd * 0.62) * s); g.add(eye);
     });
     // alas: pivote en el hombro; membrana en dos tonos y huesos más oscuros
     g.userData.wings = [];
@@ -406,18 +427,29 @@
     draw(0, true);
     // base con teclado y trackpad
     var base = new T.Mesh(new T.BoxGeometry(3.2, 0.12, 2.2), shell); g.add(base);
-    var keys = tex(512, 256, function (c, W, H) {
-      c.fillStyle = '#26262a'; c.fillRect(0, 0, W, H);
-      for (var r = 0; r < 5; r++) for (var k = 0; k < 14; k++) { c.fillStyle = '#0f0f12'; c.fillRect(8 + k * 35.5, 10 + r * 34, 31, 29); }
-      c.fillStyle = '#0f0f12'; c.fillRect(120, 180, 270, 29);
+    // teclado con teclas en relieve y la distribución de un portátil: fila de funciones, tabulador, mayúsculas, espacio y flechas
+    var ROWS = [[0.55, [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]], [1, [1,1,1,1,1,1,1,1,1,1,1,1,1,2]], [1, [1.5,1,1,1,1,1,1,1,1,1,1,1,1,1.5]],
+      [1, [1.75,1,1,1,1,1,1,1,1,1,1,1,2.25]], [1, [2.25,1,1,1,1,1,1,1,1,1,1,2.75]], [1, [1,1,1,1.25,5.5,1.25,1,1,1]]];
+    var U = 2.8 / 15, gap = 0.028, rowD = 0.172, kz = -0.92, list = [];
+    ROWS.forEach(function (row) {
+      var d = rowD * row[0], kx = -1.4;
+      row[1].forEach(function (w) { list.push([kx + w * U / 2, kz + d / 2, w * U - gap, d - gap]); kx += w * U; });
+      kz += d + 0.004;
     });
-    var kb = new T.Mesh(new T.PlaneGeometry(2.8, 1.15), new T.MeshStandardMaterial({ map: keys, roughness: 0.7 })); kb.rotation.x = -Math.PI / 2; kb.position.set(0, 0.062, -0.35); g.add(kb);
-    var pad = new T.Mesh(new T.PlaneGeometry(1.0, 0.6), new T.MeshStandardMaterial({ color: 0x323238, roughness: 0.4 })); pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.062, 0.65); g.add(pad);
+    var keyIm = new T.InstancedMesh(new T.BoxGeometry(1, 0.03, 1), new T.MeshStandardMaterial({ color: 0x101013, roughness: 0.55 }), list.length), ko = new T.Object3D();
+    list.forEach(function (k, i) { ko.position.set(k[0], 0.075, k[1]); ko.scale.set(k[2], 1, k[3]); ko.updateMatrix(); keyIm.setMatrixAt(i, ko.matrix); });
+    g.add(keyIm);
+    var well = new T.Mesh(new T.PlaneGeometry(2.86, 1.2), new T.MeshStandardMaterial({ color: 0x1c1c20, roughness: 0.7 })); well.rotation.x = -Math.PI / 2; well.position.set(0, 0.061, -0.33); g.add(well); // hueco del teclado
+    var pad = new T.Mesh(new T.PlaneGeometry(1.25, 0.68), new T.MeshPhysicalMaterial({ color: 0x252529, metalness: 0.7, roughness: 0.3, clearcoat: 0.4 })); pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.062, 0.66); g.add(pad); // apenas más oscuro que la carcasa
     // tapa con la pantalla, abierta unos 105 grados
     var hinge = new T.Group(); hinge.position.set(0, 0.06, -1.1); hinge.rotation.x = -0.28; g.add(hinge);
     var lid = new T.Mesh(new T.BoxGeometry(3.2, 2.05, 0.08), shell); lid.position.set(0, 1.03, 0); hinge.add(lid);
-    var bezel = new T.Mesh(new T.PlaneGeometry(3.1, 1.95), dark); bezel.position.set(0, 1.03, 0.041); hinge.add(bezel);
-    var scr = new T.Mesh(new T.PlaneGeometry(2.92, 1.83), new T.MeshBasicMaterial({ map: screenTex, toneMapped: false })); scr.position.set(0, 1.04, 0.043); hinge.add(scr);
+    var bezel = new T.Mesh(new T.PlaneGeometry(3.14, 1.99), dark); bezel.position.set(0, 1.03, 0.041); hinge.add(bezel);
+    var scr = new T.Mesh(new T.PlaneGeometry(3.08, 1.925), new T.MeshBasicMaterial({ map: screenTex, toneMapped: false })); scr.position.set(0, 1.03, 0.043); hinge.add(scr); // marco fino
+    // sus iniciales en la parte de atrás de la tapa, como la marca de un portátil
+    var logo = tex(256, 256, function (c, W) { c.fillStyle = '#ffffff'; c.font = '800 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('LC', W / 2, W / 2 + 8); });
+    var lg = new T.Mesh(new T.PlaneGeometry(0.62, 0.62), new T.MeshPhysicalMaterial({ map: logo, color: 0xc9c9d2, metalness: 1, roughness: 0.15, clearcoat: 1, transparent: true }));
+    lg.position.set(0, 1.03, -0.042); lg.rotation.y = Math.PI; hinge.add(lg);
     g.position.y = -0.9;
     var w = new T.Group(); w.add(g); w.rotation.set(0.3, 0.32, 0); w.userData.size = 3.6;
     // escribe un carácter cada 70 ms, espera con el cursor parpadeando y vuelve a empezar

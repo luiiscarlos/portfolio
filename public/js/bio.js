@@ -1,18 +1,32 @@
-// «Trayectoria» en la portada: la escala elegida. Los meses reales de 2021 a hoy en una regla, cada etapa
+// «Trayectoria» en la portada: la escala elegida. Los meses reales de 2019 a hoy en una regla, cada etapa
 // es un tramo de su duración real y debajo se lee el detalle de la que señalas. Datos: window.DATA.stages.
 (function () {
-  var old = document.getElementById('bio');
+  var old = document.getElementById("bio");
   if (!old) return;
-  var g = window.gsap, ST = window.ScrollTrigger;
-  var MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches && g && ST;
+  var g = window.gsap,
+    ST = window.ScrollTrigger;
+  var MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches && g && ST;
 
-  var DATA = window.DATA, U = DATA.ui, now = new Date(), nowYM = [now.getFullYear(), now.getMonth() + 1];
-  function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
-  var D = DATA.stages.map(function (st) { return { y: st.y, t: st.t, s: st.where + ', ' + lc(st.when), d: st.sum || st.lead }; });
+  var DATA = window.DATA,
+    U = DATA.ui,
+    now = new Date(),
+    nowYM = [now.getFullYear(), now.getMonth() + 1];
+  function lc(s) {
+    return s.charAt(0).toLowerCase() + s.slice(1);
+  }
+  var D = DATA.stages.map(function (st) {
+    return { y: st.y, t: st.t, s: st.where + ", " + lc(st.when), d: st.sum || st.lead };
+  });
   // meses de inicio y fin [año, mes]; el tercero, si lo hay, son semanas sueltas
-  var R = DATA.stages.map(function (st) { return st.loose ? [st.from, st.to, st.loose] : [st.from, st.to || nowYM]; });
-  var Y0 = 2021, Y1 = Math.max(2026, now.getFullYear()), MONTHS = (Y1 - Y0 + 1) * 12;
-  function m(ym) { return (ym[0] - Y0) * 12 + ym[1] - 1; }
+  var R = DATA.stages.map(function (st) {
+    return st.loose ? [st.from, st.to, st.loose] : [st.from, st.to || nowYM];
+  });
+  var Y0 = 2019,
+    Y1 = Math.max(2026, now.getFullYear()),
+    MONTHS = (Y1 - Y0 + 1) * 12;
+  function m(ym) {
+    return (ym[0] - Y0) * 12 + ym[1] - 1;
+  }
 
   var css = `
 .b-sec{padding:var(--sec) var(--gut) 0}
@@ -37,41 +51,135 @@
 @media(max-width:860px){
  .b1-chart{display:block}.b1-yr,.b1-now,.b1-grid{display:none}.b1-row{display:block;width:100%;padding:18px 0}.b1-row b{white-space:normal}.b1-row.end b{display:block}
 }`;
-  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  var st = document.createElement("style");
+  st.textContent = css;
+  document.head.appendChild(st);
 
-  var wrap = document.createElement('div'); wrap.id = 'bio';
-  old.removeAttribute('id');
-  old.parentNode.insertBefore(wrap, old); wrap.appendChild(old);
-  var H = '<h2 class="wk-h"><a class="tr-go" href="' + DATA.paths.trayectoria + '">' + U.bio.career + '</a></h2>';
-  function detailHTML(e) { return '<strong>' + e.t + '</strong><span>' + e.s + '</span><p>' + e.d + '</p>'; }
+  var wrap = document.createElement("div");
+  wrap.id = "bio";
+  old.removeAttribute("id");
+  old.parentNode.insertBefore(wrap, old);
+  wrap.appendChild(old);
+  var H =
+    '<h2 class="wk-h"><a class="tr-go" href="' +
+    DATA.paths.trayectoria +
+    '">' +
+    U.bio.career +
+    "</a></h2>";
+  function detailHTML(e) {
+    return "<strong>" + e.t + "</strong><span>" + e.s + "</span><p>" + e.d + "</p>";
+  }
   function hookDetail(sec, sel, def) {
-    var box = sec.querySelector('.b-detail'), items = sec.querySelectorAll(sel), host = items[0].parentNode;
-    function show(i) { box.innerHTML = detailHTML(D[i]); items.forEach(function (b, j) { b.classList.toggle('on', j === i); }); }
+    var box = sec.querySelector(".b-detail"),
+      items = sec.querySelectorAll(sel),
+      host = items[0].parentNode;
+    function show(i) {
+      box.innerHTML = detailHTML(D[i]);
+      items.forEach(function (b, j) {
+        b.classList.toggle("on", j === i);
+      });
+    }
     items.forEach(function (b, i) {
-      b.addEventListener('mouseenter', function () { host.classList.add('focus'); show(i); });
-      b.addEventListener('focus', function () { host.classList.add('focus'); show(i); });
-      b.addEventListener('click', function () { host.classList.add('focus'); show(i); });
+      b.addEventListener("mouseenter", function () {
+        host.classList.add("focus");
+        show(i);
+      });
+      b.addEventListener("focus", function () {
+        host.classList.add("focus");
+        show(i);
+      });
+      b.addEventListener("click", function () {
+        host.classList.add("focus");
+        show(i);
+      });
     });
-    host.addEventListener('mouseleave', function () { host.classList.remove('focus'); });
+    host.addEventListener("mouseleave", function () {
+      host.classList.remove("focus");
+    });
     show(def);
   }
 
   // 1 escala
-  var s1 = document.createElement('section'); s1.className = 'b-sec b1';
-  var years = ''; for (var y = Y0; y <= Y1; y++) years += '<span class="b1-yr it" style="grid-column:' + ((y - Y0) * 12 + 1) + '/span 12">' + (y === now.getFullYear() ? y : y) + '</span>';
+  var s1 = document.createElement("section");
+  s1.className = "b-sec b1";
+  var years = "";
+  for (var y = Y0; y <= Y1; y++)
+    years +=
+      '<span class="b1-yr it" style="grid-column:' +
+      ((y - Y0) * 12 + 1) +
+      '/span 12">' +
+      (y === now.getFullYear() ? y : y) +
+      "</span>";
   var rows = D.map(function (e, i) {
-    var a = m(R[i][0]), b = m(R[i][1]), c = R[i][2] ? m(R[i][2]) : b, end = MONTHS - a < 12; // si empieza al final, el nombre se alinea a la derecha para no salirse
+    var a = m(R[i][0]),
+      b = m(R[i][1]),
+      c = R[i][2] ? m(R[i][2]) : b,
+      end = MONTHS - a < 12; // si empieza al final, el nombre se alinea a la derecha para no salirse
     // el tercer valor, si lo hay, alarga la barra con un tramo discontinuo: trabajo suelto, sin contrato
-    var solid = (b - a + 1) / (c - a + 1) * 100, bar = c > b ? ' style="background:linear-gradient(90deg,var(--ink) 0 ' + solid + '%,transparent ' + solid + '%),repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px)"' : '';
-    return '<button type="button" class="b1-row' + (end ? ' end' : '') + '" style="grid-row:' + (i + 2) + ';grid-column:' + (a + 1) + '/' + (c + 2) + '" aria-label="' + e.t + ', ' + e.s + '"><b>' + e.t + '</b><i' + bar + '></i></button>';
-  }).join('');
-  var grid = ''; for (var k = 1; k < Y1 - Y0 + 1; k++) grid += '<span class="b1-grid" style="left:' + (k * 12 / MONTHS * 100) + '%"></span>';
-  var nowPct = (m([now.getFullYear(), now.getMonth() + 1]) + 1) / MONTHS * 100;
-  s1.innerHTML = H + '<div class="b1-chart">' + grid + years + rows + '<span class="b1-now" style="left:' + nowPct + '%"><span>' + U.bio.today + '</span></span></div><div class="b-detail" aria-live="polite"></div>';
-  hookDetail(s1, '.b1-row', D.length - 1);
+    var solid = ((b - a + 1) / (c - a + 1)) * 100,
+      bar =
+        c > b
+          ? ' style="background:linear-gradient(90deg,var(--ink) 0 ' +
+            solid +
+            "%,transparent " +
+            solid +
+            '%),repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px)"'
+          : "";
+    return (
+      '<button type="button" class="b1-row' +
+      (end ? " end" : "") +
+      '" style="grid-row:' +
+      (i + 2) +
+      ";grid-column:" +
+      (a + 1) +
+      "/" +
+      (c + 2) +
+      '" aria-label="' +
+      e.t +
+      ", " +
+      e.s +
+      '"><b>' +
+      e.t +
+      "</b><i" +
+      bar +
+      "></i></button>"
+    );
+  }).join("");
+  var grid = "";
+  for (var k = 1; k < Y1 - Y0 + 1; k++)
+    grid += '<span class="b1-grid" style="left:' + ((k * 12) / MONTHS) * 100 + '%"></span>';
+  var nowPct = ((m([now.getFullYear(), now.getMonth() + 1]) + 1) / MONTHS) * 100;
+  s1.innerHTML =
+    H +
+    '<div class="b1-chart">' +
+    grid +
+    years +
+    rows +
+    '<span class="b1-now" style="left:' +
+    nowPct +
+    '%"><span>' +
+    U.bio.today +
+    '</span></span></div><div class="b-detail" aria-live="polite"></div>';
+  hookDetail(s1, ".b1-row", D.length - 1);
 
   wrap.appendChild(s1);
-  var spot = old.querySelector('.spot'); if (spot) s1.prepend(spot);
+  var spot = old.querySelector(".spot");
+  if (spot) s1.prepend(spot);
   old.hidden = true;
-  if (MOTION) g.fromTo(s1.querySelectorAll('.b1-row i'), { scaleX: 0 }, { scaleX: 1, ease: 'none', stagger: 0.15, scrollTrigger: { trigger: s1.querySelector('.b1-chart'), start: 'top 80%', end: 'bottom 45%', scrub: 0.6 } });
+  if (MOTION)
+    g.fromTo(
+      s1.querySelectorAll(".b1-row i"),
+      { scaleX: 0 },
+      {
+        scaleX: 1,
+        ease: "none",
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: s1.querySelector(".b1-chart"),
+          start: "top 80%",
+          end: "bottom 45%",
+          scrub: 0.6,
+        },
+      }
+    );
 })();

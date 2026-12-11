@@ -10,7 +10,9 @@ export const PATHS = {
   trabajo: { es: '/es/trabajo/', en: '/en/work/' },
   trayectoria: { es: '/es/trayectoria/', en: '/en/bio/' },
   proyecto: { es: '/es/proyecto/', en: '/en/project/' },
-  contacto: { es: '/es/contacto/', en: '/en/contact/' }
+  contacto: { es: '/es/contacto/', en: '/en/contact/' },
+  privacidad: { es: '/es/privacidad/', en: '/en/privacy/' },
+  legal: { es: '/es/aviso-legal/', en: '/en/legal-notice/' }
 };
 export function path(key, lang) { return PATHS[key][lang]; }
 
@@ -113,7 +115,7 @@ const TEXT = {
         lead: 'Estudio Ingeniería Informática en la UNIR a tiempo completo y hago algún encargo freelance, como la web de Jorge Hache Film.', items: [], extraTitle: '', extra: [] }
     ],
     ui: {
-      title: { home: 'Luis Carlos, desarrollador', trabajo: 'Trabajo · Luis Carlos', trayectoria: 'Bio · Luis Carlos', proyecto: 'Proyecto · Luis Carlos', contacto: 'Contacto · Luis Carlos' },
+      title: { home: 'Luis Carlos, desarrollador', trabajo: 'Trabajo · Luis Carlos', trayectoria: 'Bio · Luis Carlos', proyecto: 'Proyecto · Luis Carlos', contacto: 'Contacto · Luis Carlos', privacidad: 'Privacidad · Luis Carlos', legal: 'Aviso legal · Luis Carlos' },
       description: 'Portfolio de Luis Carlos Caicedo, desarrollador de software: backend, apps y webs desde Murcia.',
       nav: { trabajo: 'Trabajo', trayectoria: 'Bio', contacto: 'Contacto' },
       pagesAria: 'Páginas', sectionsAria: 'Secciones', linksAria: 'Enlaces', langAria: 'Idioma', other: 'English',
@@ -145,6 +147,29 @@ const TEXT = {
         send: 'Enviar', sending: 'Enviando', errMsg: 'Escribe un mensaje, aunque sea corto.', errName: 'Falta tu nombre.', errEmail: 'Ese correo no parece válido.',
         off: 'El formulario aún no está conectado. Escríbeme a ', fail: 'No se ha podido enviar. Prueba otra vez o escríbeme a ',
         sent: 'Enviado, ', reply: '. Te contesto a ', subject: 'Mensaje desde el portfolio'
+      },
+      // páginas legales; los párrafos admiten enlaces (HTML propio, no viene de fuera)
+      legal: {
+        aria: 'Legal', privacy: 'Privacidad', notice: 'Aviso legal', updated: 'Última actualización: diciembre de 2026',
+        formNote: 'Uso tus datos solo para contestarte. ', formLink: 'Política de privacidad',
+        privacidad: { title: 'Política de privacidad', sections: [
+          ['Quién trata tus datos', ['Luis Carlos Caicedo Giraldo, desarrollador en Murcia (España). Para cualquier cosa sobre tus datos, escríbeme a <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.']],
+          ['Qué datos recojo', ['Solo los que escribes en el formulario de contacto: tu nombre, tu correo y el mensaje. Si me escribes directamente por correo, los que vengan en ese correo.']],
+          ['Para qué los uso', ['Para leer tu mensaje y contestarte. No los uso para nada más: no te apunto a ninguna lista ni se los paso a nadie para publicidad.']],
+          ['Base legal', ['Tu consentimiento, que das al enviar el formulario (artículo 6.1.a del RGPD). Puedes retirarlo cuando quieras escribiéndome.']],
+          ['Quién más los recibe', ['El formulario se envía con Web3Forms, un servicio que recibe el mensaje y me lo reenvía por correo. Web3Forms trata esos datos según <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">su política de privacidad</a>.']],
+          ['Cuánto tiempo los guardo', ['Mientras dure la conversación y lo razonable después por si hay que retomarla. Si me pides que los borre, los borro.']],
+          ['Tus derechos', ['Puedes pedirme acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte a él o llevártelos, escribiendo a <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.', 'Si crees que no los he tratado bien, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.']],
+          ['Cookies', ['Esta web no usa cookies ni herramientas de analítica. Sí carga tipografías de Google Fonts y librerías de cdnjs y unpkg, así que esos servicios reciben tu dirección IP al descargarlas, como en cualquier petición a una web.']]
+        ] },
+        legal: { title: 'Aviso legal', sections: [
+          ['Titular', ['Esta web, luisworks.dev, es la web personal de Luis Carlos Caicedo Giraldo, desarrollador en Murcia (España). Contacto: <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.']],
+          ['Para qué sirve', ['Para enseñar mis proyectos y mi trayectoria y para que me puedas escribir. No vende nada ni tiene anuncios.']],
+          ['Propiedad intelectual', ['Los textos, el diseño y el código de esta web son míos, salvo que se diga otra cosa. Las capturas son de proyectos en los que he trabajado.', 'Los nombres de tecnologías y servicios que aparecen (Java, Spring, Astro y demás) son marcas de sus dueños y solo se usan para decir con qué está hecho cada proyecto.']],
+          ['Enlaces a otras webs', ['Hay enlaces a GitHub, LinkedIn y otras webs. No controlo su contenido ni respondo de él.']],
+          ['Responsabilidad', ['Intento que lo que cuento sea correcto y esté al día, pero la web puede tener errores o dejar de estar disponible en algún momento.']],
+          ['Ley aplicable', ['Esta web se rige por la ley española.']]
+        ] }
       }
     }
   },
@@ -216,7 +241,7 @@ const TEXT = {
         lead: 'I study Computer Engineering at UNIR full time and take on the odd freelance job, like the Jorge Hache Film website.', items: [], extraTitle: '', extra: [] }
     ],
     ui: {
-      title: { home: 'Luis Carlos, developer', trabajo: 'Work · Luis Carlos', trayectoria: 'Bio · Luis Carlos', proyecto: 'Project · Luis Carlos', contacto: 'Contact · Luis Carlos' },
+      title: { home: 'Luis Carlos, developer', trabajo: 'Work · Luis Carlos', trayectoria: 'Bio · Luis Carlos', proyecto: 'Project · Luis Carlos', contacto: 'Contact · Luis Carlos', privacidad: 'Privacy · Luis Carlos', legal: 'Legal notice · Luis Carlos' },
       description: 'Portfolio of Luis Carlos Caicedo, software developer: backend, apps and websites from Murcia.',
       nav: { trabajo: 'Work', trayectoria: 'Bio', contacto: 'Contact' },
       pagesAria: 'Pages', sectionsAria: 'Sections', linksAria: 'Links', langAria: 'Language', other: 'Español',
@@ -247,6 +272,28 @@ const TEXT = {
         send: 'Send', sending: 'Sending', errMsg: 'Write a message, even a short one.', errName: 'Your name is missing.', errEmail: 'That email doesn’t look valid.',
         off: 'The form isn’t connected yet. Email me at ', fail: 'It couldn’t be sent. Try again or email me at ',
         sent: 'Sent, ', reply: '. I’ll reply to ', subject: 'Mensaje desde el portfolio (EN)'
+      },
+      legal: {
+        aria: 'Legal', privacy: 'Privacy', notice: 'Legal notice', updated: 'Last updated: December 2026',
+        formNote: 'I only use your details to reply to you. ', formLink: 'Privacy policy',
+        privacidad: { title: 'Privacy policy', sections: [
+          ['Who handles your data', ['Luis Carlos Caicedo Giraldo, a developer in Murcia (Spain). For anything about your data, email me at <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.']],
+          ['What I collect', ['Only what you type into the contact form: your name, your email and your message. If you email me directly, whatever comes in that email.']],
+          ['What I use it for', ['To read your message and reply. Nothing else: I don’t add you to any list or pass your details on to anyone for advertising.']],
+          ['Legal basis', ['Your consent, which you give by sending the form (Article 6(1)(a) GDPR). You can withdraw it at any time by emailing me.']],
+          ['Who else receives it', ['The form is sent through Web3Forms, a service that receives the message and forwards it to my email. Web3Forms handles that data under <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">its own privacy policy</a>.']],
+          ['How long I keep it', ['For as long as the conversation lasts and a reasonable time after, in case we pick it up again. If you ask me to delete it, I will.']],
+          ['Your rights', ['You can ask me to access, correct or delete your data, restrict or object to its use, or take it with you, by emailing <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.', 'If you think I haven’t handled it properly, you can complain to the <a href="https://www.aepd.es" target="_blank" rel="noopener">Spanish Data Protection Agency (AEPD)</a>.']],
+          ['Cookies', ['This site uses no cookies and no analytics. It does load fonts from Google Fonts and libraries from cdnjs and unpkg, so those services receive your IP address when they are downloaded, as with any request to a website.']]
+        ] },
+        legal: { title: 'Legal notice', sections: [
+          ['Owner', ['This site, luisworks.dev, is the personal website of Luis Carlos Caicedo Giraldo, a developer in Murcia (Spain). Contact: <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.']],
+          ['What it is for', ['To show my projects and my career, and so you can get in touch. It sells nothing and has no ads.']],
+          ['Intellectual property', ['The texts, design and code of this site are mine unless stated otherwise. The screenshots are of projects I have worked on.', 'The names of technologies and services that appear (Java, Spring, Astro and so on) are trademarks of their owners and are only used to say what each project is built with.']],
+          ['Links to other sites', ['There are links to GitHub, LinkedIn and other sites. I don’t control their content and am not responsible for it.']],
+          ['Liability', ['I try to keep what I say accurate and up to date, but the site may contain mistakes or be unavailable at times.']],
+          ['Governing law', ['This site is governed by Spanish law.']]
+        ] }
       }
     }
   }

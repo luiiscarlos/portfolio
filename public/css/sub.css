@@ -48,6 +48,7 @@ img{display:block;max-width:100%}
 .ft3 .up:hover .cube,.ft3 .up:focus-visible .cube{animation-duration:1.6s}
 @keyframes cube-spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
 @media(max-width:860px){.ft2{flex-direction:column-reverse}}
-.legal2{display:flex;justify-content:space-between;margin:28px var(--gut) 0;padding:12px 0 14px;border-top:1px solid var(--line);font-size:var(--t-label);font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.legal2{display:flex;justify-content:space-between;margin:28px var(--gut) 0;padding:12px 0 14px;border-top:1px solid var(--line);font-size:var(--t-label);font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.75);flex-wrap:wrap;gap:8px 24px}
+.legal2 nav{display:flex;gap:24px}.legal2 a{color:#fff;text-decoration:none}.legal2 a:hover,.legal2 a:focus-visible{text-decoration:underline}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -198,6 +198,7 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
 .ft .big .it{font-size:1.06em;letter-spacing:-.03em}
 .ft .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:var(--t-label);font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .ft .legal small{font-size:inherit}
+.ft .lg-nav{display:flex;gap:24px}
 .tr-go{text-decoration:none}.tr-go:hover,.tr-go:focus-visible{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:12px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ft .up{position:absolute;z-index:2;right:var(--gut);top:46vh;font-size:var(--t-label);font-weight:600;text-transform:uppercase;color:#fff;text-decoration:none}.ft .up{display:flex;align-items:center;gap:14px}
@@ -281,7 +282,7 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
 <a href={D.linkedin} target="_blank" rel="noopener" data-shuffle>LinkedIn</a>
 <a href="/cv-luis-carlos.pdf" download="Luis-Carlos-Caicedo-CV.pdf" data-shuffle>{U.cv}</a></div>
 </div>
-<div><p class="big"><span>Luis</span> <span class="it">Carlos</span></p><div class="legal"><small>© 2026 Luis Carlos Caicedo Giraldo</small><small>{U.place}</small></div></div>
+<div><p class="big"><span>Luis</span> <span class="it">Carlos</span></p><div class="legal"><small>© 2026 Luis Carlos Caicedo Giraldo</small><nav class="lg-nav" aria-label={U.legal.aria}><a href={D.paths.privacidad}>{U.legal.privacy}</a><a href={D.paths.legal}>{U.legal.notice}</a></nav><small>{U.place}</small></div></div>
 </footer>
 
 </main>

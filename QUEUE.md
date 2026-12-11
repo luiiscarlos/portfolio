@@ -24,6 +24,8 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 
 ## Hechas
 
+- [x] **Páginas de privacidad y aviso legal** (2026-12-11), por el formulario de contacto. En ES y EN (/es/privacidad/, /es/aviso-legal/, /en/privacy/, /en/legal-notice/), enlazadas en el pie de todas las páginas y con una nota bajo el formulario. Textos en src/i18n/site.mjs. Sin NIF ni domicilio completo: no los tenemos.
+
 - [x] **Retoques de los objetos 3D de la portada** (2026-12-11; parte llegó desde la sesión de Jorge Hache Film). Dragón: ojos en su sitio y morado oscuro, bloques más grandes. Portátil: teclas en relieve con distribución real, touchpad apenas más oscuro que la carcasa, marco fino e iniciales «LC» en la tapa. Coche: cubierta del motor lisa desde los pontones hasta la toma de aire, ruedas y llantas más oscuras, parabrisas pequeño y cabina más amplia. Mando rehecho con forma de mando moderno (cuerpo de una pieza, empuñaduras largas, panel táctil).
 
 - [x] **Traducciones ES/EN de todo el sitio** (2026-12-11). Todas las URL llevan el idioma: https://luisworks.dev/es/... y https://luisworks.dev/en/... Slugs en inglés: /en/work, /en/bio, /en/project, /en/contact. La raíz manda a /es/ o /en/ según el navegador. Selector ES/EN en la cabecera. Hecha el 2026-12-11: textos y datos en src/i18n/site.mjs (ES y EN, con autocomprobación de que no falte nada), vistas en src/views y rutas en src/pages/es y src/pages/en. Las direcciones antiguas sin idioma llevan a /es/.

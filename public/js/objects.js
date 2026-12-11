@@ -321,14 +321,14 @@
     sh.bezierCurveTo(1.25, -1.6, 1.05, -0.9, 0.8, -0.62); sh.lineTo(-0.8, -0.62);
     sh.bezierCurveTo(-1.05, -0.9, -1.25, -1.6, -1.7, -1.6); sh.bezierCurveTo(-2.2, -1.6, -2.45, -0.9, -2.35, 0.0);
     sh.bezierCurveTo(-2.3, 0.6, -2.0, 1.0, -1.2, 1.0);
-    var geo = new T.ExtrudeGeometry(sh, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.14, bevelSegments: 8, curveSegments: 40 });
-    geo.translate(0, 0, -0.21); g.add(new T.Mesh(geo, shell));
-    // empuñaduras cilíndricas que bajan y se van hacia atrás, como en un mando de consola de verdad
+    var geo = new T.ExtrudeGeometry(sh, { depth: 0.8, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.14, bevelSegments: 8, curveSegments: 40 });
+    geo.translate(0, 0, -0.59); g.add(new T.Mesh(geo, shell)); // más grueso hacia atrás: la cara delantera sigue en Z
+    // empuñaduras largas y cilíndricas que bajan hacia fuera y hacia atrás, como en un mando moderno
     [1, -1].forEach(function (sd) {
-      var gr = new T.Group(), L = 1.25;
-      var c = new T.Mesh(new T.CylinderGeometry(0.46, 0.36, L, 40), shell); gr.add(c);
-      var cap = new T.Mesh(new T.SphereGeometry(0.36, 32, 16), shell); cap.position.y = -L / 2; gr.add(cap);
-      gr.position.set(sd * 1.68, -1.05, -0.2); gr.rotation.set(-0.55, 0, sd * 0.18); g.add(gr);
+      var gr = new T.Group(), L = 1.9;
+      var c = new T.Mesh(new T.CylinderGeometry(0.56, 0.42, L, 48), shell); c.position.y = -L / 2; gr.add(c);
+      var cap = new T.Mesh(new T.SphereGeometry(0.42, 40, 20), shell); cap.position.y = -L; gr.add(cap);
+      gr.position.set(sd * 1.72, -0.35, -0.2); gr.rotation.set(0.42, 0, sd * 0.24); g.add(gr);
     });
     var Z = 0.37; // cara delantera
     function cyl(r, h, x, y, z, mat, seg) { var m = new T.Mesh(new T.CylinderGeometry(r, r, h, seg || 32), mat); m.rotation.x = Math.PI / 2; m.position.set(x, y, z); g.add(m); return m; }
@@ -436,7 +436,7 @@
   // posición en fracción del ancho/alto visible (0,0 es el centro); escala respecto al ancho
   var MAKE = { car: car, dragon: dragon, ball: ball, clapper: clapper, laptop: laptop, pad: pad };
   var PRESETS = {
-    home: [['car', -0.27, 0.2, 0.27], ['dragon', 0.21, 0.24, 0.25], ['ball', 0.02, 0.2, 0.08], ['pad', 0.3, -0.04, 0.15], ['laptop', -0.06, -0.02, 0.19]],
+    home: [['car', -0.27, 0.2, 0.27], ['dragon', 0.21, 0.24, 0.25], ['ball', 0.02, 0.2, 0.08], ['pad', 0.3, 0.01, 0.15], ['laptop', -0.06, -0.02, 0.19]],
     bio: [['ball', 0.41, 0.36, 0.07], ['car', 0.415, -0.12, 0.13]],
     trabajo: [['laptop', 0.27, 0.2, 0.15], ['pad', 0.07, 0.1, 0.11]],
     contacto: [['dragon', 0.3, 0.3, 0.15], ['ball', 0.3, -0.02, 0.08]]

@@ -210,7 +210,7 @@
       }
     }
     // negro con detalles grises sueltos: algunas escamas, las púas, los huesos de las alas, cuernos y garras
-    var C = { top: [0.07, 0.07, 0.075], mid: [0.12, 0.12, 0.13], light: [0.42, 0.42, 0.44], belly: [0.1, 0.1, 0.11], spike: [0.36, 0.36, 0.38], horn: [0.78, 0.78, 0.78], claw: [0.5, 0.5, 0.52], memb: [0.06, 0.06, 0.065], membL: [0.06, 0.06, 0.065], bone: [0.26, 0.26, 0.28] };
+    var C = { top: [0.07, 0.07, 0.075], mid: [0.12, 0.12, 0.13], light: [0.42, 0.42, 0.44], belly: [0.1, 0.1, 0.11], spike: [0.36, 0.36, 0.38], horn: [0.4, 0.4, 0.42], claw: [0.5, 0.5, 0.52], memb: [0.06, 0.06, 0.065], membL: [0.06, 0.06, 0.065], bone: [0.26, 0.26, 0.28] };
     function skin(t, dy, x, y, z) {
       if (dy < -0.35) return C.belly;
       var h = hash(x, y, z);
@@ -218,16 +218,16 @@
     }
     // cuerpo: cola larga, tronco, cuello y cabeza
     var B = grid();
-    var spine = [[-4.7, -0.5, -0.8], [-4.0, -0.2, -0.45], [-3.1, 0.15, 0.05], [-2.1, 0.38, 0.12], [-1.0, 0.5, 0], [0.1, 0.55, 0], [0.9, 0.62, 0], [1.45, 0.8, 0], [1.85, 1.05, 0], [2.2, 1.22, 0], [2.55, 1.28, 0], [3.05, 1.18, 0], [3.5, 1.06, 0]]; // cuello casi recto: la cabeza poco más alta que el lomo
+    var spine = [[-4.7, 0.12, 0], [-4.0, 0.2, 0], [-3.1, 0.3, 0], [-2.1, 0.42, 0], [-1.0, 0.5, 0], [0.1, 0.55, 0], [0.9, 0.62, 0], [1.45, 0.8, 0], [1.85, 1.05, 0], [2.2, 1.22, 0], [2.55, 1.28, 0], [3.05, 1.18, 0], [3.5, 1.06, 0]]; // cuello casi recto: la cabeza poco más alta que el lomo
     var R = ramp([[0, 0.06], [0.1, 0.09], [0.28, 0.22], [0.42, 0.46], [0.52, 0.55], [0.6, 0.5], [0.68, 0.3], [0.76, 0.2], [0.83, 0.28], [0.88, 0.28], [0.95, 0.18], [1, 0.08]]);
     // el vientre del cuerpo, negro como el lomo
     function torso(t, dy, x, y, z) { return dy < -0.35 ? C.top : skin(t, dy, x, y, z); }
     var body = limb(B, spine, R, torso, 260);
     limb(B, [[2.55, 1.05, 0], [2.95, 0.94, 0], [3.35, 0.86, 0]], ramp([[0, 0.17], [1, 0.07]]), function (t, dy) { return dy < 0 ? C.top : C.mid; }, 30); // mandíbula
     // patas con garras
-    [[[0.85, 0.42], [1.15, -0.05], [1.0, -0.55], [1.25, -0.7]], [[-1.15, 0.38], [-1.6, -0.08], [-1.25, -0.5], [-0.98, -0.7]]].forEach(function (L) {
+    [[[0.85, 0.42], [0.92, -0.05], [0.95, -0.5], [1.12, -0.64]], [[-1.15, 0.38], [-1.25, -0.08], [-1.2, -0.5], [-1.02, -0.64]]].forEach(function (L) {
       [1, -1].forEach(function (sd) {
-        var pts = L.map(function (p, i) { return [p[0], p[1], sd * (0.36 + i * 0.05)]; }), f = pts[pts.length - 1];
+        var pts = L.map(function (p, i) { return [p[0], p[1], sd * 0.38]; }), f = pts[pts.length - 1];
         limb(B, pts, ramp([[0, 0.24], [0.4, 0.14], [0.85, 0.1], [1, 0.09]]), skin, 50);
         [-1, 0, 1].forEach(function (k) { for (var i = 0; i < 3; i++) B.add(Math.round((f[0] + 0.12) / s) + i, Math.round((f[1] - 0.08) / s) - (i > 1 ? 1 : 0), Math.round(f[2] / s) + k * 1, C.claw); });
       });
@@ -241,7 +241,7 @@
     }
     // cuernos pequeños hacia arriba
     [1, -1].forEach(function (sd) {
-      for (var i = 0; i < 5; i++) B.add(Math.round(2.5 / s) - Math.floor(i / 3), Math.round(1.4 / s) + i, Math.round(sd * 0.15 / s), C.horn); // cortos y hacia arriba
+      for (var i = 0; i < 3; i++) B.add(Math.round(2.5 / s), Math.round(1.4 / s) + i, Math.round(sd * 0.15 / s), C.horn); // cortos y hacia arriba
     });
     function mesh(G, shine) {
       var keys = Object.keys(G.m), cells = [];
@@ -254,8 +254,8 @@
     }
     g.add(mesh(B, 0.35));
     [1, -1].forEach(function (sd) {
-      var eye = new T.Mesh(new T.BoxGeometry(s, s, s * 0.6), new T.MeshStandardMaterial({ color: 0xd9a6ff, emissive: 0xa64dff, emissiveIntensity: 1.8 }));
-      eye.position.set(Math.round(2.88 / s) * s, Math.round(1.3 / s) * s, sd * (Math.round(0.2 / s) * s + s * 0.3)); g.add(eye);
+      var eye = new T.Mesh(new T.BoxGeometry(s * 2.2, s * 1.4, s * 0.8), new T.MeshStandardMaterial({ color: 0x8a2be2, emissive: 0x7a1fe0, emissiveIntensity: 1.3 }));
+      eye.position.set(Math.round(2.88 / s) * s, Math.round(1.3 / s) * s, sd * 0.34); g.add(eye); // asoma fuera de la piel para que se vea
     });
     // alas: pivote en el hombro; membrana en dos tonos y huesos más oscuros
     g.userData.wings = [];
@@ -323,6 +323,13 @@
     sh.bezierCurveTo(-2.3, 0.6, -2.0, 1.0, -1.2, 1.0);
     var geo = new T.ExtrudeGeometry(sh, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.14, bevelSegments: 8, curveSegments: 40 });
     geo.translate(0, 0, -0.21); g.add(new T.Mesh(geo, shell));
+    // empuñaduras cilíndricas que bajan y se van hacia atrás, como en un mando de consola de verdad
+    [1, -1].forEach(function (sd) {
+      var gr = new T.Group(), L = 1.25;
+      var c = new T.Mesh(new T.CylinderGeometry(0.46, 0.36, L, 40), shell); gr.add(c);
+      var cap = new T.Mesh(new T.SphereGeometry(0.36, 32, 16), shell); cap.position.y = -L / 2; gr.add(cap);
+      gr.position.set(sd * 1.68, -1.05, -0.2); gr.rotation.set(-0.55, 0, sd * 0.18); g.add(gr);
+    });
     var Z = 0.37; // cara delantera
     function cyl(r, h, x, y, z, mat, seg) { var m = new T.Mesh(new T.CylinderGeometry(r, r, h, seg || 32), mat); m.rotation.x = Math.PI / 2; m.position.set(x, y, z); g.add(m); return m; }
     // cruceta

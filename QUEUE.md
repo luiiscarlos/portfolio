@@ -23,7 +23,11 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 - [ ] **Más objetos para las partículas** a medida que lleguen ideas.
 - [~] **Formulario de contacto con respuesta automática** (2026-12-11). Primero con Web3Forms; luego cambiado a un Worker propio (worker/index.js, POST /api/contacto) que comprueba Turnstile y envía con Resend dos correos HTML sin emojis: uno a hello@luisworks.dev y la respuesta automática a quien escribe (ES/EN). Worker renombrado a «portfolio». Privacidad actualizada (Cloudflare y Resend). Pendiente: que el usuario verifique luisworks.dev en Resend, guarde RESEND_API_KEY y TURNSTILE_SECRET como secretos y se pruebe en producción.
 
+- [~] **Web en móvil** (2026-12-11), en la rama `feat/responsive`. Primero revisar la web en móvil y decir qué falla, sin tocar nada; luego arreglarlo.
+
 ## Hechas
+
+- [x] **Objetos 3D por toda la página en Bio, Trabajo y Contacto** (2026-12-11), como en la portada. objects.js pone los objetos de esos contenedores en la capa fija de encima (z-index 40) en lugar de en una escena dentro del contenedor, así que pasan por encima del contenido y se arrastran por toda la página. Commit en develop, sin subir.
 
 - [x] **Icono y logo nuevos** (2026-12-11). Limón en diagonal con hoja verde (propuestas en https://claude.ai/artifact/VwqF8d4G2Grn6tjFfE7EKF). Es el favicon (public/favicon.svg, enlazado desde todas las vistas con ?v=3) y va junto al nombre en la cabecera, como imagen fija fuera de .hd para que el mix-blend-mode no le cambie los colores. Publicado en main con tag v1.2.0.
 

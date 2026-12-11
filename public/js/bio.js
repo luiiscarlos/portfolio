@@ -1,4 +1,4 @@
-// «Trayectoria» en la portada: la escala elegida. Los meses reales de 2019 a hoy en una regla, cada etapa
+// «Trayectoria» en la portada: la escala elegida. Los meses reales de 2021 a hoy en una regla, cada etapa
 // es un tramo de su duración real y debajo se lee el detalle de la que señalas. Datos: window.DATA.stages.
 (function () {
   var old = document.getElementById("bio");
@@ -21,7 +21,7 @@
   var R = DATA.stages.map(function (st) {
     return st.loose ? [st.from, st.to, st.loose] : [st.from, st.to || nowYM];
   });
-  var Y0 = 2019,
+  var Y0 = 2021,
     Y1 = Math.max(2026, now.getFullYear()),
     MONTHS = (Y1 - Y0 + 1) * 12;
   function m(ym) {

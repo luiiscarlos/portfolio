@@ -27,7 +27,7 @@
 /* los otros cuatro */
 .mo-btn{text-align:center;margin-top:-12vh;padding:0 0 6vh}
 .mo-btn p{margin:0 0 28px;color:var(--dim);font-size:var(--t-body)}
-.mo-btn .mo-a{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:16px;padding:22px 40px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:clamp(22px,2.2vw,32px);letter-spacing:-.03em;transition:background .4s,color .4s}
+.mo-btn .mo-a{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;padding:13px 28px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:clamp(16px,1.35vw,20px);letter-spacing:-.03em;transition:background .4s,color .4s}
 .mo-btn .mo-a span{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15em}
 .mo-btn .mo-a:hover,.mo-btn .mo-a:focus-visible{background:#fff;color:#000}
 @media(max-width:860px){

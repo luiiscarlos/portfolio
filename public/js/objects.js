@@ -1,6 +1,6 @@
 // Cosas que le gustan a Luis, como objetos 3D sueltos bajo luz de estudio.
 // La portada los lleva todos; Bio y Trabajo, dos cada una (data-objs en el contenedor).
-// Todos son diseños propios: un Fórmula 1 genérico de finales de los ochenta, un dragón negro y morado de bloques,
+// Todos son diseños propios: un Fórmula 1 genérico de finales de los ochenta, un dragón negro y gris de bloques,
 // un balón de fútbol, un mando de videojuegos y un portátil con el editor abierto (la claqueta queda apartada). Se arrastran con el ratón o el dedo y giran.
 (function () {
   var hero = document.querySelector('[data-objs]') || document.querySelector('.hb');
@@ -182,7 +182,7 @@
     var g = new T.Group(); g.add(m); g.userData.size = 2.7; return g;
   }
 
-  // --- dragón negro y morado de bloques, diseño propio: cuerpo, patas y alas hechos de cubos pequeños ---
+  // --- dragón negro y gris de bloques, diseño propio: cuerpo, patas y alas hechos de cubos pequeños ---
   // las formas se definen con curvas y radios y luego se pasan a una rejilla; solo se pintan los cubos de la superficie
   function dragon() {
     var g = new T.Group(), s = 0.11;
@@ -209,18 +209,18 @@
         G.add(Math.round((a[0] * u + b[0] * v + c[0] * w) / s), Math.round((a[1] * u + b[1] * v + c[1] * w) / s), Math.round((a[2] * u + b[2] * v + c[2] * w) / s), col);
       }
     }
-    // casi todo negro, con morado en el vientre, las púas, algunas escamas y la membrana de las alas
-    var C = { top: [0.11, 0.1, 0.14], mid: [0.19, 0.16, 0.24], light: [0.3, 0.13, 0.46], belly: [0.36, 0.18, 0.52], spike: [0.5, 0.22, 0.78], horn: [0.78, 0.74, 0.84], claw: [0.55, 0.5, 0.6], memb: [0.14, 0.06, 0.2], membL: [0.22, 0.09, 0.32], bone: [0.12, 0.1, 0.15] };
+    // negro con detalles grises sueltos: algunas escamas, las púas, los huesos de las alas, cuernos y garras
+    var C = { top: [0.07, 0.07, 0.075], mid: [0.12, 0.12, 0.13], light: [0.42, 0.42, 0.44], belly: [0.1, 0.1, 0.11], spike: [0.36, 0.36, 0.38], horn: [0.78, 0.78, 0.78], claw: [0.5, 0.5, 0.52], memb: [0.06, 0.06, 0.065], membL: [0.06, 0.06, 0.065], bone: [0.26, 0.26, 0.28] };
     function skin(t, dy, x, y, z) {
       if (dy < -0.35) return C.belly;
       var h = hash(x, y, z);
-      return dy > 0.55 ? C.top : h < 0.18 ? C.light : h > 0.85 ? C.top : C.mid;
+      return dy > 0.55 ? C.top : h < 0.06 ? C.light : h > 0.85 ? C.top : C.mid; // solo unas pocas escamas grises
     }
     // cuerpo: cola larga, tronco, cuello en S y cabeza
     var B = grid();
     var spine = [[-4.7, -0.5, -0.8], [-4.0, -0.2, -0.45], [-3.1, 0.15, 0.05], [-2.1, 0.38, 0.12], [-1.0, 0.5, 0], [0.1, 0.55, 0], [0.9, 0.62, 0], [1.45, 0.95, 0], [1.8, 1.5, 0], [2.1, 1.95, 0], [2.55, 2.08, 0], [3.05, 1.98, 0], [3.5, 1.86, 0]];
     var R = ramp([[0, 0.06], [0.1, 0.09], [0.28, 0.22], [0.42, 0.46], [0.52, 0.55], [0.6, 0.5], [0.68, 0.3], [0.76, 0.2], [0.83, 0.28], [0.88, 0.28], [0.95, 0.18], [1, 0.08]]);
-    // el vientre del cuerpo, negro; las patas conservan el morado por debajo
+    // el vientre del cuerpo, negro como el lomo
     function torso(t, dy, x, y, z) { return dy < -0.35 ? C.top : skin(t, dy, x, y, z); }
     var body = limb(B, spine, R, torso, 260);
     limb(B, [[2.55, 1.85, 0], [2.95, 1.74, 0], [3.35, 1.66, 0]], ramp([[0, 0.17], [1, 0.07]]), function (t, dy) { return dy < 0 ? C.top : C.mid; }, 30); // mandíbula
@@ -254,7 +254,7 @@
     }
     g.add(mesh(B, 0.35));
     [1, -1].forEach(function (sd) {
-      var eye = new T.Mesh(new T.BoxGeometry(s, s, s * 0.6), new T.MeshStandardMaterial({ color: 0xd9a6ff, emissive: 0xa64dff, emissiveIntensity: 1.8 }));
+      var eye = new T.Mesh(new T.BoxGeometry(s, s, s * 0.6), new T.MeshStandardMaterial({ color: 0xe8e8e8, emissive: 0xbdbdbd, emissiveIntensity: 1.2 }));
       eye.position.set(Math.round(2.88 / s) * s, Math.round(2.1 / s) * s, sd * (Math.round(0.2 / s) * s + s * 0.3)); g.add(eye);
     });
     // alas: pivote en el hombro; membrana en dos tonos y huesos más oscuros
@@ -262,7 +262,7 @@
     [1, -1].forEach(function (sd) {
       var W = grid(), Z = function (p) { return [p[0], p[1], sd * p[2]]; };
       var sh = [0, 0, 0.1], el = [-0.5, 0.95, 1.0], wr = [0.1, 1.5, 2.2], t1 = [-1.4, 0.95, 3.7], t2 = [-2.3, 0.3, 3.0], t3 = [-2.6, -0.1, 1.8], bd = [-1.8, -0.15, 0.3];
-      [[wr, t1, t2], [wr, t2, t3], [wr, t3, bd], [wr, bd, el], [el, bd, sh]].forEach(function (q, i) { tri(W, Z(q[0]), Z(q[1]), Z(q[2]), i % 2 ? C.membL : C.memb); });
+      [[wr, t1, t2], [wr, t2, t3], [wr, t3, bd], [wr, bd, el], [el, bd, sh]].forEach(function (q, i) { tri(W, Z(q[0]), Z(q[1]), Z(q[2]), C.memb); });
       [[sh, el], [el, wr], [wr, t1], [wr, t2], [wr, t3]].forEach(function (b) {
         for (var i = 0; i <= 40; i++) { var u = i / 40, p = Z([b[0][0] + (b[1][0] - b[0][0]) * u, b[0][1] + (b[1][1] - b[0][1]) * u, b[0][2] + (b[1][2] - b[0][2]) * u]); W.add(Math.round(p[0] / s), Math.round(p[1] / s) + 1, Math.round(p[2] / s), C.bone); }
       });

@@ -1469,10 +1469,12 @@ const FEATURED = [byId["hache-film"], byId.nido];
         .st {
           grid-template-columns: 1fr;
         }
+        /* en una columna, la foto antes que el texto */
         .portrait {
+          order: -1;
           width: 86vw;
           justify-self: start;
-          margin-top: 4vh;
+          margin: 0 0 4vh;
         }
         .bar .soc {
           display: none;
@@ -1493,11 +1495,6 @@ const FEATURED = [byId["hache-film"], byId.nido];
           display: inline-flex;
           align-items: center;
           min-height: 44px;
-        }
-        /* la foto antes que el texto */
-        .portrait {
-          order: -1;
-          margin: 0 0 4vh;
         }
         /* pie: el correo, volver arriba y los enlaces arriba del todo; el nombre y lo legal siguen abajo */
         .ft {

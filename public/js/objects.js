@@ -1,6 +1,6 @@
 // Cosas que le gustan a Luis, como objetos 3D sueltos bajo luz de estudio.
 // La portada los lleva todos; Bio y Trabajo, dos cada una (data-objs en el contenedor).
-// Todos son diseños propios: un Fórmula 1 genérico de finales de los ochenta, un dragón verde de bloques,
+// Todos son diseños propios: un Fórmula 1 genérico de finales de los ochenta, un dragón negro y morado de bloques,
 // un balón de fútbol y una claqueta con datos de Luis Carlos. Se arrastran con el ratón o el dedo y giran.
 (function () {
   var hero = document.querySelector('[data-objs]') || document.querySelector('.hb');
@@ -119,8 +119,12 @@
         [0.1, -0.1].forEach(function (dy) { var arm = box(0.05, 0.04, q[3] - w / 2 - 0.25, q[0], r + dy, sd * (0.3 + (q[3] - w / 2 - 0.25) / 2), accent); arm.rotation.y = dy > 0 ? 0.12 : -0.12; });
       });
     });
+    // más corto y compacto: la carrocería se encoge a lo largo y las ruedas se acercan, sin deformarse
+    var bodyG = new T.Group(); bodyG.scale.x = 0.82;
+    g.children.slice().forEach(function (ch) { if (g.userData.wheels.indexOf(ch) >= 0) ch.position.x *= 0.82; else bodyG.add(ch); });
+    g.add(bodyG);
     g.position.y = -0.85;
-    var w = new T.Group(); w.add(g); w.rotation.set(0.38, -0.55, 0.04); w.userData.wheels = g.userData.wheels; w.userData.size = 9.0;
+    var w = new T.Group(); w.add(g); w.rotation.set(0.38, -0.55, 0.04); w.userData.wheels = g.userData.wheels; w.userData.size = 7.8;
     return w;
   }
 
@@ -155,7 +159,7 @@
     var g = new T.Group(); g.add(m); g.userData.size = 2.7; return g;
   }
 
-  // --- dragón verde de bloques, diseño propio: cuerpo, patas y alas hechos de cubos pequeños ---
+  // --- dragón negro y morado de bloques, diseño propio: cuerpo, patas y alas hechos de cubos pequeños ---
   // las formas se definen con curvas y radios y luego se pasan a una rejilla; solo se pintan los cubos de la superficie
   function dragon() {
     var g = new T.Group(), s = 0.11;
@@ -182,7 +186,8 @@
         G.add(Math.round((a[0] * u + b[0] * v + c[0] * w) / s), Math.round((a[1] * u + b[1] * v + c[1] * w) / s), Math.round((a[2] * u + b[2] * v + c[2] * w) / s), col);
       }
     }
-    var C = { top: [0.19, 0.48, 0.26], mid: [0.25, 0.6, 0.31], light: [0.42, 0.72, 0.38], belly: [0.82, 0.86, 0.6], spike: [0.1, 0.28, 0.16], horn: [0.92, 0.88, 0.76], claw: [0.15, 0.15, 0.14], memb: [0.2, 0.52, 0.3], membL: [0.3, 0.62, 0.36], bone: [0.12, 0.33, 0.18] };
+    // casi todo negro, con morado en el vientre, las púas, algunas escamas y la membrana de las alas
+    var C = { top: [0.11, 0.1, 0.14], mid: [0.19, 0.16, 0.24], light: [0.3, 0.13, 0.46], belly: [0.36, 0.18, 0.52], spike: [0.5, 0.22, 0.78], horn: [0.78, 0.74, 0.84], claw: [0.55, 0.5, 0.6], memb: [0.14, 0.06, 0.2], membL: [0.22, 0.09, 0.32], bone: [0.12, 0.1, 0.15] };
     function skin(t, dy, x, y, z) {
       if (dy < -0.35) return C.belly;
       var h = hash(x, y, z);
@@ -217,14 +222,14 @@
       var keys = Object.keys(G.m), cells = [];
       keys.forEach(function (k) { var c = G.m[k], x = c[0], y = c[1], z = c[2];
         if (!(G.has(x + 1, y, z) && G.has(x - 1, y, z) && G.has(x, y + 1, z) && G.has(x, y - 1, z) && G.has(x, y, z + 1) && G.has(x, y, z - 1))) cells.push(c); });
-      var im = new T.InstancedMesh(new T.BoxGeometry(s * 0.96, s * 0.96, s * 0.96), new T.MeshStandardMaterial({ roughness: shine, metalness: 0.02 }), cells.length);
+      var im = new T.InstancedMesh(new T.BoxGeometry(s * 0.96, s * 0.96, s * 0.96), new T.MeshStandardMaterial({ roughness: shine, metalness: 0.15 }), cells.length);
       var o = new T.Object3D(), col = new T.Color();
       cells.forEach(function (c, i) { o.position.set(c[0] * s, c[1] * s, c[2] * s); o.updateMatrix(); im.setMatrixAt(i, o.matrix); col.setRGB(c[3][0], c[3][1], c[3][2]).convertSRGBToLinear(); im.setColorAt(i, col); });
       return im;
     }
-    g.add(mesh(B, 0.55));
+    g.add(mesh(B, 0.35));
     [1, -1].forEach(function (sd) {
-      var eye = new T.Mesh(new T.BoxGeometry(s, s, s * 0.6), new T.MeshStandardMaterial({ color: 0xffd84a, emissive: 0xffb800, emissiveIntensity: 1.4 }));
+      var eye = new T.Mesh(new T.BoxGeometry(s, s, s * 0.6), new T.MeshStandardMaterial({ color: 0xd9a6ff, emissive: 0xa64dff, emissiveIntensity: 1.8 }));
       eye.position.set(Math.round(2.88 / s) * s, Math.round(2.1 / s) * s, sd * (Math.round(0.2 / s) * s + s * 0.3)); g.add(eye);
     });
     // alas: pivote en el hombro; membrana en dos tonos y huesos más oscuros

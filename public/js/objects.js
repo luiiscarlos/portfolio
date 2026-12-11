@@ -764,7 +764,7 @@
       }
       function W(z) {
         var b =
-          0.68 - 0.02 * Math.exp(-Math.pow((z + 0.15) / 0.35, 2)) + 0.08 * clamp((z + 0.15) / 0.6);
+          0.56 - 0.02 * Math.exp(-Math.pow((z + 0.15) / 0.35, 2)) + 0.08 * clamp((z + 0.15) / 0.6);
         if (z < -0.6) b *= Math.pow(Math.max(0, 1 - Math.pow((-0.6 - z) / 0.4, 2.2)), 1 / 2.2); // frontal redondeado visto desde arriba (squircle)
         return z > 0.45 ? b * Math.sqrt(Math.max(0, 1 - Math.pow((z - 0.45) / 0.55, 2))) : b;
       }

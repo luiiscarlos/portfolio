@@ -828,7 +828,7 @@ const TEXT = {
       sitemap: { pages: "Pages", projects: "Projects", links: "Links", home: "Home" },
       other: "Español",
       menu: "Menu",
-      cv: "CV",
+      cv: "Resume",
       up: "Back to top",
       place: "Murcia, Spain",
       loading: "Loading the page",

@@ -76,6 +76,7 @@ const D = site(lang), U = D.ui, C = U.contact;
 <label class="box msg"><span>{C.msg}</span><div class="big"><div class="mirror" aria-hidden="true"><span class="ph">{C.ph}</span></div><textarea name="message" aria-label={C.msg}></textarea></div></label>
 <div class="c-row"><label class="box fld"><span>{C.name}</span><input name="name" autocomplete="name" placeholder={C.namePh}></label><label class="box fld"><span>{C.email}</span><input name="email" type="email" autocomplete="email" placeholder={C.emailPh}></label><button class="pill" type="submit">{C.send}</button></div>
 <input class="hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGq928c9_hKzoV5e" data-theme="dark" data-appearance="interaction-only" data-language={lang}></div>
 <span class="err" aria-live="polite"></span>
 </form>
 <p class="c-note">{U.legal.formNote}<a href={D.paths.privacidad}>{U.legal.formLink}</a></p>
@@ -86,6 +87,7 @@ const D = site(lang), U = D.ui, C = U.contact;
 <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script is:inline src="/js/cube-up.js"></script>
 <script is:inline src="/js/data.js"></script>
 <script is:inline>
@@ -93,28 +95,12 @@ const D = site(lang), U = D.ui, C = U.contact;
   var S = SUB, g = S.g, MOTION = S.MOTION, esc = S.esc, D = S.D, C = S.U.contact;
   S.chrome('contacto');
 
-  // Clave de acceso de Web3Forms (es pública, va en el navegador). Mientras esté vacía, el formulario
-  // no finge enviar: avisa y ofrece el correo.
-  var W3F_KEY = '0db8f04a-5168-470e-983e-a3417ca7b940';
+  // el Worker (worker/index.js) comprueba Turnstile y me envía el mensaje con Resend, más la respuesta automática
   function send(d) {
-    if (!W3F_KEY) return Promise.reject(new Error('sin clave'));
-    return fetch('https://api.web3forms.com/submit', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      // el correo lo leo yo: asunto con el nombre, remitente reconocible y campos con etiqueta en español,
-      // en el orden en que llegan (Web3Forms no deja cambiar el HTML del correo en el plan gratuito)
-      body: JSON.stringify({
-        access_key: W3F_KEY,
-        subject: d.name + ' te ha escrito desde luisworks.dev',
-        from_name: d.name + ' · luisworks.dev',
-        replyto: d.email,
-        'Mensaje': d.message,
-        'Nombre': d.name,
-        'Correo': d.email,
-        'Idioma de la web': document.documentElement.lang === 'en' ? 'Inglés' : 'Español',
-        'Enviado': new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'full', timeStyle: 'short' }),
-        botcheck: d.botcheck
-      })
-    }).then(function (r) { return r.json(); }).then(function (j) { if (!j.success) throw new Error(j.message || 'error'); return j; });
+    d.token = (f.elements['cf-turnstile-response'] || {}).value || '';
+    d.lang = document.documentElement.lang;
+    return fetch('/api/contacto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); });
   }
 
   var f = document.querySelector('.fc'), err = f.querySelector('.err'), ta = f.message, mir = f.querySelector('.mirror'), big = f.querySelector('.big'), box = f.querySelector('.msg');
@@ -161,7 +147,8 @@ const D = site(lang), U = D.ui, C = U.contact;
       if (MOTION) g.to([].slice.call(mir.querySelectorAll('span')).concat([].slice.call(f.querySelectorAll('.box, .pill'))), { y: -60, opacity: 0, filter: 'blur(14px)', duration: 0.7, stagger: 0.02, ease: 'power2.in', onComplete: out });
       else out();
     }).catch(function (e) {
-      err.innerHTML = e.message === 'sin clave' ? esc(C.off) + '<a href="mailto:' + D.email + '">' + D.email + '</a>.' : FAIL;
+      err.innerHTML = FAIL;
+      if (window.turnstile) turnstile.reset();
       b.disabled = false; b.textContent = C.send;
     });
   });

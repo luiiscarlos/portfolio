@@ -2322,6 +2322,15 @@ const D = site(lang),
               .join(" ") +
             "</p>";
         var rest = PORT ? GAL.slice(3) : GAL.slice(1);
+        // en una galería horizontal, las capturas de móvil («-movil-» en el nombre) van aparte, con marco de teléfono
+        var mob = PORT
+          ? []
+          : rest.filter(function (it) {
+              return /-movil-/.test(it[0]);
+            });
+        rest = rest.filter(function (it) {
+          return mob.indexOf(it) < 0;
+        });
         // portada de revista: el nombre ocupa todo el ancho y debajo va una rejilla con la descripción y los datos
         var hero =
           '<section class="dn-hero"><div class="dn-top"><a class="dc-back" href="' +
@@ -2334,7 +2343,10 @@ const D = site(lang),
           esc(P.status.toLowerCase()) +
           "</span></div>" +
           '<h1 class="dn-name">' +
-          esc(P.n) +
+          // la última palabra en cursiva, como en el listado de Trabajo y en la portada
+          (P.nIt
+            ? esc(P.n.slice(0, -P.nIt.length)) + '<span class="it">' + esc(P.nIt) + "</span>"
+            : esc(P.n)) +
           "</h1>" +
           '<div class="dn-grid"><div class="dn-lead"><p>' +
           esc(P.intro) +
@@ -2412,6 +2424,15 @@ const D = site(lang),
               rest
                 .map(function (it) {
                   return img(it, PORT);
+                })
+                .join("") +
+              "</section>"
+            : "") +
+          (mob.length
+            ? '<section class="da-gal portrait">' +
+              mob
+                .map(function (it) {
+                  return img(it, true);
                 })
                 .join("") +
               "</section>"

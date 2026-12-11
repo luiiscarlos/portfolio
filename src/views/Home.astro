@@ -1206,8 +1206,8 @@ const FEATURED = [byId["hache-film"], byId.nido];
         position: relative;
         overflow: hidden;
         margin-top: -26vh;
-        padding: calc(20vh + 26vh) var(--gut) 14px;
-        min-height: calc(100vh + 26vh);
+        padding: calc(2vh + 26vh) var(--gut) 14px;
+        min-height: calc(82vh + 26vh); /* al final, el correo queda a la misma altura que antes */
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -1243,8 +1243,21 @@ const FEATURED = [byId["hache-film"], byId.nido];
         position: relative;
         z-index: 1;
       }
+      /* correo a la izquierda, índice en el centro; a la derecha queda el hueco del cubo, que va suelto a la misma altura */
       .ct {
         text-align: left;
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr) 200px;
+        align-items: start;
+        gap: 0 64px;
+      }
+      .ct .sm {
+        justify-self: center;
+      }
+      @media (max-width: 860px) {
+        .ct {
+          display: block;
+        }
       }
       .ct h2 {
         color: rgba(255, 255, 255, 0.7);
@@ -1327,7 +1340,7 @@ const FEATURED = [byId["hache-film"], byId.nido];
         position: absolute;
         z-index: 2;
         right: var(--gut);
-        top: 46vh;
+        top: 28vh; /* a la altura del correo: el mismo hueco que el padding-top del pie */
         font-size: var(--t-label);
         font-weight: 600;
         text-transform: uppercase;
@@ -1589,10 +1602,10 @@ const FEATURED = [byId["hache-film"], byId.nido];
               <div class="tilt">
                 <div class="lid">
                   <div class="scr">
-                    <img src="/img/nido.png" alt="" /><img src="/img/hache-film.png" alt="" /><img
-                      src="/img/academiq.png"
+                    <img src="/img/nido-correo.webp" alt="" /><img
+                      src="/img/hache-film.png"
                       alt=""
-                    />
+                    /><img src="/img/academiq.png" alt="" />
                   </div><div class="lid-back">LC</div>
                 </div><div class="deck"></div>
               </div>
@@ -1760,19 +1773,46 @@ const FEATURED = [byId["hache-film"], byId.nido];
         >
         <div class="ft-bg" aria-hidden="true">
           <img src="/img/hache-film.png" alt="" /><img src="/img/gomur-home.jpeg" alt="" /><img
-            src="/img/nido.png"
+            src="/img/nido-correo.webp"
             alt=""
           />
         </div>
         <div class="ct">
           <h2 class="vh">{H.contact}</h2>
           <a class="mail" href={"mailto:" + D.email} data-shuffle>{D.email}</a>
-          <div class="ct-row">
-            <a href={D.github} target="_blank" rel="noopener" data-shuffle>GitHub</a>
-            <a href={D.linkedin} target="_blank" rel="noopener" data-shuffle>LinkedIn</a>
-            <a href="/cv-luis-carlos.pdf" download="Luis-Carlos-Caicedo-CV.pdf" data-shuffle
-              >{U.cv}</a
-            >
+          <div class="sm">
+            <nav aria-label={U.sitemap.pages}>
+              <h3>{U.sitemap.pages}</h3>
+              <a href={D.paths.home} data-shuffle>{U.sitemap.home}</a>
+              <a href={D.paths.trabajo} data-shuffle>{U.nav.trabajo}</a>
+              <a href={D.paths.trayectoria} data-shuffle>{U.nav.trayectoria}</a>
+              <a href={D.paths.contacto} data-shuffle>{U.nav.contacto}</a>
+            </nav>
+            <nav aria-label={U.sitemap.projects}>
+              <h3>{U.sitemap.projects}</h3>
+              {
+                D.projects.map((p) => (
+                  <a href={D.paths.proyecto + "?p=" + p.id} data-shuffle>
+                    {p.nIt ? (
+                      <Fragment>
+                        {p.n.slice(0, -p.nIt.length)}
+                        <span class="it">{p.nIt}</span>
+                      </Fragment>
+                    ) : (
+                      p.n
+                    )}
+                  </a>
+                ))
+              }
+            </nav>
+            <nav aria-label={U.sitemap.links}>
+              <h3>{U.sitemap.links}</h3>
+              <a href={D.github} target="_blank" rel="noopener" data-shuffle>GitHub</a>
+              <a href={D.linkedin} target="_blank" rel="noopener" data-shuffle>LinkedIn</a>
+              <a href="/cv-luis-carlos.pdf" download="Luis-Carlos-Caicedo-CV.pdf" data-shuffle
+                >{U.cv}</a
+              >
+            </nav>
           </div>
         </div>
         <div>

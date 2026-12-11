@@ -35,7 +35,6 @@
     } else hero.appendChild(canvas);
 
     var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-    renderer.localClippingEnabled = true; // el líquido del perfume se recorta por su superficie
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -538,58 +537,115 @@
     }
 
     // --- balón: 12 pentágonos negros y 20 hexágonos blancos, pintados píxel a píxel en una textura grande ---
-    // limón: perfil girado con las dos puntas, piel con poros finos, rabito y una hoja
+    // limón, como el del favicon: gordo, con las dos puntas, poros más oscuros, brillo, rabito, cáliz y una hoja con su nervio
     function lemon() {
       var pts = [];
-      for (var i = 0; i <= 64; i++) {
-        var y = -1.25 + (2.5 * i) / 64,
+      for (var i = 0; i <= 96; i++) {
+        var y = -1.3 + (2.6 * i) / 96,
           a = Math.abs(y);
-        var body = a < 1.08 ? 0.84 * Math.sqrt(1 - (a / 1.08) * (a / 1.08)) : 0,
-          tip = a > 0.95 ? 0.24 * (1 - (a - 0.95) / 0.3) + 0.02 : 0;
-        pts.push(new T.Vector2(Math.max(body, tip, i === 0 || i === 64 ? 0 : 0.01), y));
+        var body = a < 1.12 ? 0.9 * Math.pow(1 - Math.pow(a / 1.12, 2.4), 0.5) : 0,
+          tip = a > 0.95 ? 0.26 * (1 - (a - 0.95) / 0.35) + 0.03 : 0;
+        pts.push(new T.Vector2(Math.max(body, tip, i === 0 || i === 96 ? 0 : 0.01), y));
       }
-      var geo = new T.LatheGeometry(pts, 72),
+      var geo = new T.LatheGeometry(pts, 128),
         pa = geo.attributes.position,
-        v = new T.Vector3();
-      for (var k = 0; k < pa.count; k++) {
-        // poros: un relieve muy suave a lo largo y alrededor
-        v.fromBufferAttribute(pa, k);
-        var r = Math.hypot(v.x, v.z);
-        if (r < 0.05) continue;
-        var f = 1 + 0.012 * Math.sin(v.y * 40) * Math.sin(Math.atan2(v.z, v.x) * 36);
-        pa.setXYZ(k, v.x * f, v.y, v.z * f);
+        v = new T.Vector3(),
+        col = [],
+        base = new T.Color(0xf2d43a),
+        pore = new T.Color(0xddba26),
+        end = new T.Color(0xd4ae1c),
+        c = new T.Color();
+      // poros: hoyuelos pequeños repartidos sin patrón visible, algo más oscuros; las puntas tiran a mostaza
+      function hash(x, y) {
+        var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+        return h - Math.floor(h);
       }
+      for (var k = 0; k < pa.count; k++) {
+        v.fromBufferAttribute(pa, k);
+        var r = Math.hypot(v.x, v.z),
+          ang = Math.atan2(v.z, v.x),
+          gy = Math.floor((v.y + 1.3) * 34),
+          ga = Math.floor((ang + Math.PI) * 18),
+          d = r < 0.05 ? 0 : hash(gy, ga) > 0.72 ? 1 : 0;
+        if (r >= 0.05) {
+          var f = 1 - 0.006 * d;
+          pa.setXYZ(k, v.x * f, v.y, v.z * f);
+        }
+        c.copy(base).lerp(end, Math.min(1, Math.max(0, (Math.abs(v.y) - 0.7) / 0.5)));
+        if (d) c.lerp(pore, 0.8);
+        c.convertSRGBToLinear(); // los colores por vértice van en lineal
+        col.push(c.r, c.g, c.b);
+      }
+      geo.setAttribute("color", new T.Float32BufferAttribute(col, 3));
       geo.computeVertexNormals();
       var g = new T.Group();
       g.add(
         new T.Mesh(
           geo,
-          new T.MeshStandardMaterial({ color: 0xffc400, roughness: 0.42, metalness: 0 })
+          new T.MeshPhysicalMaterial({
+            vertexColors: true,
+            roughness: 0.45,
+            clearcoat: 0.35,
+            clearcoatRoughness: 0.5,
+          })
         )
       );
+      // cáliz: una estrellita verde oliva donde nace el rabito
+      var calyx = new T.Mesh(
+        new T.CylinderGeometry(0.13, 0.16, 0.05, 5),
+        new T.MeshStandardMaterial({ color: 0x7a7a2c, roughness: 0.8 })
+      );
+      calyx.position.y = 1.29;
+      g.add(calyx);
       var stem = new T.Mesh(
-        new T.CylinderGeometry(0.04, 0.06, 0.16, 10),
-        new T.MeshStandardMaterial({ color: 0x5b4a22, roughness: 0.9 })
+        new T.CylinderGeometry(0.035, 0.055, 0.2, 10),
+        new T.MeshStandardMaterial({ color: 0x5c4a1e, roughness: 0.9 })
       );
-      stem.position.y = 1.3;
+      stem.position.y = 1.4;
+      stem.rotation.z = -0.2;
       g.add(stem);
-      var leaf = new T.Mesh(
-        new T.SphereGeometry(1, 24, 12),
-        new T.MeshStandardMaterial({ color: 0x3f7d2c, roughness: 0.6, side: T.DoubleSide })
+      // hoja: silueta con punta, algo curvada, y el nervio central más oscuro
+      var ls = new T.Shape();
+      ls.moveTo(0, 0);
+      ls.quadraticCurveTo(0.48, 0.4, 0, 1);
+      ls.quadraticCurveTo(-0.48, 0.4, 0, 0);
+      var lg = new T.ShapeGeometry(ls, 16),
+        lp = lg.attributes.position;
+      for (k = 0; k < lp.count; k++) {
+        var lx = lp.getX(k),
+          ly = lp.getY(k);
+        lp.setZ(k, 0.35 * lx * lx + 0.12 * ly * ly);
+      }
+      lg.computeVertexNormals();
+      var leafG = new T.Group();
+      leafG.add(
+        new T.Mesh(
+          lg,
+          new T.MeshStandardMaterial({ color: 0x4fa34a, roughness: 0.55, side: T.DoubleSide })
+        )
       );
-      leaf.scale.set(0.24, 0.62, 0.04);
-      leaf.position.set(0.32, 1.42, 0);
-      leaf.rotation.z = -1.0;
-      g.add(leaf);
-      g.rotation.z = Math.PI / 2; // tumbado
+      var vein = [];
+      for (k = 0; k <= 10; k++)
+        vein.push(new T.Vector3(0, k / 10, 0.12 * (k / 10) * (k / 10) + 0.006));
+      leafG.add(
+        new T.Mesh(
+          new T.TubeGeometry(new T.CatmullRomCurve3(vein), 16, 0.012, 5, false),
+          new T.MeshStandardMaterial({ color: 0x2e7a2c, roughness: 0.6 })
+        )
+      );
+      leafG.scale.setScalar(1.15);
+      leafG.position.set(0.03, 1.46, 0);
+      leafG.rotation.set(0.35, 0.3, -0.95);
+      g.add(leafG);
+      g.rotation.z = Math.PI / 2 - 0.7; // en diagonal, como en el favicon
       var w = new T.Group();
       w.add(g);
       w.rotation.set(0.25, 0.15, 0.2);
-      w.userData.size = 3.0;
+      w.userData.size = 3.2;
       return w;
     }
 
-    // perfume: frasco de cristal grueso con el líquido naranja dorado oscuro, tapón redondo plateado pegado al frasco
+    // perfume: frasco de cristal de paredes gruesas con el líquido naranja dorado oscuro, quieto, tapón redondo plateado pegado al frasco
     function perfume() {
       function rounded(w, h, r) {
         var s = new T.Shape(),
@@ -626,7 +682,7 @@
         clearcoat: 1,
         clearcoatRoughness: 0.05,
         transparent: true,
-        opacity: 0.12,
+        opacity: 0.2,
         envMapIntensity: 2.5,
         depthWrite: false,
       });
@@ -636,40 +692,11 @@
         roughness: 0.26,
         metalness: 0.85,
       });
-      var liquid = slab(1.66, 1.9, 0.66, 0.26, juice);
-      liquid.position.y = -0.04;
+      // líquido quieto, lleno al 62 %: sin recortes ni balanceo, que cada fotograma costaba mucho.
+      // Es más estrecho que el frasco y empieza alto: así se ven las paredes y el fondo de vidrio grueso
+      var liquid = slab(1.52, 1.35, 0.52, 0.24, juice);
+      liquid.position.y = -0.88 + 1.35 / 2;
       g.add(liquid);
-      // líquido lleno al 62 %: un plano recorta lo de arriba; queda horizontal aunque el frasco gire
-      // y se balancea con un muelle cuando el frasco se acelera de lado (al arrastrarlo o lanzarlo)
-      juice.side = T.DoubleSide;
-      var clip = new T.Plane(new T.Vector3(0, -1, 0), 0);
-      juice.clippingPlanes = [clip];
-      var FILL = (0.62 - 0.5) * 1.9,
-        cNow = new T.Vector3(),
-        cPrev = null,
-        vPrev = 0,
-        tilt = 0,
-        tiltV = 0,
-        sc = new T.Vector3(),
-        nrm = new T.Vector3(),
-        pt = new T.Vector3();
-      function slosh(dt) {
-        liquid.getWorldPosition(cNow);
-        liquid.getWorldScale(sc);
-        if (cPrev && dt > 0) {
-          var v = (cNow.x - cPrev.x) / dt,
-            acc = (v - vPrev) / dt;
-          vPrev = v;
-          var target = Math.max(-0.6, Math.min(0.6, -acc * 0.004));
-          tiltV += ((target - tilt) * 60 - tiltV * 5) * dt;
-          tilt += tiltV * dt;
-        } else cPrev = new T.Vector3();
-        cPrev.copy(cNow);
-        nrm.set(Math.sin(tilt), -Math.cos(tilt), 0);
-        pt.copy(cNow);
-        pt.y += FILL * sc.y;
-        clip.setFromNormalAndCoplanarPoint(nrm, pt);
-      }
       var bottle = slab(1.8, 2.1, 0.8, 0.3, glass);
       bottle.renderOrder = 2;
       g.add(bottle);
@@ -699,11 +726,11 @@
         lx.fillStyle = "#f3dcae";
         lx.textAlign = "center";
         lx.textBaseline = "alphabetic";
-        lx.font = '500 46px "Inter Tight", Arial, sans-serif';
-        lx.fillText("working with", 256, 250);
-        lx.font = 'italic 500 150px "Cormorant Garamond", Georgia, serif';
-        lx.fillText("you", 256, 365);
-        lx.font = '600 30px "Inter Tight", Arial, sans-serif';
+        lx.font = '500 58px "Inter Tight", Arial, sans-serif';
+        lx.fillText("working with", 256, 235);
+        lx.font = 'italic 500 190px "Cormorant Garamond", Georgia, serif';
+        lx.fillText("you", 256, 380);
+        lx.font = '600 38px "Inter Tight", Arial, sans-serif';
         lx.fillText("LUIS CARLOS", 256, 560);
         ltex.needsUpdate = true;
       }
@@ -721,11 +748,10 @@
       w.add(g);
       w.rotation.set(0.12, -0.5, 0.1);
       w.userData.size = 3.2;
-      w.userData.slosh = slosh;
       return w;
     }
 
-    // ratón inalámbrico blanco y ergonómico: frontal recto de perfil y redondeado visto desde arriba, lomo alto hacia atrás, laterales algo hundidos,
+    // ratón inalámbrico blanco y ergonómico: frontal recto de perfil y redondeado visto desde arriba, lomo alto y lleno hacia atrás, laterales apenas hundidos,
     // dos botones separados por una ranura, rueda en medio y «LC» en el lomo
     function mouse() {
       function clamp(v) {
@@ -733,24 +759,23 @@
       }
       // z va del frontal (-1) a la cola (1); H es la altura del lomo y W la media anchura
       function H(z) {
-        var b = 0.26 + 0.18 * Math.sin((clamp((z + 1) / 1.2) * Math.PI) / 2);
+        var b = 0.32 + 0.24 * Math.sin((clamp((z + 1) / 1.2) * Math.PI) / 2);
         return z > 0.2 ? b * Math.sqrt(Math.max(0, 1 - Math.pow((z - 0.2) / 0.8, 2))) : b;
       }
       function W(z) {
-        var b =
-          0.48 - 0.04 * Math.exp(-Math.pow((z + 0.15) / 0.35, 2)) + 0.08 * clamp((z + 0.15) / 0.6);
+        var r = clamp((z + 0.4) / 0.85),
+          b = 0.56 + 0.08 * r * r * (3 - 2 * r); // se ensancha hacia la palma con una curva suave: una rampa recta deja pliegues en la luz
         if (z < -0.6) b *= Math.pow(Math.max(0, 1 - Math.pow((-0.6 - z) / 0.4, 2.2)), 1 / 2.2); // frontal redondeado visto desde arriba (squircle)
-        return z > 0.45 ? b * Math.sqrt(Math.max(0, 1 - Math.pow((z - 0.45) / 0.55, 2))) : b;
+        return z > 0.3 ? b * Math.pow(Math.max(0, 1 - Math.pow((z - 0.3) / 0.7, 2.4)), 1 / 2.4) : b; // cola redonda, cerrada poco a poco
       }
-      // sección: superelipse por arriba; el lateral entra hacia dentro a media altura (agarre)
+      // sección: superelipse con los laterales llenos, sin cintura ni hundido de agarre
       function sec(z, t) {
         // t de 0 (lateral derecho, abajo) a 1 (lateral izquierdo, abajo)
         var a = t * Math.PI,
           c = Math.cos(a),
           s = Math.sin(a),
-          ys = Math.pow(Math.abs(s), 2 / 3);
-        var x =
-          W(z) * Math.sign(c) * Math.pow(Math.abs(c), 2 / 3) * (1 - 0.1 * Math.sin(Math.PI * ys));
+          ys = Math.pow(Math.abs(s), 0.45); // laterales llenos: suben casi rectos antes de curvarse
+        var x = W(z) * Math.sign(c) * Math.pow(Math.abs(c), 0.4);
         return [x, H(z) * ys];
       }
       var NZ = 90,
@@ -918,7 +943,7 @@
         bt.position.set(-W(zb) * 0.82 - 0.012, H(zb) * 0.62, zb);
         g.add(bt);
       });
-      g.scale.z = 0.84; // un poco más corto de delante a atrás
+      g.scale.z = 1.08; // algo más largo de delante a atrás
       g.position.y = -0.2;
       var w = new T.Group();
       w.add(g);
@@ -1991,7 +2016,7 @@
       // portada, por el camino: uno en cada hueco
       "spot-lemon": [["lemon", 0, 0, 0.32]],
       "spot-perfume": [["perfume", 0, 0, 0.26]],
-      "spot-mouse": [["mouse", 0, 0, 0.5]],
+      "spot-mouse": [["mouse", 0, 0, 0.42]],
     };
     // en la capa suelta, pre marca los objetos de un contenedor (fx, fy y k son fracciones de su caja), no de un hueco
     var items = fl
@@ -2117,6 +2142,8 @@
     var tgt = fl ? document : canvas,
       curEl = fl ? document.documentElement : canvas;
     function grabAt(e) {
+      // con «reducir movimiento» los objetos se quedan quietos: no se pueden coger ni lanzar
+      if (!MOTION) return null;
       // con el menú del móvil abierto, los toques son para el menú
       if (document.documentElement.classList.contains("mn-open")) return null;
       // la capa suelta sin pintar deja sus objetos en el centro, invisibles: no se pueden coger (si no, ningún toque hace scroll)
@@ -2296,7 +2323,7 @@
       if (MOTION) t += dt;
       physics(dt);
       // el hero sube con el scroll; la capa suelta va con la página
-      var lift = fl ? 0 : Math.min(scrollY / H, 1.2),
+      var lift = fl || !MOTION ? 0 : Math.min(scrollY / H, 1.2), // con reducir movimiento van con la página, sin subir más rápido
         pageY = fl ? so() : 0;
       items.forEach(function (it, i) {
         var o = it.o;
@@ -2328,7 +2355,6 @@
             st.rotation.x = Math.sin(t * 1.3 + i * 2) * 0.25;
             st.rotation.y = Math.cos(t * 1.1 + i) * 0.25;
           });
-        if (it.n === "perfume") u.slosh(dt);
         if (it.n === "laptop") {
           if (MOTION) u.tick(dt);
           else if (!u.done) {

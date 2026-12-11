@@ -188,3 +188,50 @@
     transform: none;
   }
 }
+
+/* pie: resumen de todas las páginas, entre el correo y el cubo de volver arriba */
+.sm {
+  display: flex;
+  gap: 72px;
+  margin: 0;
+}
+.sm nav,
+.ft2 .sm nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  text-transform: none;
+}
+.sm h3 {
+  margin: 0 0 8px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.62);
+}
+.sm a {
+  color: #fff;
+  text-decoration: none;
+}
+.sm a:hover,
+.sm a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 860px) {
+  .sm,
+  .ft2 .sm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    margin: 40px 0 6vh;
+  }
+}

@@ -85,70 +85,6 @@ const D = site(lang),
         letter-spacing: -0.055em;
         line-height: 0.9;
       }
-      /* regla de tiempo: meses reales, cada etapa un tramo */
-      .t-scale {
-        position: relative;
-        margin-top: 8vh;
-        height: 120px;
-      }
-      .t-axis {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        height: 1px;
-        background: var(--line);
-      }
-      .t-yr {
-        position: absolute;
-        top: 10px;
-        font-size: var(--t-sm);
-      }
-      .t-yr::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: -10px;
-        width: 1px;
-        height: 8px;
-        background: var(--dim);
-      }
-      .t-seg {
-        position: absolute;
-        height: 2px;
-        background: var(--ink);
-        transform-origin: left;
-        text-decoration: none;
-      }
-      .t-seg span {
-        position: absolute;
-        left: 0;
-        top: 10px;
-        font-size: var(--t-label);
-        font-weight: 600;
-        white-space: nowrap;
-        color: var(--dim);
-        transition: color 0.3s;
-      }
-      .t-seg:hover span,
-      .t-seg:focus-visible span {
-        color: var(--ink);
-      }
-      .t-loose {
-        position: absolute;
-        height: 2px;
-        transform-origin: left;
-        background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 12px);
-      }
-      .t-seg.fuzzy {
-        background: linear-gradient(
-          90deg,
-          transparent,
-          var(--ink) 15%,
-          var(--ink) 85%,
-          transparent
-        );
-      }
       /* lista compacta: una fila por etapa, se despliega para ver el detalle */
       .t-list {
         list-style: none;
@@ -183,31 +119,14 @@ const D = site(lang),
         color: var(--dim);
         font-size: var(--t-sm);
       }
-      .t-list .pm {
-        justify-self: end;
-        width: 14px;
-        height: 14px;
-        position: relative;
+      .t-list.reading > li > * {
+        transition:
+          opacity 0.5s ease,
+          filter 0.5s ease;
       }
-      .t-list .pm::before,
-      .t-list .pm::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 6px;
-        width: 14px;
-        height: 1.5px;
-        background: var(--ink);
-        transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-      }
-      .t-list .pm::after {
-        transform: rotate(90deg);
-      }
-      .t-list .open .pm::after {
-        transform: rotate(0);
-      }
-      .t-more {
-        overflow: hidden;
+      .t-list.reading > li:not(.open) > * {
+        opacity: 0.28;
+        filter: blur(1.5px);
       }
       .t-in {
         display: grid;
@@ -244,10 +163,11 @@ const D = site(lang),
         color: var(--ink);
         margin-right: 10px;
       }
+      /* la línea de tiempo de la portada (bio.js), separada del título */
+      .t-tl .b1 {
+        margin: 8vh 0 6vh;
+      }
       @media (max-width: 860px) {
-        .t-scale {
-          display: none;
-        }
         .t-about {
           grid-template-columns: 1fr;
           gap: 6vh 0;
@@ -263,10 +183,6 @@ const D = site(lang),
           grid-column: 2;
           grid-row: 2;
           margin-top: 4px;
-        }
-        .t-list .pm {
-          grid-column: 3;
-          grid-row: 1;
         }
         .t-in {
           grid-template-columns: 64px minmax(0, 1fr);
@@ -293,62 +209,8 @@ const D = site(lang),
           esc = S.esc,
           ST = S.ST;
         S.chrome("trayectoria");
-        var T = D.stages,
-          now = new Date(),
-          Y0 = 2021,
-          Y1 = Math.max(2026, now.getFullYear()),
-          MONTHS = (Y1 - Y0 + 1) * 12;
-        function mi(ym) {
-          return (ym[0] - Y0) * 12 + ym[1] - 1;
-        }
-        var nowYM = [now.getFullYear(), now.getMonth() + 1];
+        var T = D.stages;
         var main = document.getElementById("top");
-
-        var years = "",
-          segs = "";
-        for (var y = Y0; y <= Y1; y++)
-          years +=
-            '<span class="t-yr it" style="left:' +
-            (((y - Y0) * 12) / MONTHS) * 100 +
-            '%">' +
-            y +
-            "</span>";
-        // los tramos que se solapan van en filas distintas para no taparse
-        var lanes = [];
-        T.forEach(function (st, k) {
-          var a = mi(st.from),
-            b = mi(st.to || nowYM) + 1,
-            c = st.loose ? mi(st.loose) + 1 : b,
-            lane = 0;
-          while (lanes[lane] != null && lanes[lane] > a) lane++;
-          lanes[lane] = c;
-          segs +=
-            '<a class="t-seg' +
-            (st.fuzzy ? " fuzzy" : "") +
-            '" href="#cap-' +
-            k +
-            '" data-k="' +
-            k +
-            '" style="left:' +
-            (a / MONTHS) * 100 +
-            "%;width:" +
-            ((b - a) / MONTHS) * 100 +
-            "%;top:" +
-            (48 + lane * 34) +
-            'px"><span>' +
-            esc(st.short || st.t) +
-            "</span></a>" +
-            (st.loose
-              ? '<i class="t-loose" aria-hidden="true" style="left:' +
-                (b / MONTHS) * 100 +
-                "%;width:" +
-                ((c - b) / MONTHS) * 100 +
-                "%;top:" +
-                (48 + lane * 34) +
-                'px"></i>'
-              : "");
-        });
-
         function more(st) {
           return (
             (st.lead ? '<p class="lead">' + esc(st.lead) + "</p>" : "") +
@@ -383,12 +245,8 @@ const D = site(lang),
           '<section class="t-tl"><h2>' +
           S.U.bio.career +
           "</h2>" +
-          '<div class="t-scale" aria-label="' +
-          S.U.bio.timeline +
-          '"><i class="t-axis"></i>' +
-          years +
-          segs +
-          "</div>" +
+          // la línea de tiempo es la de la portada: la pinta /js/bio.js en este hueco
+          '<div id="bio" data-bare></div>' +
           '<ol class="t-list">' +
           T.map(function (st, k) {
             var head =
@@ -407,7 +265,6 @@ const D = site(lang),
               k +
               '" class="open"><div class="t-row">' +
               head +
-              (body ? '<i class="pm" aria-hidden="true"></i>' : "") +
               "</div>" +
               (body
                 ? '<div class="t-more"><div class="t-in"><div>' + body + "</div></div></div>"
@@ -417,15 +274,6 @@ const D = site(lang),
           }).join("") +
           "</ol></section>";
 
-        // los tramos de la regla llevan a su capítulo
-        main.querySelectorAll(".t-seg").forEach(function (a) {
-          a.addEventListener("click", function (e) {
-            e.preventDefault();
-            var el = document.getElementById("cap-" + a.dataset.k);
-            if (S.lenis) S.lenis.scrollTo(el, { duration: 1.6 });
-            else el.scrollIntoView();
-          });
-        });
         if (!S.MOTION) return;
 
         // entrada: el título se arma desde el desenfoque, el retrato se destapa y los párrafos se enfocan
@@ -449,69 +297,27 @@ const D = site(lang),
               0.8
             );
         });
-        // la regla se dibuja tramo a tramo al llegar, y las filas entran detrás
-        g.timeline({
-          scrollTrigger: { trigger: ".t-scale", start: "top 85%" },
-          defaults: { ease: "expo.out" },
-        })
-          .from(
-            ".t-axis",
-            { scaleX: 0, transformOrigin: "left", duration: 1.6, ease: "power3.inOut" },
-            0
-          )
-          .from(".t-yr", { opacity: 0, y: 10, duration: 0.8, stagger: 0.1 }, 0.4)
-          .from(".t-seg", { scaleX: 0, duration: 1.2, stagger: 0.15, ease: "power3.out" }, 0.7)
-          .from(".t-seg span", { opacity: 0, duration: 0.6, stagger: 0.15 }, 1.1)
-          .from(".t-loose", { scaleX: 0, duration: 1, ease: "power2.out" }, 1.8);
-        // cada etapa se despliega sola al llegar a la mitad de la pantalla y se recoge si vuelves hacia arriba.
-        // Se mira la posición real de cada fila en cada scroll (no una calculada al cargar), porque abrir una
-        // etapa mueve las de debajo; abre por encima del 60 % de la pantalla y cierra por debajo del 72 %.
-        var folds = [];
-        main.querySelectorAll(".t-list > li").forEach(function (li) {
-          var more = li.querySelector(".t-more");
-          if (!more) return;
-          var inner = more.querySelector(".t-in > div");
-          li.classList.remove("open");
-          g.set(more, { height: 0 });
-          folds.push({
-            li: li,
-            set: function (on) {
-              li.classList.toggle("open", on);
-              g.to(more, {
-                height: on ? "auto" : 0,
-                duration: on ? 1 : 0.6,
-                ease: on ? "expo.out" : "power2.inOut",
-                overwrite: true,
-              });
-              if (on)
-                g.fromTo(
-                  inner.children,
-                  { opacity: 0, y: 16, filter: "blur(6px)" },
-                  {
-                    opacity: 1,
-                    y: 0,
-                    filter: "blur(0px)",
-                    duration: 0.9,
-                    stagger: 0.05,
-                    ease: "expo.out",
-                    delay: 0.1,
-                  }
-                );
-            },
+        // la etapa que se está leyendo se ve nítida y las demás quedan apagadas. Nada cambia de altura,
+        // así el scroll nunca salta, tenga cada etapa el texto que tenga
+        var items = [].slice.call(main.querySelectorAll(".t-list > li")),
+          list = main.querySelector(".t-list");
+        list.classList.add("reading");
+        function focus() {
+          var mid = innerHeight * 0.5,
+            cur = 0;
+          items.forEach(function (li, i) {
+            if (li.getBoundingClientRect().top < mid) cur = i;
           });
-        });
-        function fold() {
-          var h = innerHeight;
-          folds.forEach(function (f) {
-            var top = f.li.getBoundingClientRect().top,
-              on = f.li.classList.contains("open");
-            if (!on && top < h * 0.6) f.set(true);
-            else if (on && top > h * 0.72) f.set(false);
+          // al final de la página las últimas etapas no llegan a la mitad: se marca la última
+          if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
+            cur = items.length - 1;
+          items.forEach(function (li, i) {
+            li.classList.toggle("open", i === cur);
           });
         }
-        addEventListener("scroll", fold, { passive: true });
-        addEventListener("resize", fold);
-        fold();
+        addEventListener("scroll", focus, { passive: true });
+        addEventListener("resize", focus);
+        focus();
         g.from(".t-list > li", {
           opacity: 0,
           y: 24,
@@ -523,6 +329,7 @@ const D = site(lang),
         });
       })();
     </script>
+    <script is:inline src="/js/bio.js"></script>
     <script is:inline src="/js/objects.js"></script>
   </body>
 </html>

@@ -349,3 +349,41 @@ img {
     transition: none !important;
   }
 }
+
+/* móvil: cabecera con fondo (sin mezcla) para que el texto que pasa por debajo no se lea a través;
+   el nombre queda en el limón para que quepan los enlaces y el idioma, todos de 44 px de alto */
+@media (max-width: 699px) {
+  .hd {
+    mix-blend-mode: normal;
+    background: linear-gradient(#000 62%, rgba(0, 0, 0, 0));
+    padding: 4px var(--gut) 16px;
+  }
+  .hd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .hd .brand {
+    font-size: 0;
+    min-width: 44px;
+    padding-left: 0;
+  }
+  .hd nav {
+    gap: 8px;
+  }
+  .hd nav a {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .hd .lang {
+    padding-left: 12px;
+  }
+  .mk {
+    top: 14px;
+  }
+  .legal2 a,
+  .ft2 nav a {
+    display: inline-block;
+    padding: 12px 0;
+  }
+}

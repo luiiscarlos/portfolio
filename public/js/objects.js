@@ -1984,8 +1984,9 @@
         ["pad", 0.07, 0.1, 0.11],
       ],
       contacto: [
-        ["dragon", 0.3, 0.3, 0.15],
-        ["ball", 0.3, -0.02, 0.08],
+        // el quinto valor es la posición y escala en el móvil: el balón junto al título, el dragón bajo el formulario
+        ["dragon", 0.3, 0.3, 0.15, [0.2, -0.47, 0.45]],
+        ["ball", 0.3, -0.02, 0.08, [0.38, 0.35, 0.14]],
       ],
       // portada, por el camino: uno en cada hueco
       "spot-lemon": [["lemon", 0, 0, 0.32]],
@@ -1997,7 +1998,16 @@
       ? anchors.reduce(function (a, el) {
           var pre = !/^spot-/.test(el.dataset.objs);
           (PRESETS[el.dataset.objs] || []).forEach(function (p) {
-            a.push({ n: p[0], o: MAKE[p[0]](), fx: p[1], fy: p[2], k: p[3], anchor: el, pre: pre });
+            a.push({
+              n: p[0],
+              o: MAKE[p[0]](),
+              fx: p[1],
+              fy: p[2],
+              k: p[3],
+              m: p[4],
+              anchor: el,
+              pre: pre,
+            });
           });
           return a;
         }, [])
@@ -2043,8 +2053,11 @@
       // centro del hueco de partida
       var r = it.anchor.getBoundingClientRect(),
         nw = it.pre && W < 700; // en el móvil, como hacía la escena del contenedor
-      var cx = r.left + r.width * (0.5 + it.fx * (nw ? 0.8 : 1)),
-        cy = r.top + scrollY + r.height * (0.5 - it.fy * (nw ? 0.7 : 1) - (nw ? 0.08 : 0));
+      var m = nw && it.m,
+        fx = m ? m[0] : it.fx * (nw ? 0.8 : 1),
+        fy = m ? m[1] : it.fy * (nw ? 0.7 : 1) + (nw ? 0.08 : 0);
+      var cx = r.left + r.width * (0.5 + fx),
+        cy = r.top + scrollY + r.height * (0.5 - fy);
       it.pos.set(((cx - W / 2) / W) * visW, (-cy * visH) / H, 0);
     }
     function layout() {
@@ -2058,7 +2071,8 @@
       var narrow = W < 700;
       if (fl) {
         items.forEach(function (it) {
-          var sz = ((it.anchor.clientWidth * it.k * (it.pre && narrow ? 1.5 : 1)) / W) * visW;
+          var k = it.pre && narrow ? (it.m ? it.m[2] : it.k * 1.5) : it.k,
+            sz = ((it.anchor.clientWidth * k) / W) * visW;
           it.r = sz * 0.36;
           it.h.scale.setScalar(sz / it.o.userData.size);
           if (!it.pos) it.pos = new T.Vector3();
@@ -2067,13 +2081,14 @@
         return;
       }
       items.forEach(function (it) {
-        var k = it.k * (narrow ? 1.5 : 1);
+        var k = it.k * (narrow ? 1.9 : 1);
         it.r = visW * k * 0.36; // radio de choque, algo menor que el objeto
         if (it.moved) return;
         it.h.scale.setScalar((visW * k) / it.o.userData.size);
         it.h.position.set(
           it.fx * visW * (narrow ? 0.8 : 1),
-          it.fy * visH * (narrow ? 0.7 : 1) + (narrow ? visH * 0.08 : 0),
+          // en el móvil, más grandes y algo más abajo, para llenar el hueco hasta el nombre
+          it.fy * visH - (narrow ? visH * 0.07 : 0),
           0
         );
         it.pos = it.h.position.clone();

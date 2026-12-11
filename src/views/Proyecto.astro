@@ -2197,6 +2197,22 @@ const D = site(lang),
           width: auto;
         }
       }
+      /* móvil: la cabecera del proyecto va de arriba abajo; pegada al final, el nombre pisaba «Volver» y el tipo */
+      @media (max-width: 699px) {
+        .dn-hero {
+          min-height: 0;
+          justify-content: flex-start;
+          padding-top: 84px;
+        }
+        .dn-top {
+          position: static;
+          margin-bottom: 6vh;
+        }
+        .dc-back {
+          display: inline-block;
+          padding: 12px 0;
+        }
+      }
     </style>
   </head>
   <body>

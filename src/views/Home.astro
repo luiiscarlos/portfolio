@@ -1477,6 +1477,71 @@ const FEATURED = [byId["hache-film"], byId.nido];
           display: none;
         }
       }
+      /* móvil: va al final para ganar a las reglas de arriba */
+      @media (max-width: 699px) {
+        :root {
+          --sec: 14vh;
+        }
+        /* cabecera con fondo (sin mezcla) para que el texto que pasa por debajo no se lea a través;
+           el nombre queda en el limón para que quepan los enlaces y el idioma, todos de 44 px de alto */
+        .hd {
+          mix-blend-mode: normal;
+          background: linear-gradient(#000 62%, rgba(0, 0, 0, 0));
+          padding: 4px 16px 16px;
+        }
+        .hd a {
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+        }
+        .hd .brand {
+          font-size: 0;
+          min-width: 44px;
+          padding-left: 0;
+        }
+        .hd nav {
+          gap: 8px;
+        }
+        .hd nav a {
+          min-width: 44px;
+          justify-content: center;
+        }
+        .hd .lang {
+          display: inline-flex;
+        }
+        .ft {
+          min-height: calc(80vh + 26vh);
+        }
+        .mk {
+          top: 14px;
+        }
+        .hb .c3 {
+          bottom: 34px;
+        }
+        .hb .c4 {
+          left: 16px;
+          right: auto;
+        }
+        .hb .nm {
+          bottom: 64px;
+        }
+        .spot-p {
+          left: auto;
+          right: 0;
+          top: calc(100% + 24vh);
+        }
+        /* volver arriba encima del correo, no a su lado */
+        .ft .up {
+          left: var(--gut);
+          right: auto;
+          top: calc(46vh - 84px);
+        }
+        .ft .legal a,
+        .ct-row a {
+          display: inline-block;
+          padding: 12px 0;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1497,7 +1562,8 @@ const FEATURED = [byId["hache-film"], byId.nido];
           href={D.alt.home}
           hreflang={other}
           lang={other}
-          aria-label={other.toUpperCase() + ", " + U.other}>{other.toUpperCase()}</a>
+          aria-label={other.toUpperCase() + ", " + U.other}>{other.toUpperCase()}</a
+        >
       </nav>
     </header>
     <img class="mk" src="/favicon.svg?v=3" alt="" aria-hidden="true" />
@@ -1696,7 +1762,8 @@ const FEATURED = [byId["hache-film"], byId.nido];
             <a href={D.github} target="_blank" rel="noopener" data-shuffle>GitHub</a>
             <a href={D.linkedin} target="_blank" rel="noopener" data-shuffle>LinkedIn</a>
             <a href="/cv-luis-carlos.pdf" download="Luis-Carlos-Caicedo-CV.pdf" data-shuffle
-              >{U.cv}</a>
+              >{U.cv}</a
+            >
           </div>
         </div>
         <div>
@@ -1707,7 +1774,8 @@ const FEATURED = [byId["hache-film"], byId.nido];
             >
               <a href={D.paths.privacidad} data-shuffle>{U.legal.privacy}</a><a
                 href={D.paths.legal}
-                data-shuffle>{U.legal.notice}</a>
+                data-shuffle>{U.legal.notice}</a
+              >
             </nav><small>{U.place}</small>
           </div>
         </div>

@@ -145,22 +145,22 @@ const TEXT = {
         title: 'Hablemos', lead: 'Para un puesto, un proyecto freelance o solo para saludar.',
         msg: 'Tu mensaje', ph: 'Escribe aquí lo que me quieras contar.', name: 'Tu nombre', namePh: 'Cómo te llamas', email: 'Tu correo', emailPh: 'tu@correo.com',
         send: 'Enviar', sending: 'Enviando', errMsg: 'Escribe un mensaje, aunque sea corto.', errName: 'Falta tu nombre.', errEmail: 'Ese correo no parece válido.',
-        off: 'El formulario aún no está conectado. Escríbeme a ', fail: 'No se ha podido enviar. Prueba otra vez o escríbeme a ',
-        sent: 'Enviado, ', reply: '. Te contesto a ', subject: 'Mensaje desde el portfolio'
+        fail: 'No se ha podido enviar. Prueba otra vez o escríbeme a ',
+        sent: 'Enviado, ', reply: '. Te contesto a '
       },
       // páginas legales; los párrafos admiten enlaces (HTML propio, no viene de fuera)
       legal: {
         aria: 'Legal', privacy: 'Privacidad', notice: 'Aviso legal', updated: 'Última actualización: diciembre de 2026',
-        formNote: 'Uso tus datos solo para contestarte. ', formLink: 'Política de privacidad',
+        formNote: 'Uso tus datos solo para contestarte y mandarte un correo automático de recibido. Puedes pedirme que los borre cuando quieras. ', formLink: 'Política de privacidad',
         privacidad: { title: 'Política de privacidad', sections: [
           ['Quién trata tus datos', ['Luis Carlos Caicedo Giraldo, desarrollador en Murcia (España). Para cualquier cosa sobre tus datos, escríbeme a <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.']],
-          ['Qué datos recojo', ['Solo los que escribes en el formulario de contacto: tu nombre, tu correo y el mensaje. Si me escribes directamente por correo, los que vengan en ese correo.']],
-          ['Para qué los uso', ['Para leer tu mensaje y contestarte. No los uso para nada más: no te apunto a ninguna lista ni se los paso a nadie para publicidad.']],
+          ['Qué datos recojo', ['Los que escribes en el formulario de contacto: tu nombre, tu correo y el mensaje, más la fecha en que lo envías. Si me escribes directamente por correo, los que vengan en ese correo.', 'Al enviar el formulario, Cloudflare Turnstile comprueba que eres una persona y no un programa. Para eso trata tu dirección IP y datos técnicos del navegador. Yo no veo ni guardo esos datos.']],
+          ['Para qué los uso', ['Para leer tu mensaje, contestarte y mandarte un correo automático que confirma que lo he recibido, con una copia de lo que escribiste. No los uso para nada más: no te apunto a ninguna lista ni se los paso a nadie para publicidad.']],
           ['Base legal', ['Tu consentimiento, que das al enviar el formulario (artículo 6.1.a del RGPD). Puedes retirarlo cuando quieras escribiéndome.']],
-          ['Quién más los recibe', ['El formulario se envía con Web3Forms, un servicio que recibe el mensaje y me lo reenvía por correo. Web3Forms trata esos datos según <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">su política de privacidad</a>.']],
+          ['Quién más los recibe', ['La web está alojada en Cloudflare, que además comprueba con Turnstile que el formulario lo envía una persona y no un programa. Cloudflare trata esos datos según <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">su política de privacidad</a>.', 'Los correos (el que me llega a mí y la respuesta automática que te llega a ti) se envían con Resend, que los trata según <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">su política de privacidad</a>.', 'Los mensajes los leo y guardo en mi cuenta de Gmail, de Google, que los trata según <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">su política de privacidad</a>.', 'Cloudflare, Resend y Google son empresas de Estados Unidos, así que tus datos pueden salir de la Unión Europea. Esas transferencias se hacen con las garantías del RGPD: el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.']],
           ['Cuánto tiempo los guardo', ['Mientras dure la conversación y lo razonable después por si hay que retomarla. Si me pides que los borre, los borro.']],
           ['Tus derechos', ['Puedes pedirme acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte a él o llevártelos, escribiendo a <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.', 'Si crees que no los he tratado bien, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.']],
-          ['Cookies', ['Esta web no usa cookies ni herramientas de analítica. Sí carga tipografías de Google Fonts y librerías de cdnjs y unpkg, así que esos servicios reciben tu dirección IP al descargarlas, como en cualquier petición a una web.']]
+          ['Cookies', ['Esta web no instala cookies propias ni usa herramientas de analítica. Sí carga tipografías de Google Fonts y librerías de cdnjs y unpkg, así que esos servicios reciben tu dirección IP al descargarlas, como en cualquier petición a una web. En la página de contacto también se carga Cloudflare Turnstile, que solo sirve para frenar el spam del formulario.']]
         ] },
         legal: { title: 'Aviso legal', sections: [
           ['Titular', ['Esta web, luisworks.dev, es la web personal de Luis Carlos Caicedo Giraldo, desarrollador en Murcia (España). Contacto: <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.']],
@@ -270,21 +270,21 @@ const TEXT = {
         title: 'Let’s talk', lead: 'About a job, a freelance project or just to say hello.',
         msg: 'Your message', ph: 'Write here whatever you want to tell me.', name: 'Your name', namePh: 'What’s your name', email: 'Your email', emailPh: 'you@email.com',
         send: 'Send', sending: 'Sending', errMsg: 'Write a message, even a short one.', errName: 'Your name is missing.', errEmail: 'That email doesn’t look valid.',
-        off: 'The form isn’t connected yet. Email me at ', fail: 'It couldn’t be sent. Try again or email me at ',
-        sent: 'Sent, ', reply: '. I’ll reply to ', subject: 'Mensaje desde el portfolio (EN)'
+        fail: 'It couldn’t be sent. Try again or email me at ',
+        sent: 'Sent, ', reply: '. I’ll reply to '
       },
       legal: {
         aria: 'Legal', privacy: 'Privacy', notice: 'Legal notice', updated: 'Last updated: December 2026',
-        formNote: 'I only use your details to reply to you. ', formLink: 'Privacy policy',
+        formNote: 'I only use your details to reply to you and send you an automatic confirmation email. You can ask me to delete them at any time. ', formLink: 'Privacy policy',
         privacidad: { title: 'Privacy policy', sections: [
           ['Who handles your data', ['Luis Carlos Caicedo Giraldo, a developer in Murcia (Spain). For anything about your data, email me at <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.']],
-          ['What I collect', ['Only what you type into the contact form: your name, your email and your message. If you email me directly, whatever comes in that email.']],
-          ['What I use it for', ['To read your message and reply. Nothing else: I don’t add you to any list or pass your details on to anyone for advertising.']],
+          ['What I collect', ['What you type into the contact form: your name, your email and your message, plus the date you send it. If you email me directly, whatever comes in that email.', 'When you send the form, Cloudflare Turnstile checks that you are a person and not a program. To do that it processes your IP address and technical data from your browser. I don’t see or keep that data.']],
+          ['What I use it for', ['To read your message, reply, and send you an automatic email confirming I got it, with a copy of what you wrote. Nothing else: I don’t add you to any list or pass your details on to anyone for advertising.']],
           ['Legal basis', ['Your consent, which you give by sending the form (Article 6(1)(a) GDPR). You can withdraw it at any time by emailing me.']],
-          ['Who else receives it', ['The form is sent through Web3Forms, a service that receives the message and forwards it to my email. Web3Forms handles that data under <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">its own privacy policy</a>.']],
+          ['Who else receives it', ['This site is hosted on Cloudflare, which also uses Turnstile to check that the form is sent by a person and not a program. Cloudflare handles that data under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">its own privacy policy</a>.', 'The emails (the one I receive and the automatic reply you receive) are sent through Resend, which handles them under <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">its own privacy policy</a>.', 'I read and keep the messages in my Gmail account, from Google, which handles them under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">its own privacy policy</a>.', 'Cloudflare, Resend and Google are US companies, so your data may leave the European Union. Those transfers are covered by GDPR safeguards: the EU-US Data Privacy Framework or the European Commission’s standard contractual clauses.']],
           ['How long I keep it', ['For as long as the conversation lasts and a reasonable time after, in case we pick it up again. If you ask me to delete it, I will.']],
           ['Your rights', ['You can ask me to access, correct or delete your data, restrict or object to its use, or take it with you, by emailing <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.', 'If you think I haven’t handled it properly, you can complain to the <a href="https://www.aepd.es" target="_blank" rel="noopener">Spanish Data Protection Agency (AEPD)</a>.']],
-          ['Cookies', ['This site uses no cookies and no analytics. It does load fonts from Google Fonts and libraries from cdnjs and unpkg, so those services receive your IP address when they are downloaded, as with any request to a website.']]
+          ['Cookies', ['This site sets no cookies of its own and uses no analytics. It does load fonts from Google Fonts and libraries from cdnjs and unpkg, so those services receive your IP address when they are downloaded, as with any request to a website. The contact page also loads Cloudflare Turnstile, which is only there to stop spam on the form.']]
         ] },
         legal: { title: 'Legal notice', sections: [
           ['Owner', ['This site, luisworks.dev, is the personal website of Luis Carlos Caicedo Giraldo, a developer in Murcia (Spain). Contact: <a href="mailto:hello@luisworks.dev">hello@luisworks.dev</a>.']],

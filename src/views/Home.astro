@@ -116,6 +116,12 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
 .win.tall img{aspect-ratio:9/16;object-fit:cover;object-position:top}
 .win .ph-scr{aspect-ratio:4/3}
 .hb .objs{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
+/* objetos sueltos por el camino, en huecos vacíos a la derecha */
+.spot{position:absolute;right:var(--gut);width:min(38vw,560px);height:46vh;z-index:2}
+.spot .objs{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.spot-d{bottom:-23vh}.spot-b,.spot-p{top:calc(var(--sec) - 12vh)}
+.yr,.wk,.b1{position:relative}
+@media(max-width:860px){.spot{width:55vw;height:32vh}.spot-d{bottom:-12vh}}
 .hb .win{z-index:3}
 .hb .nm{z-index:1;bottom:40px;pointer-events:none}
 /* C · Galaxia */
@@ -256,8 +262,10 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
 <section class="st" aria-label={H.about}>
 <p id="stmt" set:html={H.stmt}></p>
 <figure class="portrait"><img src="/img/retrato.jpg" alt="Luis Carlos Caicedo Giraldo" width="1086" height="1448"></figure>
+<div class="spot spot-d" data-objs="spot-dragon"></div>
 </section>
 <section class="yr" id="bio">
+<div class="spot spot-b" data-objs="spot-lemon"></div>
 <h2 class="wk-h"><a class="tr-go" href={D.paths.trayectoria}>{U.bio.career}</a></h2>
 <div class="tr">
 <div class="tr-side"><p class="tr-y" aria-hidden="true"><span class="it" id="tr-y">{D.stages[0].y}</span></p><p class="tr-r" id="tr-r" aria-hidden="true">{D.stages[0].t}</p></div>
@@ -267,6 +275,7 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
 </div>
 </section>
 <section class="wk" id="proyectos">
+<div class="spot spot-p" data-objs="spot-pad"></div>
 <h2 class="wk-h">{U.work.title}</h2>
 {FEATURED.map((p) => <article class="case"><div class="case-top"><span>{p.kind}</span><span>{p.status}</span></div>
 <div class="media"><div class="in"><div class="lap"><div class="scr"><img src={p.gallery[0][0]} alt={H.shot + p.n} /></div><div class="base"></div></div></div><div class="cap"><span>{p.kind}<br>{p.role}</span><span>{p.stack.join(', ')}</span><span>{p.links[0][1] ? <a class="lk" href={p.links[0][1]} target="_blank" rel="noopener">{p.links[0][0]}</a> : <span class="lk priv">{p.links[0][0]}</span>}</span></div></div>
@@ -587,8 +596,8 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
 })();
 </script>
 <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script is:inline src="/js/objects.js"></script>
 <script is:inline src="/js/work.js"></script>
 <script is:inline src="/js/bio.js"></script>
+<script is:inline src="/js/objects.js"></script>
 </body>
 </html>

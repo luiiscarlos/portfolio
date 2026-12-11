@@ -2,10 +2,12 @@
 // La portada los lleva todos; Bio y Trabajo, dos cada una (data-objs en el contenedor).
 // Todos son diseños propios: un Fórmula 1 genérico de finales de los ochenta, un dragón negro y gris de bloques,
 // un balón de fútbol, un mando de videojuegos y un portátil con el editor abierto (la claqueta queda apartada). Se arrastran con el ratón o el dedo y giran.
+// Cada contenedor con data-objs (o el .hb de la portada) lleva su propia escena; los «spot-» son huecos sueltos por la página.
 (function () {
-  var hero = document.querySelector('[data-objs]') || document.querySelector('.hb');
-  if (!hero || !window.THREE) return;
-  var preset = hero.dataset.objs || 'home';
+  if (!window.THREE) return;
+  [].forEach.call(document.querySelectorAll('[data-objs], .hb'), mount);
+  function mount(hero, idx) {
+  var preset = hero.dataset.objs || 'home', spot = /^spot-/.test(preset);
   var T = THREE;
   var MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -180,6 +182,32 @@
   }
 
   // --- balón: 12 pentágonos negros y 20 hexágonos blancos, pintados píxel a píxel en una textura grande ---
+  // limón: perfil girado con las dos puntas, piel con poros finos, rabito y una hoja
+  function lemon() {
+    var pts = [];
+    for (var i = 0; i <= 64; i++) {
+      var y = -1.25 + 2.5 * i / 64, a = Math.abs(y);
+      var body = a < 1.08 ? 0.84 * Math.sqrt(1 - (a / 1.08) * (a / 1.08)) : 0, tip = a > 0.95 ? 0.24 * (1 - (a - 0.95) / 0.3) + 0.02 : 0;
+      pts.push(new T.Vector2(Math.max(body, tip, i === 0 || i === 64 ? 0 : 0.01), y));
+    }
+    var geo = new T.LatheGeometry(pts, 72), pa = geo.attributes.position, v = new T.Vector3();
+    for (var k = 0; k < pa.count; k++) { // poros: un relieve muy suave a lo largo y alrededor
+      v.fromBufferAttribute(pa, k);
+      var r = Math.hypot(v.x, v.z); if (r < 0.05) continue;
+      var f = 1 + 0.012 * Math.sin(v.y * 40) * Math.sin(Math.atan2(v.z, v.x) * 36);
+      pa.setXYZ(k, v.x * f, v.y, v.z * f);
+    }
+    geo.computeVertexNormals();
+    var g = new T.Group();
+    g.add(new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0xffc400, roughness: 0.42, metalness: 0 })));
+    var stem = new T.Mesh(new T.CylinderGeometry(0.04, 0.06, 0.16, 10), new T.MeshStandardMaterial({ color: 0x5b4a22, roughness: 0.9 }));
+    stem.position.y = 1.3; g.add(stem);
+    var leaf = new T.Mesh(new T.SphereGeometry(1, 24, 12), new T.MeshStandardMaterial({ color: 0x3f7d2c, roughness: 0.6, side: T.DoubleSide }));
+    leaf.scale.set(0.24, 0.62, 0.04); leaf.position.set(0.32, 1.42, 0); leaf.rotation.z = -1.0; g.add(leaf);
+    g.rotation.z = Math.PI / 2; // tumbado
+    var w = new T.Group(); w.add(g); w.rotation.set(0.25, 0.15, 0.2); w.userData.size = 3.0; return w;
+  }
+
   function ball() {
     var phi = (1 + Math.sqrt(5)) / 2, C = [];
     [[-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0], [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi], [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]]
@@ -514,12 +542,16 @@
   }
 
   // posición en fracción del ancho/alto visible (0,0 es el centro); escala respecto al ancho
-  var MAKE = { car: car, dragon: dragon, ball: ball, clapper: clapper, laptop: laptop, pad: pad };
+  var MAKE = { lemon: lemon, car: car, dragon: dragon, ball: ball, clapper: clapper, laptop: laptop, pad: pad };
   var PRESETS = {
     home: [['car', -0.27, 0.2, 0.27], ['dragon', 0.21, 0.24, 0.25], ['ball', 0.02, 0.2, 0.08], ['pad', 0.3, 0.01, 0.15], ['laptop', -0.06, -0.02, 0.19]],
     bio: [['ball', 0.41, 0.36, 0.07], ['car', 0.415, -0.12, 0.13]],
     trabajo: [['laptop', 0.27, 0.2, 0.15], ['pad', 0.07, 0.1, 0.11]],
-    contacto: [['dragon', 0.3, 0.3, 0.15], ['ball', 0.3, -0.02, 0.08]]
+    contacto: [['dragon', 0.3, 0.3, 0.15], ['ball', 0.3, -0.02, 0.08]],
+    // portada, por el camino: uno en cada hueco
+    'spot-dragon': [['dragon', 0, 0, 0.45]],
+    'spot-lemon': [['lemon', 0, 0, 0.3]],
+    'spot-pad': [['pad', 0, 0, 0.36]]
   };
   var items = (PRESETS[preset] || PRESETS.home).map(function (p) { return { n: p[0], o: MAKE[p[0]](), fx: p[1], fy: p[2], k: p[3] }; });
   canvas.setAttribute('aria-label', U.things + ': ' + items.map(function (it) { return NAMES[it.n]; }).join(', ').replace(/, ([^,]*)$/, U.and + '$1'));
@@ -626,7 +658,8 @@
     if (!visible) return;
     var dt = Math.min(clock.getDelta(), 0.05); if (MOTION) t += dt;
     physics(dt);
-    var lift = Math.min(scrollY / H, 1.2);
+    // el hero sube con el scroll; los huecos sueltos se quedan en su sitio
+    var lift = spot ? 0 : Math.min(scrollY / H, 1.2);
     items.forEach(function (it, i) {
       var o = it.o;
       o.rotation.y += it.vy; o.rotation.x += it.vx; it.vy *= 0.94; it.vx *= 0.94;
@@ -647,5 +680,6 @@
   }
   frame();
   requestAnimationFrame(function () { requestAnimationFrame(function () { canvas.style.opacity = '1'; }); });
-  window.SITE_OBJECTS = { items: items, renderer: renderer, camera: camera, canvas: canvas };
+  if (!idx) window.SITE_OBJECTS = { items: items, renderer: renderer, camera: camera, canvas: canvas };
+  }
 })();

@@ -71,6 +71,7 @@
   hookDetail(s1, '.b1-row', D.length - 1);
 
   wrap.appendChild(s1);
+  var spot = old.querySelector('.spot'); if (spot) s1.prepend(spot);
   old.hidden = true;
   if (MOTION) g.fromTo(s1.querySelectorAll('.b1-row i'), { scaleX: 0 }, { scaleX: 1, ease: 'none', stagger: 0.15, scrollTrigger: { trigger: s1.querySelector('.b1-chart'), start: 'top 80%', end: 'bottom 45%', scrub: 0.6 } });
 })();

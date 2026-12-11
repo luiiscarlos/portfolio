@@ -31,6 +31,7 @@ window.SUB = (function () {
       g.fromTo(ft.querySelector('.ft-bg'), { opacity: 0, scale: 1.15 }, { opacity: 0.95, scale: 1, ease: 'none', scrollTrigger: { trigger: ft, start: 'top bottom', end: 'bottom bottom', scrub: true } });
       var up = ft.querySelector('.up');
       if (window.cubeUp) window.cubeUp(up);
+      ft.querySelectorAll('.legal2 a').forEach(function (a) { a.addEventListener('mouseenter', function () { window.shuffleText(a); }); });
     }
     document.querySelectorAll('a[href="#top"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); if (lenis) lenis.scrollTo(0, { duration: 1.6 }); else scrollTo(0, 0); }); });
   }

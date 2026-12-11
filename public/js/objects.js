@@ -90,6 +90,8 @@
     // pontones planos y anchos, con la boca del radiador delante
     ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, paint);
     ext([[-1.1, 0.29], [-1.1, 0.76], [-2.3, 0.76], [-3.08, 0.5], [-3.08, 0.29]], 1.95, 0.08, red); // parte de atrás de los pontones, en rojo
+    // la cola de la carrocería, también roja, une los dos pontones por detrás: vista desde arriba forma una U
+    ext([[-2.3, 0.19], [-2.3, 1.13], [-3.1, 1.0], [-3.62, 0.8], [-3.66, 0.19]], 0.84, 0.03, red);
     [1, -1].forEach(function (sd) { box(0.06, 0.3, 0.5, 1.12, 0.5, sd * 0.68, black); box(3.0, 0.05, 0.06, -0.8, 0.7, sd * 1.0, trim); });
     // cabina abierta, parabrisas pequeño, casco y retrovisores
     var hole = new T.Mesh(new T.SphereGeometry(1, 28, 12), black); hole.scale.set(0.62, 0.1, 0.3); hole.position.set(0.25, 0.98, 0); g.add(hole);

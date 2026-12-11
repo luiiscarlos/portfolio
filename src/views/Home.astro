@@ -325,16 +325,7 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
   }
 
   // hover: letters shuffle and settle left to right
-  var GL = 'abcdefghijklmnopqrstuvwxyz0123456789#/+';
-  function shuffle(el) {
-    if (el._sh || el.children.length || !el.textContent.trim()) return;
-    el._sh = 1; var txt = el.textContent, n = 0;
-    var id = setInterval(function () {
-      n++;
-      el.textContent = txt.split('').map(function (c, i) { return c === ' ' || i < n / 2 ? c : GL[Math.random() * GL.length | 0]; }).join('');
-      if (n / 2 >= txt.length) { clearInterval(id); el.textContent = txt; el._sh = 0; }
-    }, 26);
-  }
+  var shuffle = window.shuffleText; // en cube-up.js, compartido con el botón de volver arriba de todas las páginas
   if (MOTION) document.querySelectorAll('header a, header button, [data-shuffle]').forEach(function (el) {
     el.addEventListener('mouseenter', function () { shuffle(el); });
   });

@@ -1,5 +1,17 @@
 // Cubo de volver arriba: gira despacio, acelera al pasar por encima y, al pulsarlo, sube rodando
 // cara a cara hasta arriba de la pantalla mientras la página hace scroll (el scroll lo pone cada página).
+
+// efecto de las letras al pasar el ratón (el mismo de la cabecera): se barajan y se colocan de izquierda a derecha
+window.shuffleText = function (el) {
+  var GL = 'abcdefghijklmnopqrstuvwxyz0123456789#/+';
+  if (el._sh || el.children.length || !el.textContent.trim()) return;
+  el._sh = 1; var txt = el.textContent, n = 0;
+  var id = setInterval(function () {
+    n++;
+    el.textContent = txt.split('').map(function (c, i) { return c === ' ' || i < n / 2 ? c : GL[Math.random() * GL.length | 0]; }).join('');
+    if (n / 2 >= txt.length) { clearInterval(id); el.textContent = txt; el._sh = 0; }
+  }, 26);
+};
 window.cubeUp = function (btn) {
   var g = window.gsap;
   if (!g || !btn || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -8,7 +20,8 @@ window.cubeUp = function (btn) {
   g.set(cube, { rotationX: -22 });
   var spin = g.to(cube, { rotationY: '+=360', duration: 9, ease: 'none', repeat: -1 });
   function speed(n) { g.to(spin, { timeScale: n, duration: 0.6, ease: 'power2.out' }); }
-  btn.addEventListener('pointerenter', function () { speed(5); });
+  var label = btn.querySelector('.up-t');
+  btn.addEventListener('pointerenter', function () { speed(5); if (label) window.shuffleText(label); });
   btn.addEventListener('pointerleave', function () { speed(1); });
   btn.addEventListener('click', function () {
     // un gemelo fijo en pantalla hace el viaje; el original se esconde hasta que acaba

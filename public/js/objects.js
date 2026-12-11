@@ -127,9 +127,9 @@
     });
     decal('TYPESCRIPT', 1.7, 0.36, '#111111', 0, 0.037, 0, 0, -Math.PI / 2, Math.PI / 2, rw); // encima del alerón trasero
     [1, -1].forEach(function (sd) { var sn = new T.Mesh(new T.PlaneGeometry(0.58, 0.58), numMat); sn.position.set(-0.4, 0.52, sd * 1.045); if (sd < 0) sn.rotation.y = Math.PI; g.add(sn); });
-    // ruedas lisas: las traseras, más grandes y mucho más anchas
+    // ruedas lisas: las traseras, solo un poco más grandes y anchas que las delanteras
     g.userData.wheels = [];
-    [[2.5, 0.55, 0.5, 1.25], [-2.6, 0.66, 0.78, 1.38]].forEach(function (q) {
+    [[2.5, 0.6, 0.56, 1.28], [-2.6, 0.64, 0.66, 1.32]].forEach(function (q) {
       [1, -1].forEach(function (sd) {
         var wh = new T.Group(), r = q[1], w = q[2];
         var tyre = new T.Mesh(new T.CylinderGeometry(r, r, w, 56), rubber); tyre.rotation.x = Math.PI / 2; wh.add(tyre);

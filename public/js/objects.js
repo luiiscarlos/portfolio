@@ -694,8 +694,8 @@
       });
       // líquido quieto, lleno al 62 %: sin recortes ni balanceo, que cada fotograma costaba mucho.
       // Es más estrecho que el frasco y empieza alto: así se ven las paredes y el fondo de vidrio grueso
-      var liquid = slab(1.36, 1.05, 0.38, 0.2, juice);
-      liquid.position.y = -0.7 + 1.05 / 2;
+      var liquid = slab(1.52, 1.35, 0.52, 0.24, juice);
+      liquid.position.y = -0.88 + 1.35 / 2;
       g.add(liquid);
       var bottle = slab(1.8, 2.1, 0.8, 0.3, glass);
       bottle.renderOrder = 2;
@@ -726,11 +726,11 @@
         lx.fillStyle = "#f3dcae";
         lx.textAlign = "center";
         lx.textBaseline = "alphabetic";
-        lx.font = '500 46px "Inter Tight", Arial, sans-serif';
-        lx.fillText("working with", 256, 250);
-        lx.font = 'italic 500 150px "Cormorant Garamond", Georgia, serif';
-        lx.fillText("you", 256, 365);
-        lx.font = '600 30px "Inter Tight", Arial, sans-serif';
+        lx.font = '500 58px "Inter Tight", Arial, sans-serif';
+        lx.fillText("working with", 256, 235);
+        lx.font = 'italic 500 190px "Cormorant Garamond", Georgia, serif';
+        lx.fillText("you", 256, 380);
+        lx.font = '600 38px "Inter Tight", Arial, sans-serif';
         lx.fillText("LUIS CARLOS", 256, 560);
         ltex.needsUpdate = true;
       }

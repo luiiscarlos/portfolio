@@ -944,7 +944,7 @@
         bt.position.set(-W(zb) * 0.82 - 0.012, H(zb) * 0.62, zb);
         g.add(bt);
       });
-      g.scale.z = 0.94; // algo más corto de delante a atrás
+      g.scale.z = 1.08; // algo más largo de delante a atrás
       g.position.y = -0.2;
       var w = new T.Group();
       w.add(g);

@@ -85,7 +85,7 @@
     // franja oscura a lo largo del morro y la cubierta
     // punta del morro en rojo y una línea roja que sigue hacia la cabina; más ancha que el monocasco para que asome
     ext([[4.05, 0.29], [4.28, 0.33], [4.4, 0.41], [4.36, 0.51], [4.16, 0.57], [3.5, 0.62], [3.5, 0.29]], 0.84, 0.03, red);
-    ext([[3.55, 0.46], [3.55, 0.6], [1.2, 0.6], [1.2, 0.46]], 0.84, 0.03, red); // franja recta y gruesa en el costado del morro, hasta casi la cabina
+    ext([[1.3, 0.29], [1.3, 0.87], [1.72, 0.82], [1.72, 0.29]], 0.84, 0.03, red); // banda roja que cruza el morro de lado a lado, delante de la cabina
     box(0.08, 0.3, 0.3, -0.33, 1.3, 0, black); // boca de la toma de aire
     // pontones planos y anchos, con la boca del radiador delante
     ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, paint);
@@ -107,9 +107,9 @@
     [1, -1].forEach(function (sd) { box(1.0, 1.35, 0.04, -3.75, 1.2, sd * 0.99, red); box(1.0, 0.18, 0.045, -3.75, 1.78, sd * 0.99, red); box(1.0, 0.05, 0.05, -3.75, 1.66, sd * 0.99, trim); });
     box(0.12, 0.9, 0.08, -3.4, 1.05, 0, accent);
     // número
-    var num = tex(256, 256, function (c, W) { c.fillStyle = '#f6f6f6'; c.fillRect(0, 0, W, W); c.fillStyle = '#111'; c.font = '700 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('21', W / 2, W / 2 + 8); });
-    var numMat = new T.MeshStandardMaterial({ map: num, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -2 });
-    var dn = new T.Mesh(new T.PlaneGeometry(0.42, 0.42), numMat); dn.position.set(2.7, 0.68, 0); dn.rotation.set(-Math.PI / 2 + 0.15, 0, -Math.PI / 2); g.add(dn);
+    var num = tex(256, 256, function (c, W) { c.fillStyle = '#111'; c.font = 'italic 800 190px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('21', W / 2, W / 2 + 8); });
+    var numMat = new T.MeshStandardMaterial({ map: num, transparent: true, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -2 }); // sin fondo: solo las cifras
+    var dn = new T.Mesh(new T.PlaneGeometry(0.55, 0.55), numMat); dn.position.set(2.7, 0.68, 0); dn.rotation.set(-Math.PI / 2 + 0.15, 0, -Math.PI / 2); g.add(dn);
     // «patrocinadores»: tecnologías que usa, escritas en negro como texto, sin sus logotipos
     function decal(txt, w, h, color, x, y, z, ry, rx, rz, parent) {
       var t = tex(512, 128, function (c, W, H) { c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle'; var fs = 96; do { c.font = 'italic 800 ' + fs + 'px Inter Tight, Arial'; fs -= 4; } while (c.measureText(txt).width > W - 16); c.fillText(txt, W / 2, H / 2 + 4); });
@@ -125,7 +125,7 @@
     });
     decal('DOCKER', 0.75, 0.19, '#111111', 2.05, 0.82, 0, -Math.PI / 2, -Math.PI / 2 + 0.12); // encima del morro, detrás de la punta roja
     decal('TYPESCRIPT', 1.7, 0.36, '#111111', 0, 0.037, 0, 0, -Math.PI / 2, Math.PI / 2, rw); // encima del alerón trasero
-    [1, -1].forEach(function (sd) { var sn = new T.Mesh(new T.PlaneGeometry(0.4, 0.4), numMat); sn.position.set(-0.4, 0.52, sd * 1.045); if (sd < 0) sn.rotation.y = Math.PI; g.add(sn); });
+    [1, -1].forEach(function (sd) { var sn = new T.Mesh(new T.PlaneGeometry(0.58, 0.58), numMat); sn.position.set(-0.4, 0.52, sd * 1.045); if (sd < 0) sn.rotation.y = Math.PI; g.add(sn); });
     // ruedas lisas: las traseras, más grandes y mucho más anchas
     g.userData.wheels = [];
     [[2.95, 0.55, 0.5, 1.25], [-2.6, 0.66, 0.78, 1.38]].forEach(function (q) {

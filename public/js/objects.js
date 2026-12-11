@@ -85,14 +85,12 @@
     // franja oscura a lo largo del morro y la cubierta
     // punta del morro en rojo y una línea roja que sigue hacia la cabina; más ancha que el monocasco para que asome
     ext([[4.05, 0.29], [4.28, 0.33], [4.4, 0.41], [4.36, 0.51], [4.16, 0.57], [3.5, 0.62], [3.5, 0.29]], 0.84, 0.03, red);
-    ext([[3.5, 0.63], [1.9, 0.78], [1.9, 0.68], [3.5, 0.53]], 0.84, 0.03, red);
+    ext([[3.55, 0.46], [3.55, 0.6], [1.2, 0.6], [1.2, 0.46]], 0.84, 0.03, red); // franja recta y gruesa en el costado del morro, hasta casi la cabina
     box(0.08, 0.3, 0.3, -0.33, 1.3, 0, black); // boca de la toma de aire
     // pontones planos y anchos, con la boca del radiador delante
     ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, paint);
     ext([[-1.1, 0.29], [-1.1, 0.76], [-2.3, 0.76], [-3.08, 0.5], [-3.08, 0.29]], 1.95, 0.08, red); // parte de atrás de los pontones, en rojo
     [1, -1].forEach(function (sd) { box(0.06, 0.3, 0.5, 1.12, 0.5, sd * 0.68, black); box(3.0, 0.05, 0.06, -0.8, 0.7, sd * 1.0, trim); });
-    // fondo plano que asoma por los lados
-    box(6.6, 0.05, 2.1, -0.6, 0.27, 0, accent);
     // cabina abierta, parabrisas pequeño, casco y retrovisores
     var hole = new T.Mesh(new T.SphereGeometry(1, 28, 12), black); hole.scale.set(0.62, 0.1, 0.3); hole.position.set(0.25, 0.98, 0); g.add(hole);
     var screen = new T.Mesh(new T.BoxGeometry(0.04, 0.18, 0.5), new T.MeshPhysicalMaterial({ color: 0x9fb4bd, roughness: 0.05, transparent: true, opacity: 0.5 })); screen.position.set(0.82, 1.02, 0); screen.rotation.z = -0.5; g.add(screen);
@@ -308,11 +306,11 @@
     return g;
   }
 
-  // --- mando de videojuegos, diseño propio: no copia el de ninguna consola (sin letras ni símbolos en los botones) ---
+  // --- mando de videojuegos negro, diseño propio: no copia el de ninguna consola (sin letras ni símbolos en los botones) ---
   function pad() {
     var g = new T.Group();
-    var shell = new T.MeshPhysicalMaterial({ color: 0xeeeeea, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 });
-    var dark = new T.MeshPhysicalMaterial({ color: 0x1b1b1e, roughness: 0.45, clearcoat: 0.4 });
+    var shell = new T.MeshPhysicalMaterial({ color: 0x060607, roughness: 0.6, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+    var dark = new T.MeshPhysicalMaterial({ color: 0x34343a, roughness: 0.45, clearcoat: 0.4 });
     var violet = new T.MeshPhysicalMaterial({ color: 0x5a2db8, roughness: 0.35, clearcoat: 0.8 });
     var red = new T.MeshPhysicalMaterial({ color: 0xb8000a, roughness: 0.35, clearcoat: 0.8 });
     // cuerpo: contorno con dos empuñaduras, extruido con bordes redondeados
@@ -328,7 +326,7 @@
     function cyl(r, h, x, y, z, mat, seg) { var m = new T.Mesh(new T.CylinderGeometry(r, r, h, seg || 32), mat); m.rotation.x = Math.PI / 2; m.position.set(x, y, z); g.add(m); return m; }
     // cruceta
     [[0.56, 0.18], [0.18, 0.56]].forEach(function (d) { var b = new T.Mesh(new T.BoxGeometry(d[0], d[1], 0.1), dark); b.position.set(-1.45, 0.25, Z + 0.04); g.add(b); });
-    cyl(0.34, 0.04, -1.45, 0.25, Z, new T.MeshStandardMaterial({ color: 0xd8d8d3, roughness: 0.6 }), 40);
+    cyl(0.34, 0.04, -1.45, 0.25, Z, new T.MeshStandardMaterial({ color: 0x232327, roughness: 0.6 }), 40);
     // cuatro botones: dos oscuros, uno morado y uno rojo
     [[0, 0.3, dark], [0.3, 0, red], [0, -0.3, dark], [-0.3, 0, violet]].forEach(function (b) { cyl(0.13, 0.12, 1.45 + b[0], 0.25 + b[1], Z + 0.04, b[2]); });
     // palancas: base hundida y capuchón que se inclina

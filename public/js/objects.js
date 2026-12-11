@@ -68,7 +68,7 @@
     var black = new T.MeshStandardMaterial({ color: 0x080808, roughness: 0.7 });
     var rubber = new T.MeshStandardMaterial({ color: 0x121212, roughness: 0.88 });
     var metal = new T.MeshStandardMaterial({ color: 0xb5b5b5, metalness: 1, roughness: 0.25 });
-    // colores al estilo del coche de Senna de 1988: blanco arriba, rojo fluorescente abajo y el 12; sin logotipos ni patrocinadores
+    // colores al estilo del coche de Senna de 1988: blanco arriba, rojo fluorescente abajo y el 21; sin logotipos ni patrocinadores
     var red = new T.MeshPhysicalMaterial({ color: 0xff1505, emissive: 0x5a0500, metalness: 0.05, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05 });
     var trim = new T.MeshPhysicalMaterial({ color: 0xf2f2ef, metalness: 0.1, roughness: 0.3, clearcoat: 1 });
     function ext(pts, depth, bevel, mat, z) {
@@ -105,7 +105,7 @@
     [1, -1].forEach(function (sd) { box(1.0, 1.35, 0.04, -3.75, 1.2, sd * 0.99, red); box(1.0, 0.18, 0.045, -3.75, 1.78, sd * 0.99, red); box(1.0, 0.05, 0.05, -3.75, 1.66, sd * 0.99, trim); });
     box(0.12, 0.9, 0.08, -3.4, 1.05, 0, accent);
     // número
-    var num = tex(256, 256, function (c, W) { c.fillStyle = '#f6f6f6'; c.fillRect(0, 0, W, W); c.fillStyle = '#111'; c.font = '700 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('12', W / 2, W / 2 + 8); });
+    var num = tex(256, 256, function (c, W) { c.fillStyle = '#f6f6f6'; c.fillRect(0, 0, W, W); c.fillStyle = '#111'; c.font = '700 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('21', W / 2, W / 2 + 8); });
     var numMat = new T.MeshStandardMaterial({ map: num, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -2 });
     var dn = new T.Mesh(new T.PlaneGeometry(0.42, 0.42), numMat); dn.position.set(2.7, 0.68, 0); dn.rotation.set(-Math.PI / 2 + 0.15, 0, -Math.PI / 2); g.add(dn);
     [1, -1].forEach(function (sd) { var sn = new T.Mesh(new T.PlaneGeometry(0.4, 0.4), numMat); sn.position.set(-0.4, 0.52, sd * 1.045); if (sd < 0) sn.rotation.y = Math.PI; g.add(sn); });

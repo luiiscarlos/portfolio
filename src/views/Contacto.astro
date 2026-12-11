@@ -100,7 +100,20 @@ const D = site(lang), U = D.ui, C = U.contact;
     if (!W3F_KEY) return Promise.reject(new Error('sin clave'));
     return fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: W3F_KEY, subject: C.subject, from_name: d.name, name: d.name, email: d.email, message: d.message, botcheck: d.botcheck })
+      // el correo lo leo yo: asunto con el nombre, remitente reconocible y campos con etiqueta en español,
+      // en el orden en que llegan (Web3Forms no deja cambiar el HTML del correo en el plan gratuito)
+      body: JSON.stringify({
+        access_key: W3F_KEY,
+        subject: '✦ ' + d.name + ' te ha escrito desde luisworks.dev',
+        from_name: d.name + ' · luisworks.dev',
+        replyto: d.email,
+        '💬 Mensaje': d.message,
+        '👤 Nombre': d.name,
+        '✉️ Correo': d.email,
+        '🌐 Idioma de la web': document.documentElement.lang === 'en' ? 'Inglés' : 'Español',
+        '🕒 Enviado': new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'full', timeStyle: 'short' }),
+        botcheck: d.botcheck
+      })
     }).then(function (r) { return r.json(); }).then(function (j) { if (!j.success) throw new Error(j.message || 'error'); return j; });
   }
 

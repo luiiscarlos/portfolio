@@ -21,6 +21,7 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
   - 2026-12-10: primera pasada hecha. Las páginas de design-ref (portada, trabajo, trayectoria, proyecto con la Tira, contacto con la Tarjeta) están en `src/pages/*.astro` casi tal cual, con scripts y estilos `is:inline`; los JS, el CSS y las imágenes van en `public/js`, `public/css` y `public/img`. Se quitaron las rutas antiguas (`/es/`, `/projects/`). Solo en español. Desde aquí se trabaja en el servidor de desarrollo (`npm run dev`; sale en el 4322 si el 4321 lo ocupa la web de Jorge Hache Film). Pendiente: limpiar proyecto y contacto (llevan todas las propuestas dentro), pasar GSAP, Lenis y Three a npm, decidir el inglés y borrar los componentes viejos. Desde el 2026-12-10 el diseño elegido es Estudio con el inicio B (referencia: scratchpad r18/a.html); lo que sigue en esta línea es el plan antiguo: campo de partículas (nombre → F1 → jugador → dragón → anillo), tema claro/oscuro y ES/EN.
 - [ ] **Añadir Nido y Hache Film** a `src/data/projects.ts` y `src/i18n/ui.ts` (ES/EN), con sus capturas. La de Nido es la versión con datos falsos.
 - [ ] **Más objetos para las partículas** a medida que lleguen ideas.
+- [~] **Formulario de contacto con Web3Forms y correo personalizado** (2026-12-11). Asunto con el nombre, remitente «Nombre · luisworks.dev», responder va al correo de quien escribe, campos con emoji y etiqueta en español (mensaje, nombre, correo, idioma, fecha en hora de Madrid). Pendiente: el access key del usuario.
 
 ## Hechas
 

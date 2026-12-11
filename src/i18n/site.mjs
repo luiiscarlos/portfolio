@@ -146,7 +146,7 @@ const TEXT = {
         msg: 'Tu mensaje', ph: 'Escribe aquí lo que me quieras contar.', name: 'Tu nombre', namePh: 'Cómo te llamas', email: 'Tu correo', emailPh: 'tu@correo.com',
         send: 'Enviar', sending: 'Enviando', errMsg: 'Escribe un mensaje, aunque sea corto.', errName: 'Falta tu nombre.', errEmail: 'Ese correo no parece válido.',
         off: 'El formulario aún no está conectado. Escríbeme a ', fail: 'No se ha podido enviar. Prueba otra vez o escríbeme a ',
-        sent: 'Enviado, ', reply: '. Te contesto a ', subject: 'Mensaje desde el portfolio'
+        sent: 'Enviado, ', reply: '. Te contesto a '
       },
       // páginas legales; los párrafos admiten enlaces (HTML propio, no viene de fuera)
       legal: {
@@ -271,7 +271,7 @@ const TEXT = {
         msg: 'Your message', ph: 'Write here whatever you want to tell me.', name: 'Your name', namePh: 'What’s your name', email: 'Your email', emailPh: 'you@email.com',
         send: 'Send', sending: 'Sending', errMsg: 'Write a message, even a short one.', errName: 'Your name is missing.', errEmail: 'That email doesn’t look valid.',
         off: 'The form isn’t connected yet. Email me at ', fail: 'It couldn’t be sent. Try again or email me at ',
-        sent: 'Sent, ', reply: '. I’ll reply to ', subject: 'Mensaje desde el portfolio (EN)'
+        sent: 'Sent, ', reply: '. I’ll reply to '
       },
       legal: {
         aria: 'Legal', privacy: 'Privacy', notice: 'Legal notice', updated: 'Last updated: December 2026',

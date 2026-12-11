@@ -33,3 +33,6 @@ HANDOFF.md
 # wrangler
 .wrangler/
 .dev.vars*
+
+# referencias de diseño (solo en local)
+design/

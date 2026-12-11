@@ -1,0 +1,45 @@
+---
+// Páginas legales (privacidad y aviso legal): mismo marco que las interiores, texto en dos columnas.
+import I18n from './I18n.astro';
+import { site } from '../i18n/site.mjs';
+const { lang, page } = Astro.props;
+const D = site(lang), U = D.ui, L = U.legal[page];
+---
+<!doctype html>
+<html lang={lang} data-page={page}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{U.title[page]}</title>
+<meta name="description" content={U.description}>
+<I18n lang={lang} page={page} />
+<script is:inline src="/js/loader.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/sub.css">
+<style is:inline>
+.lg{padding:24vh var(--gut) 14vh}
+.lg h1{margin:0;font-size:var(--t-xl);font-weight:400;letter-spacing:-.05em;line-height:.9}
+.lg-up{margin:3vh 0 10vh;font-size:var(--t-sm);color:var(--dim)}
+.lg-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2vh 4vw;padding:5vh 0;border-top:1px solid var(--line)}
+.lg-sec h2{margin:0;font-size:var(--t-m);font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.lg-sec p{margin:0 0 1em;max-width:62ch;font-size:var(--t-body);line-height:1.6;color:rgba(255,255,255,.82)}
+.lg-sec p:last-child{margin-bottom:0}
+.lg-sec a{color:#fff;text-underline-offset:3px}
+@media(max-width:860px){.lg-sec{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="top" class="lg">
+<h1>{L.title}</h1>
+<p class="lg-up">{U.legal.updated}</p>
+{L.sections.map(([h, ps]) => <section class="lg-sec"><h2>{h}</h2><div>{ps.map((p) => <p set:html={p} />)}</div></section>)}
+</main>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script is:inline src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script is:inline src="/js/cube-up.js"></script>
+<script is:inline src="/js/data.js"></script>
+<script is:inline>SUB.chrome('');</script>
+</body>
+</html>

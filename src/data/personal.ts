@@ -3,7 +3,7 @@
 export const personal = {
   name: "Luis Carlos",
   fullname: "Luis Carlos Caicedo Giraldo",
-  email: "luisccg2003@gmail.com",
+  email: "hello@luisworks.dev",
   github: "https://github.com/luiiscarlos",
   linkedin: "https://linkedin.com/in/luiiscarlos",
   // Sirve desde public/. Vacío = el enlace del footer y los botones de la

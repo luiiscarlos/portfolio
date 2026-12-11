@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuestas: volver arriba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--gut:16px;--sec:24vh;--t-xl:clamp(56px,9vw,150px);--t-l:clamp(36px,4.6vw,76px);--t-m:clamp(24px,2.4vw,36px);--t-body:17px;--t-sm:15px;--t-label:13px;--bg:#000;--ink:#fff;--dim:#8d8d8d;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{margin:0;font-family:'Inter Tight',Arial,sans-serif;font-size:var(--t-body);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.hd{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;padding:18px var(--gut);font-size:13px;font-weight:600;text-transform:uppercase;mix-blend-mode:difference}
+.hd nav{display:flex;gap:16px}.hd a{text-decoration:none}
+/* contenido de relleno: las mismas piezas que la portada, para tener algo que recorrer */
+.sec{padding:var(--sec) var(--gut) 0}
+.hero{min-height:100vh;display:flex;align-items:flex-end;padding:0 var(--gut) 6vh}
+.hero h1{margin:0;font-size:clamp(80px,17vw,300px);font-weight:400;letter-spacing:-.06em;line-height:.8}
+.sec h2{margin:0 0 6vh;font-size:var(--t-xl);font-weight:400;letter-spacing:-.055em;line-height:.9}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}
+.shots img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:10px;display:block}
+.shots p{margin:12px 0 0;color:var(--dim);font-size:var(--t-sm)}
+.lst{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lst li{display:grid;grid-template-columns:120px 1fr 1fr;gap:4vw;padding:3vh 0;border-bottom:1px solid var(--line);font-size:var(--t-m);letter-spacing:-.03em}
+.lst li span{font-size:var(--t-sm);color:var(--dim);letter-spacing:0}
+/* footer, como el de la portada */
+.ft{position:relative;margin-top:12vh;padding:28vh var(--gut) 14px;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:30vh;background:linear-gradient(#000,transparent);z-index:1}
+.ft-bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;filter:blur(70px) saturate(.6);opacity:.55;transform:scale(1.2)}
+.ft-bg img{width:100%;height:100%;object-fit:cover}
+.ft-in{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:4vw;flex-wrap:wrap}
+.mail{display:block;font-size:clamp(40px,5.4vw,92px);letter-spacing:-.055em;line-height:1;text-decoration:none}
+.soc{display:flex;gap:24px;margin-top:22px;font-size:var(--t-label);font-weight:600;text-transform:uppercase}
+.soc a{text-decoration:none}
+.legal{position:relative;z-index:2;display:flex;justify-content:space-between;margin-top:6vh;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:var(--t-label);font-weight:600;text-transform:uppercase}
+.slot{min-width:220px;display:flex;justify-content:flex-end}
+/* selector de propuestas */
+.sw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;gap:4px;padding:6px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(10,10,10,.8);backdrop-filter:blur(10px);font-size:13px;font-weight:600}
+.sw span{padding:8px 12px;color:var(--dim)}
+.sw button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px}
+.sw button[aria-pressed="true"]{background:#fff;color:#000}
+.sw button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ===== A: el cubo sube rodando ===== */
+.ua{all:unset;cursor:pointer;display:flex;align-items:center;gap:16px;font-size:var(--t-label);font-weight:600;text-transform:uppercase}
+.ua:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.ua:hover .ua-t,.ua:focus-visible .ua-t{text-decoration:underline;text-underline-offset:4px}
+.cube-s{width:48px;height:48px;perspective:320px;flex:none}
+.cube{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.45)}
+.cube svg{width:20px;height:20px}
+.cube .f0{transform:translateZ(24px)}.cube .f1{transform:rotateY(90deg) translateZ(24px)}.cube .f2{transform:rotateY(180deg) translateZ(24px)}
+.cube .f3{transform:rotateY(-90deg) translateZ(24px)}.cube .f4{transform:rotateX(90deg) translateZ(24px)}.cube .f5{transform:rotateX(-90deg) translateZ(24px)}
+.ghost{position:fixed;z-index:30;pointer-events:none}
+
+/* ===== B: anillo de progreso ===== */
+.ub{all:unset;cursor:pointer;position:fixed;right:var(--gut);bottom:var(--gut);z-index:30;display:flex;align-items:center;gap:14px;font-size:var(--t-label);font-weight:600;text-transform:uppercase;opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .5s,visibility .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.ub.on{opacity:1;visibility:visible;transform:none}
+.ub-t{opacity:0;transform:translateX(8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);white-space:nowrap}
+.ub:hover .ub-t,.ub:focus-visible .ub-t,.ub.end .ub-t{opacity:1;transform:none}
+.ub.on.end{transform:translateY(-52px)}
+.ub:focus-visible{outline:none}.ub:focus-visible .ub-r{outline:2px solid #fff;outline-offset:4px;border-radius:50%}
+.ub-r{position:relative;width:56px;height:56px;flex:none;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+.ub-r svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.ub-r circle{fill:none;stroke-width:1.5}
+.ub-r .bg{stroke:rgba(255,255,255,.18)}
+.ub-r .fg{stroke:#fff;stroke-linecap:round}
+.ub-r .ar{position:absolute;inset:0;display:grid;place-items:center}
+.ub-r .ar svg{width:18px;height:18px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ub:hover .ar svg{transform:translateY(-3px)}
+.ub-p{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s}
+
+/* ===== C: ascensor ===== */
+.uc{display:flex;align-items:flex-end;gap:22px}
+.uc-disp{text-align:right}
+.uc-disp small{display:block;font-size:var(--t-label);font-weight:600;text-transform:uppercase;color:var(--dim)}
+.uc-disp b{display:block;position:relative;width:5.6em;height:1.1em;overflow:hidden;font-weight:400;font-size:var(--t-m);letter-spacing:-.03em;line-height:1.1}
+.uc-disp b span{position:absolute;right:0;top:0;white-space:nowrap}
+.uc-pad{display:grid;gap:8px;padding:12px;border:1px solid rgba(255,255,255,.22);border-radius:30px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.uc-pad button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:var(--t-label);font-weight:600;text-transform:uppercase}
+.uc-pad i{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;font-style:normal;font-size:12px;transition:background .35s,color .35s,box-shadow .35s,border-color .35s}
+.uc-pad button:hover i,.uc-pad button:focus-visible i{border-color:#fff}
+.uc-pad button:focus-visible{outline:none}.uc-pad button:focus-visible i{outline:2px solid #fff;outline-offset:3px}
+.uc-pad button[aria-current="true"] i{background:#fff;color:#000;box-shadow:0 0 22px rgba(255,255,255,.55)}
+.uc-pad button.go i{animation:uc-blink .5s steps(2) infinite}
+@keyframes uc-blink{50%{background:transparent;color:#fff}}
+
+@media(max-width:860px){.shots{grid-template-columns:1fr}.lst li{grid-template-columns:1fr;gap:4px}.slot{min-width:0}.uc-disp{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><a href="#top">Luis Carlos</a><nav aria-label="Secciones"><a href="#trabajo">Trabajo</a><a href="#trayectoria">Bio</a><a href="#contacto">Contacto</a></nav></header>
+<main id="top">
+<section class="hero" id="inicio"><h1>Luis <span class="it">Carlos</span></h1></section>
+<section class="sec" id="trabajo"><h2>Trabajo</h2>
+<div class="shots"><figure style="margin:0"><img src="img/hache-film.png" alt="Captura de Jorge Hache Film"><p>Jorge Hache Film, web de autor</p></figure><figure style="margin:0"><img src="img/nido.png" alt="Captura de Nido"><p>Nido, cliente de correo</p></figure>
+<figure style="margin:0"><img src="img/academiq-home-page.png" alt="Captura de Academ-IQ"><p>Academ-IQ, e-learning</p></figure><figure style="margin:0"><img src="img/gomur-home.jpeg" alt="Captura de GoMur"><p>GoMur, app de transporte</p></figure></div></section>
+<section class="sec" id="trayectoria"><h2>Trayectoria</h2>
+<ol class="lst"><li><span class="it">2021</span>Grado medio en SMR<span>IES José Luis Martínez Palomo</span></li><li><span class="it">2023</span>Hospital Reina Sofía<span>Técnico informático</span></li><li><span class="it">2023</span>Grado superior en DAM<span>IES José Luis Martínez Palomo</span></li><li><span class="it">2024</span>QUO Telecom<span>Técnico de dispositivos móviles</span></li><li><span class="it">2025</span>Parker Work Systems<span>Desarrollador de software</span></li><li><span class="it">Hoy</span>Ahora<span>Estudiante y freelance</span></li></ol></section>
+<footer class="ft" id="contacto">
+<div class="ft-bg" aria-hidden="true"><img src="img/hache-film.png" alt=""><img src="img/gomur-home.jpeg" alt=""><img src="img/nido.png" alt=""></div>
+<div class="ft-in"><div><a class="mail" href="mailto:hello@luisworks.dev">hello@luisworks.dev</a><div class="soc"><a href="https://github.com/luiiscarlos">GitHub</a><a href="https://linkedin.com/in/luiiscarlos">LinkedIn</a><a href="#contacto">Currículum</a></div></div><div class="slot" id="slot"></div></div>
+<div class="legal"><span>© 2026 Luis Carlos Caicedo Giraldo</span><span>Murcia, España</span></div>
+</footer>
+</main>
+<div class="sw" role="group" aria-label="Propuestas de volver arriba"><span>Volver arriba</span><button type="button" data-v="a">A Cubo que sube</button><button type="button" data-v="b">B Anillo</button><button type="button" data-v="c">C Ascensor</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var g = gsap, ST = ScrollTrigger; g.registerPlugin(ST);
+  var MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lenis = null;
+  if (MOTION) {
+    lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ST.update);
+    g.ticker.add(function (t) { lenis.raf(t * 1000); });
+    g.ticker.lagSmoothing(0);
+  }
+  function goTo(y, dur, done) {
+    if (lenis) lenis.scrollTo(y, { duration: dur, easing: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }, onComplete: done });
+    else { scrollTo(0, typeof y === 'number' ? y : y.offsetTop); if (done) done(); }
+  }
+  function focusTop() { var h = document.querySelector('.hd a'); h.focus({ preventScroll: true }); }
+  var ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  var slot = document.getElementById('slot'), cleanup = [];
+  function off() { cleanup.forEach(function (f) { f(); }); cleanup = []; slot.innerHTML = ''; }
+
+  // A: el cubo gira despacio y se inclina hacia el cursor; al pulsarlo sube rodando cara a cara hasta arriba de la pantalla
+  function A() {
+    var faces = ''; for (var k = 0; k < 6; k++) faces += '<i class="f' + k + '">' + ARR + '</i>';
+    slot.innerHTML = '<button type="button" class="ua"><span class="cube-s" aria-hidden="true"><span class="cube">' + faces + '</span></span><span class="ua-t">Volver arriba</span></button>';
+    var btn = slot.querySelector('.ua'), cube = btn.querySelector('.cube');
+    var spin = MOTION ? g.to(cube, { rotationY: '+=360', duration: 9, ease: 'none', repeat: -1 }) : null;
+    if (MOTION) g.set(cube, { rotationX: -22 });
+    function hover(on) { if (spin) g.to(spin, { timeScale: on ? 5 : 1, duration: 0.6, ease: 'power2.out' }); }
+    btn.addEventListener('pointerenter', function () { hover(true); });
+    btn.addEventListener('pointerleave', function () { hover(false); });
+    btn.addEventListener('click', function () {
+      if (!MOTION) { goTo(0, 0); focusTop(); return; }
+      // un cubo gemelo, fijo en pantalla, hace el viaje mientras la página sube
+      var r = btn.querySelector('.cube-s').getBoundingClientRect(), gh = btn.querySelector('.cube-s').cloneNode(true);
+      gh.className = 'cube-s ghost'; gh.style.left = r.left + 'px'; gh.style.top = r.top + 'px'; document.body.appendChild(gh);
+      var c2 = gh.querySelector('.cube'); g.set(c2, { rotationX: -22, rotationY: g.getProperty(cube, 'rotationY') });
+      g.set(btn.querySelector('.cube-s'), { opacity: 0 });
+      var steps = Math.max(4, Math.round((r.top - 70) / 48)), dist = r.top - 64;
+      var tl = g.timeline({ onComplete: function () { gh.remove(); g.to(btn.querySelector('.cube-s'), { opacity: 1, duration: 0.6 }); } });
+      tl.to(c2, { rotationX: '+=' + 90 * steps, rotationY: '+=90', duration: 1.6, ease: 'power2.inOut' }, 0)
+        .to(gh, { y: -dist, duration: 1.6, ease: 'power2.inOut' }, 0)
+        .to(gh, { scale: 0.4, opacity: 0, duration: 0.5, ease: 'power2.in' }, 1.5);
+      goTo(0, 1.9, focusTop);
+    });
+    cleanup.push(function () { if (spin) spin.kill(); });
+  }
+
+  // B: el anillo se llena con lo que llevas recorrido; al pulsarlo se vacía mientras subes
+  function B() {
+    var R = 26, C = 2 * Math.PI * R;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ub'; b.setAttribute('aria-label', 'Volver arriba');
+    b.innerHTML = '<span class="ub-t" aria-hidden="true">Volver arriba</span><span class="ub-r"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="' + R + '"/><circle class="fg" cx="28" cy="28" r="' + R + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg><span class="ar">' + ARR + '</span></span>';
+    document.body.appendChild(b);
+    var fg = b.querySelector('.fg');
+    function upd() {
+      var max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
+      fg.setAttribute('stroke-dashoffset', String(C * (1 - p)));
+      b.classList.toggle('on', scrollY > innerHeight * 0.6);
+      b.classList.toggle('end', p > 0.97);
+    }
+    addEventListener('scroll', upd, { passive: true }); upd();
+    b.addEventListener('click', function () {
+      if (MOTION) g.fromTo(b.querySelector('.ar svg'), { y: 0 }, { y: -40, opacity: 0, duration: 0.45, ease: 'power2.in', onComplete: function () { g.fromTo(b.querySelector('.ar svg'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', delay: 0.9 }); } });
+      goTo(0, 1.8, focusTop);
+    });
+    cleanup.push(function () { removeEventListener('scroll', upd); b.remove(); });
+  }
+
+  // C: un panel de ascensor; la planta en la que estás está encendida y el indicador va contando plantas al viajar
+  function C() {
+    var FL = [['inicio', 'Inicio'], ['trabajo', 'Trabajo'], ['trayectoria', 'Trayectoria'], ['contacto', 'Contacto']];
+    slot.innerHTML = '<div class="uc"><div class="uc-disp" aria-live="polite"><small>Planta</small><b><span>Contacto</span></b></div><nav class="uc-pad" aria-label="Ir a otra planta">' +
+      FL.map(function (f, k) { return '<button type="button" data-k="' + k + '"><i aria-hidden="true">' + k + '</i>' + f[1] + '</button>'; }).join('') + '</nav></div>';
+    var btns = slot.querySelectorAll('.uc-pad button'), disp = slot.querySelector('.uc-disp b'), cur = -1, moving = false;
+    function show(k, dir) {
+      if (k === cur) return;
+      var old = disp.firstChild, nw = document.createElement('span'); nw.textContent = FL[k][1];
+      if (MOTION && old && dir) { disp.appendChild(nw); g.fromTo(nw, { yPercent: 100 * dir }, { yPercent: 0, duration: 0.35, ease: 'power2.out' }); g.to(old, { yPercent: -100 * dir, duration: 0.35, ease: 'power2.out', onComplete: function () { old.remove(); } }); }
+      else { disp.innerHTML = ''; disp.appendChild(nw); }
+      btns.forEach(function (b, i) { b.setAttribute('aria-current', String(i === k)); });
+      cur = k;
+    }
+    // la planta encendida sigue al scroll
+    var tr = FL.map(function (f, k) { return ST.create({ trigger: '#' + f[0], start: 'top 55%', end: 'bottom 55%', onToggle: function (s) { if (s.isActive && !moving) show(k, k > cur ? -1 : 1); } }); });
+    show(3);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = +b.dataset.k; if (k === cur || moving) return;
+        moving = true; b.classList.add('go');
+        var from = cur, step = k > from ? 1 : -1, n = Math.abs(k - from), dur = 0.7 + n * 0.45;
+        // el indicador pasa por cada planta intermedia, como un ascensor de verdad
+        for (var i = 1; i <= n; i++) (function (i) { setTimeout(function () { show(from + step * i, -step); }, (dur * 1000 / n) * (i - 0.4)); })(i);
+        goTo(k === 0 ? 0 : document.getElementById(FL[k][0]), dur, function () { moving = false; b.classList.remove('go'); if (k === 0) focusTop(); });
+      });
+    });
+    cleanup.push(function () { tr.forEach(function (t) { t.kill(); }); });
+  }
+
+  var V = { a: A, b: B, c: C }, sw = document.querySelector('.sw');
+  function pick(v) {
+    off(); (V[v] || A)();
+    sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
+    history.replaceState(null, '', '?v=' + v);
+  }
+  sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(b.dataset.v); });
+  var q = new URLSearchParams(location.search).get('v');
+  pick(V[q] ? q : 'a');
+  window.__pick = pick;
+})();
+</script>
+</body>
+</html>

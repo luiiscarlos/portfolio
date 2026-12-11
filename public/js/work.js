@@ -57,16 +57,15 @@
 
   // los otros cuatro: una frase con sus nombres y un botón que abre el panel con los 7
   var card = sec.querySelector('.more-card');
-  var SHOWN = ['Jorge Hache Film', 'Nido'];
-  var names = [].map.call(document.querySelectorAll('#pj-ov li b'), function (b) { return b.textContent; }).filter(function (n) { return SHOWN.indexOf(n) < 0; });
+  var DATA = window.DATA, U = DATA.ui, IDS = ['hache-film', 'nido'];
+  var names = DATA.projects.filter(function (p) { return IDS.indexOf(p.id) < 0; }).map(function (p) { return p.n; });
   var btn = document.createElement('div'); btn.className = 'mo-btn';
-  btn.innerHTML = '<p>Y ' + names.join(', ').replace(/, ([^,]*)$/, ' y $1') + '.</p><a class="mo-a" href="/trabajo">Ver más</a>';
+  btn.innerHTML = '<p>' + U.work.others.replace('{list}', names.join(', ').replace(/, ([^,]*)$/, U.and + '$1')) + '</p><a class="mo-a" href="' + DATA.paths.trabajo + '">' + U.work.more + '</a>';
   card.replaceWith(btn);
 
   // cada tarjeta lleva a su página de detalle: el título es el enlace (teclado) y toda la tarjeta responde al clic
-  var IDS = ['hache-film', 'nido'];
   sec.querySelectorAll('.case:not(.more-card)').forEach(function (c, k) {
-    var url = '/proyecto?p=' + IDS[k], h = c.querySelector('h3');
+    var url = DATA.paths.proyecto + '?p=' + IDS[k], h = c.querySelector('h3');
     if (h) h.innerHTML = '<a class="case-link" href="' + url + '">' + h.innerHTML + '</a>';
     c.addEventListener('click', function (e) { if (!e.target.closest('a')) location.href = url; });
   });

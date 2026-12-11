@@ -12,7 +12,7 @@
   var canvas = document.createElement('canvas');
   canvas.className = 'objs';
   canvas.setAttribute('role', 'img');
-  var NAMES = { car: 'un Fórmula 1', dragon: 'un dragón verde de bloques', ball: 'un balón de fútbol', clapper: 'una claqueta de cine' };
+  var U = window.DATA.ui, NAMES = U.objects, CL = U.clapper;
   // aparece con un fundido cuando ya ha pintado el primer fotograma
   canvas.style.opacity = '0'; canvas.style.transition = 'opacity 1.2s ease';
   hero.appendChild(canvas);
@@ -167,8 +167,8 @@
       c.fillStyle = '#121212'; c.fillRect(0, 0, W, Hh);
       c.strokeStyle = '#d8d8d8'; c.lineWidth = 4;
       [[40, 250, W - 40, 250], [40, 470, W - 40, 470], [W / 2, 250, W / 2, 660]].forEach(function (l) { c.beginPath(); c.moveTo(l[0], l[1]); c.lineTo(l[2], l[3]); c.stroke(); });
-      c.fillStyle = '#f2f2f2'; c.font = '600 96px Inter Tight, Arial'; c.fillText('PELIS Y SERIES', 50, 170);
-      c.font = '600 44px Inter Tight, Arial'; c.fillStyle = '#8a8a8a'; c.fillText('ESCENA', 60, 330); c.fillText('TOMA', W / 2 + 30, 330); c.fillText('FAVORITAS', 60, 550); c.fillText('POR VER', W / 2 + 30, 550);
+      c.fillStyle = '#f2f2f2'; c.font = '600 96px Inter Tight, Arial'; c.fillText(CL[0], 50, 170);
+      c.font = '600 44px Inter Tight, Arial'; c.fillStyle = '#8a8a8a'; c.fillText(CL[1], 60, 330); c.fillText(CL[2], W / 2 + 30, 330); c.fillText(CL[3], 60, 550); c.fillText(CL[4], W / 2 + 30, 550);
       c.fillStyle = '#f2f2f2'; c.font = '500 110px Inter Tight, Arial'; c.fillText('01', 60, 440); c.fillText('01', W / 2 + 30, 440);
     });
     var st = tex(1024, 128, stripes);
@@ -195,7 +195,7 @@
     contacto: [['dragon', 0.3, 0.3, 0.15], ['ball', 0.3, -0.02, 0.08]]
   };
   var items = (PRESETS[preset] || PRESETS.home).map(function (p) { return { n: p[0], o: MAKE[p[0]](), fx: p[1], fy: p[2], k: p[3] }; });
-  canvas.setAttribute('aria-label', 'Cosas que me gustan: ' + items.map(function (it) { return NAMES[it.n]; }).join(', ').replace(/, ([^,]*)$/, ' y $1'));
+  canvas.setAttribute('aria-label', U.things + ': ' + items.map(function (it) { return NAMES[it.n]; }).join(', ').replace(/, ([^,]*)$/, U.and + '$1'));
   items.forEach(function (it, i) {
     var holder = new T.Group(); holder.add(it.o); scene.add(holder);
     it.h = holder; it.base = it.o.rotation.clone(); it.vx = 0; it.vy = 0; it.ph = i * 1.7;

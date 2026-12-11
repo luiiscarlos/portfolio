@@ -1,12 +1,18 @@
 ---
-// Generada desde design-ref/trayectoria.html. Mientras siga así, los cambios se hacen aquí.
+// Bio: sobre mí y la trayectoria.
+import I18n from './I18n.astro';
+import { site } from '../i18n/site.mjs';
+const { lang } = Astro.props;
+const D = site(lang), U = D.ui;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang} data-page="trayectoria">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bio · Luis Carlos</title>
+<title>{U.title.trayectoria}</title>
+<meta name="description" content={U.description}>
+<I18n lang={lang} page="trayectoria" />
 <script is:inline src="/js/loader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
@@ -96,15 +102,12 @@
       (st.extra.length ? '<p class="ex"><b>' + esc(st.extraTitle) + '</b>' + st.extra.map(esc).join(', ') + '</p>' : '');
   }
   main.innerHTML =
-    '<section class="t-about" data-objs="bio"><figure><img src="/img/retrato.jpg" alt="Luis Carlos Caicedo Giraldo" width="1086" height="1448"></figure><div><h1>Sobre mí</h1>' +
-    '<p>Soy de Murcia y estudio Ingeniería Informática en la UNIR, la Universidad Internacional de La Rioja.</p>' +
-    '<p>Me gusta programar cualquier cosa que me sirva para aprender.</p>' +
-    '<p>Soy exigente con lo que hago. Si algo no me convence lo digo claro y lo empiezo de nuevo, y este portfolio lo he rehecho unas quince veces hasta dar con él. Me importa que lo que hago tenga algo mío.</p>' +
-    '<p>También hago encargos freelance de cualquier tamaño, desde un portfolio hasta proyectos más grandes y largos.</p></div></section>' +
-    '<section class="t-tl"><h2>Trayectoria</h2>' +
-    '<div class="t-scale" aria-label="Línea de tiempo"><i class="t-axis"></i>' + years + segs + '</div>' +
+    '<section class="t-about" data-objs="bio"><figure><img src="/img/retrato.jpg" alt="Luis Carlos Caicedo Giraldo" width="1086" height="1448"></figure><div><h1>' + esc(S.U.bio.title) + '</h1>' +
+    S.U.bio.about.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></section>' +
+    '<section class="t-tl"><h2>' + S.U.bio.career + '</h2>' +
+    '<div class="t-scale" aria-label="' + S.U.bio.timeline + '"><i class="t-axis"></i>' + years + segs + '</div>' +
     '<ol class="t-list">' + T.map(function (st, k) {
-      var head = '<span class="y it">' + esc(st.y) + '</span><b>' + esc(st.t) + '</b><span class="w">' + esc(st.where) + ', ' + esc(st.when.charAt(0).toLowerCase() + st.when.slice(1)) + '</span>';
+      var head = '<span class="y it">' + esc(st.y) + '</span><b>' + esc(st.t) + '</b><span class="w">' + esc(st.where) + ', ' + esc(S.lc(st.when)) + '</span>';
       var body = more(st);
       return '<li id="cap-' + k + '" class="open"><div class="t-row">' + head + (body ? '<i class="pm" aria-hidden="true"></i>' : '') + '</div>' + (body ? '<div class="t-more"><div class="t-in"><div>' + body + '</div></div></div>' : '') + '</li>';
     }).join('') + '</ol></section>';

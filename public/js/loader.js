@@ -23,7 +23,7 @@
 
   var bar = d.createElement('div');
   bar.className = 'ld-bar';
-  bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-label', 'Cargando la página');
+  bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-label', (window.DATA && DATA.ui.loading) || 'Cargando la página');
   bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100');
   html.appendChild(bar);
 

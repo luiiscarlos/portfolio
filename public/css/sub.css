@@ -15,6 +15,7 @@ img{display:block;max-width:100%}
 .hd a{text-decoration:none}.hd a:hover,.hd a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .hd nav{display:flex;gap:16px}
 .hd [aria-current=page]{text-decoration:underline;text-underline-offset:4px}
+.hd .lang{color:var(--dim);padding-left:16px;border-left:1px solid var(--line)}.hd .lang:hover,.hd .lang:focus-visible{color:var(--ink)}
 
 .sh{margin:0;font-size:var(--t-xl);font-weight:400;letter-spacing:-.05em;line-height:.9}
 .lbl{font-size:var(--t-label);font-weight:600;color:var(--dim)}

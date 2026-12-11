@@ -1,12 +1,18 @@
 ---
 // Contacto: el mensaje se escribe en grande, palabra a palabra, y se envía con Web3Forms.
+import I18n from './I18n.astro';
+import { site } from '../i18n/site.mjs';
+const { lang } = Astro.props;
+const D = site(lang), U = D.ui, C = U.contact;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang} data-page="contacto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contacto · Luis Carlos</title>
+<title>{U.title.contacto}</title>
+<meta name="description" content={U.description}>
+<I18n lang={lang} page="contacto" />
 <script is:inline src="/js/loader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
@@ -62,12 +68,12 @@
 <body>
 <main id="top">
 <section class="c-main" data-objs="contacto">
-<h1>Hablemos</h1>
-<p class="c-lead">Para un puesto, un proyecto freelance o solo para saludar.</p>
+<h1>{C.title}</h1>
+<p class="c-lead">{C.lead}</p>
 <div class="c-body">
 <form class="fc" novalidate>
-<label class="box msg"><span>Tu mensaje</span><div class="big"><div class="mirror" aria-hidden="true"><span class="ph">Escribe aquí lo que me quieras contar.</span></div><textarea name="message" aria-label="Tu mensaje"></textarea></div></label>
-<div class="c-row"><label class="box fld"><span>Tu nombre</span><input name="name" autocomplete="name" placeholder="Cómo te llamas"></label><label class="box fld"><span>Tu correo</span><input name="email" type="email" autocomplete="email" placeholder="tu@correo.com"></label><button class="pill" type="submit">Enviar</button></div>
+<label class="box msg"><span>{C.msg}</span><div class="big"><div class="mirror" aria-hidden="true"><span class="ph">{C.ph}</span></div><textarea name="message" aria-label={C.msg}></textarea></div></label>
+<div class="c-row"><label class="box fld"><span>{C.name}</span><input name="name" autocomplete="name" placeholder={C.namePh}></label><label class="box fld"><span>{C.email}</span><input name="email" type="email" autocomplete="email" placeholder={C.emailPh}></label><button class="pill" type="submit">{C.send}</button></div>
 <input class="hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
 <span class="err" aria-live="polite"></span>
 </form>
@@ -82,7 +88,7 @@
 <script is:inline src="/js/data.js"></script>
 <script is:inline>
 (function () {
-  var S = SUB, g = S.g, MOTION = S.MOTION, esc = S.esc, D = S.D;
+  var S = SUB, g = S.g, MOTION = S.MOTION, esc = S.esc, D = S.D, C = S.U.contact;
   S.chrome('contacto');
 
   // Clave de acceso de Web3Forms (es pública, va en el navegador). Mientras esté vacía, el formulario
@@ -92,12 +98,12 @@
     if (!W3F_KEY) return Promise.reject(new Error('sin clave'));
     return fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: W3F_KEY, subject: 'Mensaje desde el portfolio', from_name: d.name, name: d.name, email: d.email, message: d.message, botcheck: d.botcheck })
+      body: JSON.stringify({ access_key: W3F_KEY, subject: C.subject, from_name: d.name, name: d.name, email: d.email, message: d.message, botcheck: d.botcheck })
     }).then(function (r) { return r.json(); }).then(function (j) { if (!j.success) throw new Error(j.message || 'error'); return j; });
   }
 
   var f = document.querySelector('.fc'), err = f.querySelector('.err'), ta = f.message, mir = f.querySelector('.mirror'), big = f.querySelector('.big'), box = f.querySelector('.msg');
-  var FAIL = 'No se ha podido enviar. Prueba otra vez o escríbeme a <a href="mailto:' + D.email + '">' + D.email + '</a>.';
+  var FAIL = esc(C.fail) + '<a href="mailto:' + D.email + '">' + D.email + '</a>.';
 
   // lo que escribes se pinta en grande; la palabra nueva entra desde el desenfoque
   var PH = mir.innerHTML, prev = [];
@@ -119,9 +125,9 @@
     var n = f.name.value.trim(), e = f.email.value.trim(), m = ta.value.trim();
     [f.name, f.email, ta].forEach(function (x) { x.removeAttribute('aria-invalid'); x.closest('.box').classList.remove('bad'); });
     function bad(x, t) { x.setAttribute('aria-invalid', 'true'); x.closest('.box').classList.add('bad'); x.focus({ preventScroll: true }); return t; }
-    if (m.length < 5) return bad(ta, 'Escribe un mensaje, aunque sea corto.');
-    if (!n) return bad(f.name, 'Falta tu nombre.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return bad(f.email, 'Ese correo no parece válido.');
+    if (m.length < 5) return bad(ta, C.errMsg);
+    if (!n) return bad(f.name, C.errName);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return bad(f.email, C.errEmail);
     return '';
   }
 
@@ -129,19 +135,19 @@
     ev.preventDefault();
     var p = check(); err.textContent = p; if (p) return;
     var b = f.querySelector('.pill'), d = { name: f.name.value.trim(), email: f.email.value.trim(), message: ta.value.trim(), botcheck: f.botcheck.checked };
-    b.disabled = true; b.textContent = 'Enviando';
+    b.disabled = true; b.textContent = C.sending;
     send(d).then(function () {
       // las palabras suben y se desenfocan, y entra el mensaje de enviado letra a letra
       function out() {
-        f.innerHTML = '<p class="done" tabindex="-1">Enviado, <span class="it">' + esc(d.name) + '</span>. Te contesto a ' + esc(d.email) + '.</p>';
+        f.innerHTML = '<p class="done" tabindex="-1">' + esc(C.sent) + '<span class="it">' + esc(d.name) + '</span>' + esc(C.reply) + esc(d.email) + '.</p>';
         var dn = f.querySelector('.done'); dn.focus({ preventScroll: true });
         if (MOTION) g.from(S.split(dn), { yPercent: 100, opacity: 0, filter: 'blur(12px)', duration: 1.1, stagger: 0.015, ease: 'expo.out' });
       }
       if (MOTION) g.to([].slice.call(mir.querySelectorAll('span')).concat([].slice.call(f.querySelectorAll('.box, .pill'))), { y: -60, opacity: 0, filter: 'blur(14px)', duration: 0.7, stagger: 0.02, ease: 'power2.in', onComplete: out });
       else out();
     }).catch(function (e) {
-      err.innerHTML = e.message === 'sin clave' ? 'El formulario aún no está conectado. Escríbeme a <a href="mailto:' + D.email + '">' + D.email + '</a>.' : FAIL;
-      b.disabled = false; b.textContent = 'Enviar';
+      err.innerHTML = e.message === 'sin clave' ? esc(C.off) + '<a href="mailto:' + D.email + '">' + D.email + '</a>.' : FAIL;
+      b.disabled = false; b.textContent = C.send;
     });
   });
 

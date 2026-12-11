@@ -8,22 +8,17 @@ import tailwindcss from "@tailwindcss/vite";
 // https://astro.build/config
 export default defineConfig({
   site: "https://luisworks.dev",
-  i18n: {
-    defaultLocale: "en",
-    locales: ["en", "es"],
-    routing: {
-      // El idioma por defecto vive en "/" y el español en "/es/".
-      prefixDefaultLocale: false,
-    },
+  // Las rutas de idioma son carpetas propias: /es/... y /en/... (src/pages/es, src/pages/en).
+  // Las direcciones antiguas sin idioma llevan a la versión en español.
+  redirects: {
+    "/trabajo": "/es/trabajo/",
+    "/trayectoria": "/es/trayectoria/",
+    "/proyecto": "/es/proyecto/",
+    "/contacto": "/es/contacto/",
   },
   integrations: [
     react(),
-    sitemap({
-      i18n: {
-        defaultLocale: "en",
-        locales: { en: "en", es: "es" },
-      },
-    }),
+    sitemap({ filter: (page) => page !== "https://luisworks.dev/" }),
   ],
   vite: {
     plugins: [tailwindcss()],

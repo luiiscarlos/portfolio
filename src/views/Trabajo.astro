@@ -1,12 +1,18 @@
 ---
-// Generada desde design-ref/trabajo.html. Mientras siga así, los cambios se hacen aquí.
+// Trabajo: la lista de los siete proyectos.
+import I18n from './I18n.astro';
+import { site } from '../i18n/site.mjs';
+const { lang } = Astro.props;
+const D = site(lang), U = D.ui;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang} data-page="trabajo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trabajo · Luis Carlos</title>
+<title>{U.title.trabajo}</title>
+<meta name="description" content={U.description}>
+<I18n lang={lang} page="trabajo" />
 <script is:inline src="/js/loader.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
@@ -55,10 +61,10 @@
   S.chrome('trabajo');
   var P = D.projects, main = document.getElementById('top');
   function name(p) { return p.nIt ? esc(p.n.slice(0, -p.nIt.length)) + '<span class="it">' + esc(p.nIt) + '</span>' : esc(p.n); }
-  main.innerHTML = '<section class="w-hero" data-objs="trabajo"><h1>Trabajo</h1><p>Los ' + P.length + ' proyectos: apps, webs y backend, del trabajo en empresa a lo que hago por mi cuenta.</p></section>' +
+  main.innerHTML = '<section class="w-hero" data-objs="trabajo"><h1>' + S.U.work.title + '</h1><p>' + S.U.work.lead.replace('{n}', P.length) + '</p></section>' +
     '<ul class="w-list">' + P.map(function (p, k) {
       var img = p.gallery[0];
-      return '<li><a class="w-row" href="/proyecto?p=' + p.id + '" data-k="' + k + '">' +
+      return '<li><a class="w-row" href="' + S.project(p.id) + '" data-k="' + k + '">' +
         (img ? '<span class="w-th"><img src="' + img[0] + '" alt="" loading="lazy"></span>' : '<span class="w-th none"></span>') +
         '<span class="w-name">' + name(p) + '</span>' +
         '<span class="w-meta"><b>' + esc(p.kind) + '</b>' + esc(p.role) + ', ' + esc(p.status.charAt(0).toLowerCase() + p.status.slice(1)) + '</span>' +

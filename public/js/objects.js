@@ -68,6 +68,9 @@
     var black = new T.MeshStandardMaterial({ color: 0x080808, roughness: 0.7 });
     var rubber = new T.MeshStandardMaterial({ color: 0x121212, roughness: 0.88 });
     var metal = new T.MeshStandardMaterial({ color: 0xb5b5b5, metalness: 1, roughness: 0.25 });
+    // librea propia: blanco con morado, el color del dragón, y una línea naranja
+    var violet = new T.MeshPhysicalMaterial({ color: 0x5a2db8, metalness: 0.15, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05 });
+    var orange = new T.MeshPhysicalMaterial({ color: 0xff6a1f, metalness: 0.1, roughness: 0.3, clearcoat: 1 });
     function ext(pts, depth, bevel, mat, z) {
       var sh = new T.Shape(); pts.forEach(function (q, i) { i ? sh.lineTo(q[0], q[1]) : sh.moveTo(q[0], q[1]); });
       var geo = new T.ExtrudeGeometry(sh, { depth: depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 16 });
@@ -78,11 +81,11 @@
     // monocasco con la cubierta del motor y la toma de aire encima del piloto
     ext([[4.35, 0.32], [4.35, 0.42], [3.2, 0.56], [1.9, 0.74], [0.75, 0.92], [0.2, 0.98], [-0.25, 1.05], [-0.45, 1.5], [-1.0, 1.5], [-1.5, 1.28], [-3.1, 0.9], [-3.55, 0.7], [-3.55, 0.3], [4.35, 0.3]], 0.62, 0.1, paint);
     // franja oscura a lo largo del morro y la cubierta
-    ext([[4.3, 0.44], [3.2, 0.58], [1.9, 0.76], [1.9, 0.7], [3.2, 0.52], [4.3, 0.38]], 0.66, 0.03, accent);
+    ext([[4.3, 0.44], [3.2, 0.58], [1.9, 0.76], [1.9, 0.7], [3.2, 0.52], [4.3, 0.38]], 0.66, 0.03, violet);
     box(0.08, 0.32, 0.5, -0.32, 1.3, 0, black); // boca de la toma de aire
     // pontones planos y anchos, con la boca del radiador delante
-    ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, paint);
-    [1, -1].forEach(function (sd) { box(0.06, 0.3, 0.5, 1.12, 0.5, sd * 0.68, black); box(3.0, 0.05, 0.06, -0.8, 0.7, sd * 1.0, accent); });
+    ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, violet);
+    [1, -1].forEach(function (sd) { box(0.06, 0.3, 0.5, 1.12, 0.5, sd * 0.68, black); box(3.0, 0.05, 0.06, -0.8, 0.7, sd * 1.0, orange); });
     // fondo plano que asoma por los lados
     box(6.6, 0.05, 2.1, -0.6, 0.27, 0, accent);
     // cabina abierta, parabrisas pequeño, casco y retrovisores
@@ -90,15 +93,15 @@
     var screen = new T.Mesh(new T.BoxGeometry(0.04, 0.18, 0.5), new T.MeshPhysicalMaterial({ color: 0x9fb4bd, roughness: 0.05, transparent: true, opacity: 0.5 })); screen.position.set(0.82, 1.02, 0); screen.rotation.z = -0.5; g.add(screen);
     var helmet = new T.Mesh(new T.SphereGeometry(0.25, 32, 24), new T.MeshPhysicalMaterial({ color: 0xf4f4f4, roughness: 0.22, clearcoat: 1 })); helmet.position.set(0.1, 1.2, 0); g.add(helmet);
     var visor = new T.Mesh(new T.BoxGeometry(0.1, 0.09, 0.34), black); visor.position.set(0.31, 1.22, 0); g.add(visor);
-    var stripe = new T.Mesh(new T.TorusGeometry(0.252, 0.025, 8, 40, Math.PI), accent); stripe.position.copy(helmet.position); stripe.rotation.y = Math.PI / 2; g.add(stripe);
+    var stripe = new T.Mesh(new T.TorusGeometry(0.252, 0.025, 8, 40, Math.PI), violet); stripe.position.copy(helmet.position); stripe.rotation.y = Math.PI / 2; g.add(stripe);
     [1, -1].forEach(function (sd) { box(0.04, 0.04, 0.25, 0.6, 1.0, sd * 0.42, accent); box(0.06, 0.1, 0.16, 0.6, 1.05, sd * 0.56, accent); });
     // alerón delantero de dos planos con derivas
-    box(0.75, 0.05, 3.0, 4.2, 0.2, 0, accent); box(0.4, 0.04, 2.9, 3.95, 0.3, 0, paint, 0.22);
+    box(0.75, 0.05, 3.0, 4.2, 0.2, 0, accent); box(0.4, 0.04, 2.9, 3.95, 0.3, 0, violet, 0.22);
     [1, -1].forEach(function (sd) { box(0.85, 0.34, 0.04, 4.18, 0.3, sd * 1.5, accent); });
     // alerón trasero alto, de dos planos, con derivas grandes
-    box(0.75, 0.07, 1.95, -3.85, 1.72, 0, accent, -0.12); box(0.45, 0.06, 1.95, -3.62, 1.5, 0, paint, -0.3);
+    box(0.75, 0.07, 1.95, -3.85, 1.72, 0, violet, -0.12); box(0.45, 0.06, 1.95, -3.62, 1.5, 0, paint, -0.3);
     box(0.6, 0.05, 1.7, -3.7, 0.55, 0, accent, -0.15);
-    [1, -1].forEach(function (sd) { box(1.0, 1.35, 0.04, -3.75, 1.2, sd * 0.99, paint); box(1.0, 0.18, 0.045, -3.75, 1.78, sd * 0.99, accent); });
+    [1, -1].forEach(function (sd) { box(1.0, 1.35, 0.04, -3.75, 1.2, sd * 0.99, paint); box(1.0, 0.18, 0.045, -3.75, 1.78, sd * 0.99, violet); box(1.0, 0.05, 0.05, -3.75, 1.66, sd * 0.99, orange); });
     box(0.12, 0.9, 0.08, -3.4, 1.05, 0, accent);
     // número
     var num = tex(256, 256, function (c, W) { c.fillStyle = '#f6f6f6'; c.fillRect(0, 0, W, W); c.fillStyle = '#111'; c.font = '700 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('26', W / 2, W / 2 + 8); });
@@ -197,8 +200,10 @@
     var B = grid();
     var spine = [[-4.7, -0.5, -0.8], [-4.0, -0.2, -0.45], [-3.1, 0.15, 0.05], [-2.1, 0.38, 0.12], [-1.0, 0.5, 0], [0.1, 0.55, 0], [0.9, 0.62, 0], [1.45, 0.95, 0], [1.8, 1.5, 0], [2.1, 1.95, 0], [2.55, 2.08, 0], [3.05, 1.98, 0], [3.5, 1.86, 0]];
     var R = ramp([[0, 0.06], [0.1, 0.09], [0.28, 0.22], [0.42, 0.46], [0.52, 0.55], [0.6, 0.5], [0.68, 0.3], [0.76, 0.2], [0.83, 0.28], [0.88, 0.28], [0.95, 0.18], [1, 0.08]]);
-    var body = limb(B, spine, R, skin, 260);
-    limb(B, [[2.55, 1.85, 0], [2.95, 1.74, 0], [3.35, 1.66, 0]], ramp([[0, 0.17], [1, 0.07]]), function (t, dy) { return dy < 0 ? C.belly : C.mid; }, 30); // mandíbula
+    // el vientre del cuerpo, negro; las patas conservan el morado por debajo
+    function torso(t, dy, x, y, z) { return dy < -0.35 ? C.top : skin(t, dy, x, y, z); }
+    var body = limb(B, spine, R, torso, 260);
+    limb(B, [[2.55, 1.85, 0], [2.95, 1.74, 0], [3.35, 1.66, 0]], ramp([[0, 0.17], [1, 0.07]]), function (t, dy) { return dy < 0 ? C.top : C.mid; }, 30); // mandíbula
     // patas con garras
     [[[0.85, 0.42], [1.15, -0.05], [1.0, -0.55], [1.25, -0.7]], [[-1.15, 0.38], [-1.6, -0.08], [-1.25, -0.5], [-0.98, -0.7]]].forEach(function (L) {
       [1, -1].forEach(function (sd) {

@@ -1,7 +1,7 @@
 // Cosas que le gustan a Luis, como objetos 3D sueltos bajo luz de estudio.
 // La portada los lleva todos; Bio y Trabajo, dos cada una (data-objs en el contenedor).
 // Todos son diseños propios: un Fórmula 1 genérico de finales de los ochenta, un dragón negro y morado de bloques,
-// un balón de fútbol y una claqueta con datos de Luis Carlos. Se arrastran con el ratón o el dedo y giran.
+// un balón de fútbol, una claqueta con datos de Luis Carlos y un portátil con el editor abierto. Se arrastran con el ratón o el dedo y giran.
 (function () {
   var hero = document.querySelector('[data-objs]') || document.querySelector('.hb');
   if (!hero || !window.THREE) return;
@@ -288,10 +288,80 @@
     return g;
   }
 
+  // --- portátil abierto con el editor: el código se va escribiendo solo y el cursor parpadea ---
+  function laptop() {
+    var g = new T.Group();
+    var shell = new T.MeshPhysicalMaterial({ color: 0x2a2a2e, metalness: 0.7, roughness: 0.35, clearcoat: 0.4 });
+    var dark = new T.MeshStandardMaterial({ color: 0x0c0c0e, roughness: 0.6 });
+    // datos reales: tecnologías de sus proyectos, Murcia, desde 2021 y disponible para freelance
+    var CODE = [
+      [['c', '// luis.ts']],
+      [['k', 'export const '], ['v', 'luis'], ['p', ' = {']],
+      [['p', '  from: '], ['s', "'Murcia'"], ['p', ',']],
+      [['p', '  since: '], ['n', '2021'], ['p', ',']],
+      [['p', '  stack: ['], ['s', "'Java'"], ['p', ', '], ['s', "'Spring'"], ['p', ',']],
+      [['p', '    '], ['s', "'TypeScript'"], ['p', ', '], ['s', "'React'"], ['p', '],']],
+      [['p', '  freelance: '], ['k', 'true'], ['p', ',']],
+      [['p', '};']]
+    ];
+    var COL = { c: '#6b6b78', k: '#b48cff', v: '#f2f2f2', p: '#d6d6dc', s: '#ffb36b', n: '#7fd4ff' };
+    var total = CODE.reduce(function (a, l) { return a + l.reduce(function (b, t) { return b + t[1].length; }, 0) + 1; }, 0);
+    var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 640;
+    var cx = cv.getContext('2d'), screenTex = new T.CanvasTexture(cv); screenTex.encoding = T.sRGBEncoding; screenTex.anisotropy = 8;
+    function draw(chars, cursorOn) {
+      cx.fillStyle = '#121216'; cx.fillRect(0, 0, 1024, 640);
+      cx.fillStyle = '#1b1b21'; cx.fillRect(0, 0, 1024, 52); cx.fillRect(0, 52, 64, 588);
+      ['#ff5f57', '#febc2e', '#28c840'].forEach(function (c, i) { cx.fillStyle = c; cx.beginPath(); cx.arc(30 + i * 28, 26, 9, 0, 7); cx.fill(); });
+      cx.fillStyle = '#121216'; cx.fillRect(130, 10, 170, 42); cx.fillStyle = '#d6d6dc'; cx.font = '500 22px Inter Tight, Arial'; cx.fillText('luis.ts', 160, 39);
+      cx.font = '30px JetBrains Mono, Consolas, monospace';
+      var left = chars, y = 110, cw = cx.measureText('M').width, endX = 90, endY = 110;
+      CODE.forEach(function (line, i) {
+        cx.fillStyle = '#4a4a55'; cx.fillText(String(i + 1), 18, y);
+        var x = 90;
+        line.forEach(function (tk) {
+          if (left <= 0) return;
+          var txt = tk[1].slice(0, left); left -= txt.length;
+          cx.fillStyle = COL[tk[0]]; cx.fillText(txt, x, y); x += txt.length * cw; endX = x; endY = y;
+        });
+        left -= 1; y += 62;
+      });
+      if (cursorOn) { cx.fillStyle = '#b48cff'; cx.fillRect(endX + 2, endY - 28, 4, 36); }
+      screenTex.needsUpdate = true;
+    }
+    draw(0, true);
+    // base con teclado y trackpad
+    var base = new T.Mesh(new T.BoxGeometry(3.2, 0.12, 2.2), shell); g.add(base);
+    var keys = tex(512, 256, function (c, W, H) {
+      c.fillStyle = '#26262a'; c.fillRect(0, 0, W, H);
+      for (var r = 0; r < 5; r++) for (var k = 0; k < 14; k++) { c.fillStyle = '#0f0f12'; c.fillRect(8 + k * 35.5, 10 + r * 34, 31, 29); }
+      c.fillStyle = '#0f0f12'; c.fillRect(120, 180, 270, 29);
+    });
+    var kb = new T.Mesh(new T.PlaneGeometry(2.8, 1.15), new T.MeshStandardMaterial({ map: keys, roughness: 0.7 })); kb.rotation.x = -Math.PI / 2; kb.position.set(0, 0.062, -0.35); g.add(kb);
+    var pad = new T.Mesh(new T.PlaneGeometry(1.0, 0.6), new T.MeshStandardMaterial({ color: 0x323238, roughness: 0.4 })); pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.062, 0.65); g.add(pad);
+    // tapa con la pantalla, abierta unos 105 grados
+    var hinge = new T.Group(); hinge.position.set(0, 0.06, -1.1); hinge.rotation.x = -0.28; g.add(hinge);
+    var lid = new T.Mesh(new T.BoxGeometry(3.2, 2.05, 0.08), shell); lid.position.set(0, 1.03, 0); hinge.add(lid);
+    var bezel = new T.Mesh(new T.PlaneGeometry(3.1, 1.95), dark); bezel.position.set(0, 1.03, 0.041); hinge.add(bezel);
+    var scr = new T.Mesh(new T.PlaneGeometry(2.92, 1.83), new T.MeshBasicMaterial({ map: screenTex, toneMapped: false })); scr.position.set(0, 1.04, 0.043); hinge.add(scr);
+    g.position.y = -0.9;
+    var w = new T.Group(); w.add(g); w.rotation.set(0.3, 0.32, 0); w.userData.size = 3.6;
+    // escribe un carácter cada 70 ms, espera con el cursor parpadeando y vuelve a empezar
+    var shown = 0, clock = 0, last = -1;
+    w.userData.tick = function (dt) {
+      clock += dt;
+      var typed = Math.min(total, Math.floor(clock / 0.07)), blink = Math.floor(clock / 0.5) % 2 === 0;
+      if (clock > total * 0.07 + 6) clock = 0;
+      var key = typed * 2 + (blink ? 1 : 0);
+      if (key !== last) { last = key; draw(typed, typed < total || blink); }
+    };
+    w.userData.full = function () { draw(total, true); };
+    return w;
+  }
+
   // posición en fracción del ancho/alto visible (0,0 es el centro); escala respecto al ancho
-  var MAKE = { car: car, dragon: dragon, ball: ball, clapper: clapper };
+  var MAKE = { car: car, dragon: dragon, ball: ball, clapper: clapper, laptop: laptop };
   var PRESETS = {
-    home: [['car', -0.24, 0.18, 0.31], ['dragon', 0.21, 0.24, 0.25], ['ball', -0.01, -0.02, 0.11], ['clapper', 0.3, -0.06, 0.16]],
+    home: [['car', -0.27, 0.2, 0.27], ['dragon', 0.21, 0.24, 0.25], ['ball', 0.02, 0.2, 0.08], ['clapper', 0.3, -0.06, 0.16], ['laptop', -0.06, -0.02, 0.19]],
     bio: [['ball', 0.41, 0.36, 0.07], ['car', 0.415, -0.12, 0.13]],
     trabajo: [['dragon', 0.27, 0.22, 0.17], ['clapper', 0.07, 0.1, 0.12]],
     contacto: [['dragon', 0.3, 0.3, 0.15], ['ball', 0.3, -0.02, 0.08]]
@@ -362,7 +432,8 @@
     items.forEach(function (it, i) {
       var o = it.o;
       o.rotation.y += it.vy; o.rotation.x += it.vx; it.vy *= 0.94; it.vx *= 0.94;
-      if (MOTION) o.rotation.y += dt * (it.n === 'ball' ? 0.5 : 0.12);
+      // el portátil no gira solo para que la pantalla se lea; se puede girar arrastrándolo
+      if (MOTION && it.n !== 'laptop') o.rotation.y += dt * (it.n === 'ball' ? 0.5 : 0.12);
       var bob = MOTION ? Math.sin(t * 0.9 + it.ph) * visH * 0.008 : 0;
       it.h.position.set(it.pos.x, it.pos.y + bob + lift * visH * (0.45 + i * 0.1), MOTION ? Math.sin(t * 0.8 + it.ph) * 0.4 : 0);
     });
@@ -370,6 +441,7 @@
       var u = it.o.userData;
       if (it.n === 'car' && MOTION) u.wheels.forEach(function (w) { w.rotation.z -= dt * 4; });
       if (it.n === 'dragon') u.inner.userData.wings.forEach(function (w) { w.p.rotation.x = w.sd * (MOTION ? Math.sin(t * 5) * 0.55 : 0.3); });
+      if (it.n === 'laptop') { if (MOTION) u.tick(dt); else if (!u.done) { u.done = true; u.full(); } }
       if (it.n === 'clapper') { var cyc = (t % 3.2) / 3.2; u.hinge.rotation.z = MOTION ? (cyc < 0.55 ? 0.32 : cyc < 0.62 ? 0.32 * (1 - (cyc - 0.55) / 0.07) : cyc < 0.8 ? 0 : 0.32 * (cyc - 0.8) / 0.2) : 0.32; }
     });
     renderer.render(scene, camera);

@@ -139,6 +139,27 @@ figcaption{margin-top:12px;font-size:14px;color:var(--dim)}
 .e2-n,.e2-k{position:relative;z-index:1}
 .e2-n{font-size:var(--t-l);letter-spacing:-.045em;line-height:1}
 .e2-k{margin-top:8px;font-size:16px;color:rgba(255,255,255,.7)}
+.b-end{width:min(1360px,calc(100% - 2 * var(--gut)));margin:var(--sec) auto 0;padding-bottom:calc(var(--sec) + 200px)}
+.b-pn{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:end}
+.b-pn a{display:block;text-decoration:none}
+.b-pn a:last-child{text-align:right}
+.b-pn span{font-size:14px;color:var(--dim)}
+.b-pn b{display:block;margin-top:1vh;font-weight:400;font-size:var(--t-l);letter-spacing:-.045em;line-height:1}
+.b-pn a:hover b,.b-pn a:focus-visible b{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;letter-spacing:-.02em}
+.b-scale{position:relative;margin-top:12vh}
+.b-scale ol{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.b-scale li{flex:1;min-width:0}
+.b-scale a{position:relative;display:block;height:44px;text-decoration:none}
+.b-scale a::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.28);transition:background .3s,height .3s}
+.b-scale a:hover::before,.b-scale a:focus-visible::before,.b-scale [aria-current]::before{background:#fff}
+.b-scale [aria-current]::before{height:4px}
+.b-scale a span{position:absolute;left:0;top:14px;font-size:var(--t-label);font-weight:600;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;transition:color .3s}
+.b-scale a:hover span,.b-scale a:focus-visible span,.b-scale [aria-current] span{color:#fff}
+.b-pv{position:absolute;top:calc(100% + 8px);left:0;width:min(320px,30vw);aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0d0d0d;border:1px solid rgba(255,255,255,.12);pointer-events:none;opacity:0;transform:translateY(-12px);filter:blur(8px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1),filter .4s,left .5s cubic-bezier(.2,.7,.2,1)}
+.b-pv.on{opacity:1;transform:none;filter:none}
+.b-pv img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.b-pv p{margin:0;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;color:var(--dim);padding:20px}
+@media(max-width:700px){.b-pn{grid-template-columns:1fr}.b-pn a:last-child{text-align:left}.b-scale a span{display:none}.b-scale [aria-current] span{display:block}.b-pv{display:none}.b-end{padding-bottom:var(--sec)}}
 .e3{margin:var(--sec) 0 0}
 .e3-h{display:flex;justify-content:space-between;align-items:center;width:min(1360px,calc(100% - 2 * var(--gut)));margin:0 auto 16px;font-size:14px;color:var(--dim)}
 .e3-ctl{display:flex;align-items:center;gap:8px}
@@ -376,7 +397,7 @@ fieldset.fld{border:0;margin:0 0 26px;padding:0}
   var q = new URLSearchParams(location.search), V = PAGE === 'proyecto' ? 'dB' : PAGE === 'contacto' ? 'cB' : (q.get('v') || 'dA'), PID = q.get('p') || 'gomur';
   var PR = D.projects, k0 = Math.max(0, PR.findIndex(function (x) { return x.id === PID; })), P = PR[k0], NEXT = PR[(k0 + 1) % PR.length], PREV = PR[(k0 + PR.length - 1) % PR.length];
   var main = document.getElementById('top');
-  var F = REAL ? '3' : (q.get('f') || '1');
+  var F = REAL ? '7' : (q.get('f') || '1');
   function url(v, p, f) { if (REAL) return '?p=' + (p || P.id) + '&f=' + (f || F); return '?v=' + v + (v.charAt(0) === 'd' ? '&p=' + (p || P.id) : '') + (v === 'dB' ? '&f=' + (f || F) : ''); }
 
   // selector
@@ -448,6 +469,10 @@ fieldset.fld{border:0;margin:0 0 26px;padding:0}
         var t = thumb(x[0]);
         return '<a class="e2-h" href="' + detail(x[0]) + '"><span class="e2-l">' + x[1] + '</span><span class="e2-f">' + (t ? '<img src="' + t[0] + '" alt="">' : '<span class="e2-w">' + x[0].stack.slice(0, 3).map(esc).join('<br>') + '</span>') + '</span><span class="e2-n">' + esc(x[0].n) + '</span><span class="e2-k">' + esc(x[0].kind) + '</span></a>';
       }).join('') + '</nav>';
+    } else if (F === '7') {
+      // 7 Regla: anterior y siguiente en grande y, debajo, los siete proyectos como los tramos de la trayectoria de Bio
+      endB = '<nav class="b-end" aria-label="Más proyectos"><div class="b-pn"><a href="' + detail(PREV) + '"><span>Anterior</span><b>' + esc(PREV.n) + '</b></a><a href="' + detail(NEXT) + '"><span>Siguiente</span><b>' + esc(NEXT.n) + '</b></a></div>' +
+        '<div class="b-scale"><div class="b-pv" aria-hidden="true"></div><ol>' + PR.map(function (x, i) { return '<li><a href="' + detail(x) + '" data-i="' + i + '"' + (x === P ? ' aria-current="page"' : '') + '><span>' + esc(x.n) + '</span></a></li>'; }).join('') + '</ol></div></nav>';
     } else if (F === '3') {
       // 3 Tira: los siete proyectos en fila, el actual marcado; se desliza en horizontal
       endB = '<nav class="e3" aria-label="Todos los proyectos"><div class="e3-h"><span>Todos los proyectos</span><span class="e3-ctl"><span>' + (k0 + 1) + ' de ' + PR.length + '</span><button type="button" data-d="-1" aria-label="Desplazar a la izquierda">' + ARR + '</button><button type="button" data-d="1" aria-label="Desplazar a la derecha">' + ARR + '</button></span></div><ol class="e3-row">' + PR.map(function (x) {
@@ -468,6 +493,7 @@ fieldset.fld{border:0;margin:0 0 26px;padding:0}
       (rest.length ? '<section class="da-gal' + (PORT ? ' portrait' : '') + '">' + rest.map(function (it) { return img(it, PORT); }).join('') + '</section>' : '') +
       (fused ? endB : endA);
     if (fused) fitName();
+    if (F === '7' && fused) rule();
     intro(fused ? '.dn-name' : '.da-hero h1');
     if (!M) return;
     if (fused) {
@@ -485,8 +511,32 @@ fieldset.fld{border:0;margin:0 0 26px;padding:0}
     reveal('.da-body p'); reveal('.da-gal figure'); if (!fused) reveal('.da-pn > div', { y: 40 });
   }
 
+  // Regla: la captura del tramo señalado aparece debajo; las flechas del teclado pasan al anterior o al siguiente
+  function rule() {
+    var pv = document.querySelector('.b-pv'), sc = document.querySelector('.b-scale');
+    sc.querySelectorAll('a').forEach(function (a) {
+      function show() {
+        var p = PR[+a.dataset.i], t = (p.gallery || [])[0], r = a.getBoundingClientRect(), base = sc.getBoundingClientRect();
+        pv.innerHTML = t ? '<img src="' + t[0] + '" alt="">' : '<p>' + p.stack.slice(0, 3).map(esc).join(', ') + '</p>';
+        pv.style.left = Math.min(Math.max(0, r.left - base.left), base.width - pv.offsetWidth) + 'px';
+        pv.classList.add('on');
+      }
+      function hide() { pv.classList.remove('on'); }
+      a.addEventListener('mouseenter', show); a.addEventListener('focus', show); a.addEventListener('mouseleave', hide); a.addEventListener('blur', hide);
+    });
+    addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
+      if (e.key === 'ArrowRight') location.href = detail(NEXT); else if (e.key === 'ArrowLeft') location.href = detail(PREV);
+    });
+  }
+
   // ===== Detalle B: pantalla partida =====
   function endFx() {
+    if (F === '7') {
+      g.from('.b-pn a', { opacity: 0, y: 40, filter: 'blur(12px)', duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.b-end', start: 'top 80%' } });
+      g.from('.b-scale li', { clipPath: 'inset(0 100% 0 0)', duration: 0.9, stagger: 0.06, ease: 'expo.out', scrollTrigger: { trigger: '.b-scale', start: 'top 90%' } });
+      return;
+    }
     if (F === '4') {
       var nm = document.querySelector('.e4-name'), box = document.querySelector('.e4-go');
       function fit4() { nm.style.fontSize = '100px'; nm.style.fontSize = Math.min(100 * box.clientWidth / nm.getBoundingClientRect().width * 0.98, innerHeight * 0.36) + 'px'; }

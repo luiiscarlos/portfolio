@@ -78,11 +78,15 @@
       var m = new T.Mesh(geo, mat); g.add(m); return m;
     }
     function box(w, h, d, x, y, z, mat, rz) { var m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); if (rz) m.rotation.z = rz; g.add(m); return m; }
-    // monocasco con la cubierta del motor y la toma de aire encima del piloto
-    ext([[4.35, 0.32], [4.35, 0.42], [3.2, 0.56], [1.9, 0.74], [0.75, 0.92], [0.2, 0.98], [-0.25, 1.05], [-0.45, 1.5], [-1.0, 1.5], [-1.5, 1.28], [-3.1, 0.9], [-3.55, 0.7], [-3.55, 0.3], [4.35, 0.3]], 0.62, 0.1, paint);
+    // monocasco: el morro acaba redondeado, no en punta
+    ext([[4.05, 0.3], [4.27, 0.33], [4.38, 0.41], [4.34, 0.5], [4.15, 0.56], [3.2, 0.63], [1.9, 0.76], [0.75, 0.92], [0.2, 0.98], [-0.25, 1.05], [-1.5, 1.14], [-3.1, 0.9], [-3.55, 0.7], [-3.55, 0.3], [4.05, 0.3]], 0.62, 0.1, paint);
+    // toma de aire detrás del piloto, más estrecha que el monocasco vista de frente
+    ext([[-0.2, 1.0], [-0.45, 1.5], [-1.0, 1.5], [-1.75, 1.13], [-1.75, 1.0]], 0.36, 0.07, paint);
     // franja oscura a lo largo del morro y la cubierta
-    ext([[4.3, 0.46], [3.2, 0.6], [1.9, 0.78], [1.9, 0.66], [3.2, 0.48], [4.3, 0.36]], 0.68, 0.03, red); // línea roja a lo largo del morro
-    box(0.08, 0.32, 0.5, -0.32, 1.3, 0, black); // boca de la toma de aire
+    // punta del morro en rojo y una línea roja que sigue hacia la cabina; más ancha que el monocasco para que asome
+    ext([[4.05, 0.29], [4.28, 0.33], [4.4, 0.41], [4.36, 0.51], [4.16, 0.57], [3.5, 0.62], [3.5, 0.29]], 0.84, 0.03, red);
+    ext([[3.5, 0.63], [1.9, 0.78], [1.9, 0.68], [3.5, 0.53]], 0.84, 0.03, red);
+    box(0.08, 0.3, 0.3, -0.33, 1.3, 0, black); // boca de la toma de aire
     // pontones planos y anchos, con la boca del radiador delante
     ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, paint);
     ext([[-1.1, 0.29], [-1.1, 0.76], [-2.3, 0.76], [-3.08, 0.5], [-3.08, 0.29]], 1.95, 0.08, red); // parte de atrás de los pontones, en rojo
@@ -97,10 +101,10 @@
     var stripe = new T.Mesh(new T.TorusGeometry(0.252, 0.025, 8, 40, Math.PI), red); stripe.position.copy(helmet.position); stripe.rotation.y = Math.PI / 2; g.add(stripe);
     [1, -1].forEach(function (sd) { box(0.04, 0.04, 0.25, 0.6, 1.0, sd * 0.42, accent); box(0.06, 0.1, 0.16, 0.6, 1.05, sd * 0.56, accent); });
     // alerón delantero de dos planos con derivas
-    box(0.75, 0.05, 3.0, 4.2, 0.2, 0, accent); box(0.4, 0.04, 2.9, 3.95, 0.3, 0, red, 0.22);
+    box(0.75, 0.05, 3.0, 4.2, 0.2, 0, accent); box(0.4, 0.04, 2.9, 3.95, 0.3, 0, paint, 0.22);
     [1, -1].forEach(function (sd) { box(0.85, 0.34, 0.04, 4.18, 0.3, sd * 1.5, accent); });
     // alerón trasero alto, de dos planos, con derivas grandes
-    box(0.75, 0.07, 1.95, -3.85, 1.72, 0, red, -0.12); box(0.45, 0.06, 1.95, -3.62, 1.5, 0, paint, -0.3);
+    var rw = box(0.75, 0.07, 1.95, -3.85, 1.72, 0, paint, -0.12); box(0.45, 0.06, 1.95, -3.62, 1.5, 0, paint, -0.3);
     box(0.6, 0.05, 1.7, -3.7, 0.55, 0, accent, -0.15);
     [1, -1].forEach(function (sd) { box(1.0, 1.35, 0.04, -3.75, 1.2, sd * 0.99, red); box(1.0, 0.18, 0.045, -3.75, 1.78, sd * 0.99, red); box(1.0, 0.05, 0.05, -3.75, 1.66, sd * 0.99, trim); });
     box(0.12, 0.9, 0.08, -3.4, 1.05, 0, accent);
@@ -108,19 +112,21 @@
     var num = tex(256, 256, function (c, W) { c.fillStyle = '#f6f6f6'; c.fillRect(0, 0, W, W); c.fillStyle = '#111'; c.font = '700 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('21', W / 2, W / 2 + 8); });
     var numMat = new T.MeshStandardMaterial({ map: num, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -2 });
     var dn = new T.Mesh(new T.PlaneGeometry(0.42, 0.42), numMat); dn.position.set(2.7, 0.68, 0); dn.rotation.set(-Math.PI / 2 + 0.15, 0, -Math.PI / 2); g.add(dn);
-    // «patrocinadores»: tecnologías que usa, escritas como texto, sin sus logotipos
-    function decal(txt, w, h, color, x, y, z, ry, rx) {
+    // «patrocinadores»: tecnologías que usa, escritas en negro como texto, sin sus logotipos
+    function decal(txt, w, h, color, x, y, z, ry, rx, rz, parent) {
       var t = tex(512, 128, function (c, W, H) { c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle'; var fs = 96; do { c.font = 'italic 800 ' + fs + 'px Inter Tight, Arial'; fs -= 4; } while (c.measureText(txt).width > W - 16); c.fillText(txt, W / 2, H / 2 + 4); });
       var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -3 }));
-      m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, 0); g.add(m);
+      m.position.set(x, y, z); m.rotation.set(rx || 0, ry || 0, rz || 0); (parent || g).add(m);
     }
     [1, -1].forEach(function (sd) {
       var ry = sd < 0 ? Math.PI : 0;
-      decal('SPRING', 1.1, 0.27, '#b8000a', -1.55, 0.98, sd * 0.42, ry);   // lateral de la cubierta del motor
+      decal('SPRING', 1.1, 0.27, '#111111', -1.55, 0.98, sd * 0.42, ry);   // lateral de la cubierta del motor
       decal('REACT', 0.62, 0.16, '#111111', 0.5, 0.52, sd * 1.06, ry);      // parte blanca, delante del número
-      decal('JAVA', 0.8, 0.22, '#ffffff', -3.75, 1.15, sd * 1.015, ry);     // derivas del alerón trasero
+      decal('JAVA', 0.8, 0.22, '#111111', -3.75, 1.15, sd * 1.015, ry);     // derivas del alerón trasero
+      decal('ASTRO', 0.95, 0.34, '#111111', -0.95, 1.27, sd * 0.255, ry);  // grande, en la toma de aire
     });
-    decal('DOCKER', 0.75, 0.19, '#111111', 3.55, 0.56, 0, -Math.PI / 2, -Math.PI / 2 + 0.12); // encima del morro
+    decal('DOCKER', 0.75, 0.19, '#111111', 2.05, 0.82, 0, -Math.PI / 2, -Math.PI / 2 + 0.12); // encima del morro, detrás de la punta roja
+    decal('TYPESCRIPT', 1.7, 0.36, '#111111', 0, 0.037, 0, 0, -Math.PI / 2, Math.PI / 2, rw); // encima del alerón trasero
     [1, -1].forEach(function (sd) { var sn = new T.Mesh(new T.PlaneGeometry(0.4, 0.4), numMat); sn.position.set(-0.4, 0.52, sd * 1.045); if (sd < 0) sn.rotation.y = Math.PI; g.add(sn); });
     // ruedas lisas: las traseras, más grandes y mucho más anchas
     g.userData.wheels = [];

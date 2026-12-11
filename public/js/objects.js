@@ -763,20 +763,19 @@
         return z > 0.2 ? b * Math.sqrt(Math.max(0, 1 - Math.pow((z - 0.2) / 0.8, 2))) : b;
       }
       function W(z) {
-        var b =
-          0.56 - 0.02 * Math.exp(-Math.pow((z + 0.15) / 0.35, 2)) + 0.08 * clamp((z + 0.15) / 0.6);
+        var r = clamp((z + 0.4) / 0.85),
+          b = 0.56 + 0.08 * r * r * (3 - 2 * r); // se ensancha hacia la palma con una curva suave: una rampa recta deja pliegues en la luz
         if (z < -0.6) b *= Math.pow(Math.max(0, 1 - Math.pow((-0.6 - z) / 0.4, 2.2)), 1 / 2.2); // frontal redondeado visto desde arriba (squircle)
-        return z > 0.45 ? b * Math.sqrt(Math.max(0, 1 - Math.pow((z - 0.45) / 0.55, 2))) : b;
+        return z > 0.3 ? b * Math.pow(Math.max(0, 1 - Math.pow((z - 0.3) / 0.7, 2.4)), 1 / 2.4) : b; // cola redonda, cerrada poco a poco
       }
-      // sección: superelipse por arriba; el lateral entra hacia dentro a media altura (agarre)
+      // sección: superelipse con los laterales llenos, sin cintura ni hundido de agarre
       function sec(z, t) {
         // t de 0 (lateral derecho, abajo) a 1 (lateral izquierdo, abajo)
         var a = t * Math.PI,
           c = Math.cos(a),
           s = Math.sin(a),
           ys = Math.pow(Math.abs(s), 0.45); // laterales llenos: suben casi rectos antes de curvarse
-        var x =
-          W(z) * Math.sign(c) * Math.pow(Math.abs(c), 0.5) * (1 - 0.015 * Math.sin(Math.PI * ys));
+        var x = W(z) * Math.sign(c) * Math.pow(Math.abs(c), 0.4);
         return [x, H(z) * ys];
       }
       var NZ = 90,

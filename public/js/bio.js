@@ -1,4 +1,4 @@
-// «Trayectoria» en la portada: la escala elegida. Los meses reales de 2021 a hoy en una regla, cada etapa
+// «Trayectoria» en la portada y en Bio: la escala elegida. Los meses reales de 2021 a hoy en una regla, cada etapa
 // es un tramo de su duración real y debajo se lee el detalle de la que señalas. Datos: window.DATA.stages.
 (function () {
   var old = document.getElementById("bio");
@@ -17,7 +17,7 @@
   var D = DATA.stages.map(function (st) {
     return { y: st.y, t: st.t, s: st.where + ", " + lc(st.when), d: st.sum || st.lead };
   });
-  // meses de inicio y fin [año, mes]; el tercero, si lo hay, son semanas sueltas
+  // meses de inicio y fin [año, mes]; el tercero, si lo hay, es el trabajo puntual de después
   var R = DATA.stages.map(function (st) {
     return st.loose ? [st.from, st.to, st.loose] : [st.from, st.to || nowYM];
   });
@@ -60,12 +60,15 @@
   old.removeAttribute("id");
   old.parentNode.insertBefore(wrap, old);
   wrap.appendChild(old);
-  var H =
-    '<h2 class="wk-h"><a class="tr-go" href="' +
-    DATA.paths.trayectoria +
-    '">' +
-    U.bio.career +
-    "</a></h2>";
+  // en Bio (data-bare) la página ya tiene su título y sus márgenes
+  var bare = old.hasAttribute("data-bare");
+  var H = bare
+    ? ""
+    : '<h2 class="wk-h"><a class="tr-go" href="' +
+      DATA.paths.trayectoria +
+      '">' +
+      U.bio.career +
+      "</a></h2>";
   function detailHTML(e) {
     return "<strong>" + e.t + "</strong><span>" + e.s + "</span><p>" + e.d + "</p>";
   }
@@ -101,7 +104,7 @@
 
   // 1 escala
   var s1 = document.createElement("section");
-  s1.className = "b-sec b1";
+  s1.className = bare ? "b1" : "b-sec b1";
   var years = "";
   for (var y = Y0; y <= Y1; y++)
     years +=
@@ -115,7 +118,7 @@
       b = m(R[i][1]),
       c = R[i][2] ? m(R[i][2]) : b,
       end = MONTHS - a < 12; // si empieza al final, el nombre se alinea a la derecha para no salirse
-    // el tercer valor, si lo hay, alarga la barra con un tramo discontinuo: trabajo suelto, sin contrato
+    // el tercer valor, si lo hay, alarga la barra con un tramo discontinuo: trabajo puntual
     var solid = ((b - a + 1) / (c - a + 1)) * 100,
       bar =
         c > b

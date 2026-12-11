@@ -122,7 +122,7 @@ const PROJECTS = [
   },
 ];
 
-// etapas: inicio y fin [año, mes]; loose alarga con semanas sueltas
+// etapas: inicio y fin [año, mes]; loose alarga la barra con el trabajo puntual de después
 const STAGES = [
   { y: "2021", from: [2021, 3], to: [2021, 6] },
   { y: "2021", from: [2021, 9], to: [2023, 6] },
@@ -331,16 +331,16 @@ const TEXT = {
       {
         t: "Parker Work Systems",
         where: "Desarrollador de software",
-        when: "De marzo de 2025 a febrero de 2026, y semanas sueltas hasta noviembre de 2026",
+        when: "De marzo de 2025 a febrero de 2026, y después algunas semanas en momentos puntuales",
         lead: "Funcionalidades nuevas en un ERP en producción, el PHP heredado y la migración del frontend a React. Mi etapa más larga en un entorno profesional.",
-        sum: "Funcionalidades nuevas en un ERP en producción, el PHP heredado, la migración del frontend a React, Next.js y Tailwind, y un chat en tiempo real dentro del propio ERP. Después volví a trabajar con ellos en momentos puntuales, unas semanas de marzo, agosto, la mitad de octubre y noviembre de 2026.",
+        sum: "Funcionalidades nuevas en un ERP en producción, el PHP heredado, la migración del frontend a React, Next.js y Tailwind, y un chat en tiempo real dentro del propio ERP. Después volví a trabajar con ellos algunas semanas, en momentos puntuales.",
         items: [
           "Implementé funcionalidades y mejoras nuevas en una plataforma ERP en producción.",
           "Mantuve y optimicé aplicaciones PHP heredadas, reduciendo deuda técnica con refactorización continua.",
           "Participé en la migración del frontend antiguo a React, Next.js y Tailwind CSS.",
           "Desarrollé un chat colaborativo en tiempo real dentro del ERP, para que los empleados hablen desde la propia plataforma.",
           "Corregí incidencias en producción junto a equipos de otras áreas.",
-          "Después volví a trabajar con ellos en momentos puntuales, unas semanas de marzo, agosto, la mitad de octubre y noviembre de 2026.",
+          "Después volví a trabajar con ellos algunas semanas, en momentos puntuales.",
         ],
         extraTitle: "Con qué",
         extra: [
@@ -771,16 +771,16 @@ const TEXT = {
       {
         t: "Parker Work Systems",
         where: "Software developer",
-        when: "From March 2025 to February 2026, plus separate weeks until November 2026",
+        when: "From March 2025 to February 2026, and later for some weeks now and then",
         lead: "New features for an ERP in production, the legacy PHP and the frontend migration to React. My longest stint in a professional setting.",
-        sum: "New features for an ERP in production, the legacy PHP, the frontend migration to React, Next.js and Tailwind, and a real-time chat inside the ERP itself. Afterwards I worked with them again at specific times, for a few weeks in March, August, half of October and November 2026.",
+        sum: "New features for an ERP in production, the legacy PHP, the frontend migration to React, Next.js and Tailwind, and a real-time chat inside the ERP itself. Afterwards I worked with them again for some weeks at a time, now and then.",
         items: [
           "I built new features and improvements for an ERP platform in production.",
           "I maintained and optimised legacy PHP applications, reducing technical debt through continuous refactoring.",
           "I took part in migrating the old frontend to React, Next.js and Tailwind CSS.",
           "I built a real-time collaborative chat inside the ERP, so employees can talk from within the platform.",
           "I fixed production incidents together with teams from other areas.",
-          "Afterwards I worked with them again at specific times, for a few weeks in March, August, half of October and November 2026.",
+          "Afterwards I worked with them again for some weeks at a time, now and then.",
         ],
         extraTitle: "Tools",
         extra: [

@@ -370,7 +370,7 @@
   canvas.setAttribute('aria-label', U.things + ': ' + items.map(function (it) { return NAMES[it.n]; }).join(', ').replace(/, ([^,]*)$/, U.and + '$1'));
   items.forEach(function (it, i) {
     var holder = new T.Group(); holder.add(it.o); scene.add(holder);
-    it.h = holder; it.base = it.o.rotation.clone(); it.vx = 0; it.vy = 0; it.ph = i * 1.7;
+    it.h = holder; it.base = it.o.rotation.clone(); it.vx = 0; it.vy = 0; it.ph = i * 1.7; it.vel = new T.Vector2(); it.r = 1;
     holder.traverse(function (m) { m.userData.item = it; });
   });
 
@@ -381,8 +381,9 @@
     visH = 2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * camera.position.z; visW = visH * camera.aspect;
     var narrow = W < 700;
     items.forEach(function (it) {
-      if (it.moved) return;
       var k = it.k * (narrow ? 1.5 : 1);
+      it.r = visW * k * 0.36; // radio de choque, algo menor que el objeto
+      if (it.moved) return;
       it.h.scale.setScalar(visW * k / it.o.userData.size);
       it.h.position.set(it.fx * visW * (narrow ? 0.8 : 1), it.fy * visH * (narrow ? 0.7 : 1) + (narrow ? visH * 0.08 : 0), 0);
       it.pos = it.h.position.clone();
@@ -404,7 +405,8 @@
     if (!h) return;
     var it = h.object.userData.item; if (!it) return;
     ray.ray.intersectPlane(plane, hit);
-    drag = { it: it, off: it.pos.clone().sub(hit), x: e.clientX, y: e.clientY };
+    drag = { it: it, off: it.pos.clone().sub(hit), x: e.clientX, y: e.clientY, t: performance.now() };
+    it.vel.set(0, 0); active = true;
     it.moved = true; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing';
     e.preventDefault();
   });
@@ -414,12 +416,52 @@
       return;
     }
     pick(e); ray.ray.intersectPlane(plane, hit);
+    var now = performance.now(), px = drag.it.pos.x, py = drag.it.pos.y, el = Math.max((now - drag.t) / 1000, 0.008);
     drag.it.pos.copy(hit.add(drag.off)); drag.it.pos.z = 0;
+    // velocidad del gesto, suavizada, para lanzarlo al soltar
+    drag.it.vel.lerp(new T.Vector2((drag.it.pos.x - px) / el, (drag.it.pos.y - py) / el), 0.5); drag.t = now;
     drag.it.vy = (e.clientX - drag.x) * 0.004; drag.it.vx = (e.clientY - drag.y) * 0.004;
     drag.x = e.clientX; drag.y = e.clientY;
   });
-  function release() { drag = null; canvas.style.cursor = ''; }
+  function release() {
+    if (drag) {
+      var v = drag.it.vel, max = visW * 1.5;
+      if (performance.now() - drag.t > 90) v.set(0, 0); // se paró antes de soltar: se queda donde está
+      else if (v.length() > max) v.setLength(max);
+    }
+    drag = null; canvas.style.cursor = '';
+  }
   canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+
+  // inercia y choques: lo que se suelta sigue con la velocidad del gesto y frena; rebota en los bordes y entre objetos.
+  // Los choques empiezan con el primer arrastre, para que la composición inicial no se mueva sola.
+  var active = false;
+  function physics(dt) {
+    var fr = Math.pow(0.2, dt);
+    items.forEach(function (it) {
+      if ((drag && drag.it === it) || it.vel.lengthSq() < 1e-6) return;
+      it.pos.x += it.vel.x * dt; it.pos.y += it.vel.y * dt; it.vel.multiplyScalar(fr);
+      it.vy += it.vel.x * dt * 0.02; it.vx -= it.vel.y * dt * 0.02; // gira un poco al deslizar
+      var mx = visW / 2 - it.r * 0.6, my = visH / 2 - it.r * 0.6;
+      if (it.pos.x > mx || it.pos.x < -mx) { it.pos.x = Math.max(-mx, Math.min(mx, it.pos.x)); it.vel.x *= -0.6; }
+      if (it.pos.y > my || it.pos.y < -my) { it.pos.y = Math.max(-my, Math.min(my, it.pos.y)); it.vel.y *= -0.6; }
+    });
+    if (!active) return;
+    var n = new T.Vector2();
+    for (var i = 0; i < items.length; i++) for (var j = i + 1; j < items.length; j++) {
+      var A = items[i], B = items[j], min = A.r + B.r;
+      n.set(B.pos.x - A.pos.x, B.pos.y - A.pos.y); var d = n.length();
+      if (d >= min || d < 1e-4) continue;
+      n.divideScalar(d);
+      var wa = drag && drag.it === A ? 0 : 1, wb = drag && drag.it === B ? 0 : 1; // lo que se arrastra empuja sin ceder
+      if (!wa && !wb) continue;
+      var push = (min - d) / (wa + wb);
+      A.pos.x -= n.x * push * wa; A.pos.y -= n.y * push * wa; B.pos.x += n.x * push * wb; B.pos.y += n.y * push * wb;
+      var vn = (B.vel.x - A.vel.x) * n.x + (B.vel.y - A.vel.y) * n.y;
+      if (vn < 0) { var imp = -1.7 * vn / (wa + wb); A.vel.x -= n.x * imp * wa; A.vel.y -= n.y * imp * wa; B.vel.x += n.x * imp * wb; B.vel.y += n.y * imp * wb; }
+      A.moved = B.moved = true;
+    }
+  }
 
   var visible = true;
   new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
@@ -428,6 +470,7 @@
     requestAnimationFrame(frame);
     if (!visible) return;
     var dt = Math.min(clock.getDelta(), 0.05); if (MOTION) t += dt;
+    physics(dt);
     var lift = Math.min(scrollY / H, 1.2);
     items.forEach(function (it, i) {
       var o = it.o;

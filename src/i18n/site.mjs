@@ -44,9 +44,15 @@ const PROJECTS = [
     id: "nido",
     n: "Nido",
     shape: "landscape",
-    stack: ["TypeScript", "Electron", "React", "Less"],
+    stack: ["TypeScript", "Electron", "React", "Less", "GitHub Actions"],
     links: [""],
-    gallery: ["/img/nido.png"],
+    gallery: [
+      "/img/nido-correo.webp",
+      "/img/nido-calendario.webp",
+      "/img/nido-contactos.webp",
+      "/img/nido-actividad.webp",
+      "/img/nido-ajustes.webp",
+    ],
   },
   {
     id: "hache-film",
@@ -143,15 +149,18 @@ const TEXT = {
       },
       nido: {
         kind: "Cliente de correo",
-        role: "Fork y mantenimiento",
+        role: "Fork y rediseño",
         status: "v0.3.0",
         intro:
-          "Fork de Mailspring en TypeScript sobre Electron, con la interfaz en React y los estilos en Less.",
+          "Mi cliente de correo para Windows: un fork de Mailspring 1.26.2 rediseñado para que la pantalla muestre solo lo necesario y todo lo demás viva en Ajustes.",
         body: [
-          "Fork de Mailspring en TypeScript sobre Electron, con la interfaz en React y los estilos en Less. Los errores se envían a su propio Sentry.",
+          "Mailspring sincroniza bien, pero su interfaz es densa: barra de herramientas, menú de la app, árbol de carpetas. Nido conserva su sincronización, sus cuentas y sus funciones y cambia todo lo que se ve. Es un fork y no un plugin, así que el diseño puede tocar cualquier parte del código.",
+          "La ventana no tiene marco: solo una barra de título mínima, sin barra de herramientas ni menú. Una barra de apps, al estilo de Outlook, lleva a Correo, Calendario, Contactos, Actividad y Ajustes. Calendario y Contactos dejaron de ser ventanas aparte y ahora son vistas de la ventana principal.",
+          "Partí de una maqueta en HTML y la llevé a la app por fases: sistema de diseño con tokens, modo claro y oscuro que sigue al sistema, iconos de Lucide en toda la app, menú contextual propio, lista de correos en dos líneas y un lector más limpio. Al terminar cada tanda pasé auditorías de accesibilidad y de rendimiento.",
+          "Está hecho en TypeScript y React sobre Electron, con los estilos en Less. Cada versión es una etiqueta en main: GitHub Actions pasa el lint, los tipos y las pruebas y, si todo va bien, compila el instalador de Windows y publica la release. Los errores van a su propio Sentry.",
         ],
         links: ["Repositorio privado"],
-        gallery: ["Bandeja de entrada de Nido"],
+        gallery: ["Correo", "Calendario", "Contactos", "Actividad", "Ajustes"],
       },
       "hache-film": {
         kind: "Web de autor",
@@ -571,15 +580,18 @@ const TEXT = {
       },
       nido: {
         kind: "Email client",
-        role: "Fork and maintenance",
+        role: "Fork and redesign",
         status: "v0.3.0",
         intro:
-          "A Mailspring fork in TypeScript on Electron, with the interface in React and the styles in Less.",
+          "My email client for Windows: a fork of Mailspring 1.26.2, redesigned so the screen shows only what is needed and everything else lives in Settings.",
         body: [
-          "A Mailspring fork in TypeScript on Electron, with the interface in React and the styles in Less. Errors are sent to its own Sentry.",
+          "Mailspring syncs well, but its interface is dense: toolbar, app menu, folder tree. Nido keeps its sync, accounts and features and changes everything you see. It is a fork rather than a plugin, so the design can touch any part of the code.",
+          "The window is frameless, with just a minimal title bar and no toolbar or menu. An Outlook-style app rail leads to Mail, Calendar, Contacts, Activity and Settings. Calendar and Contacts are no longer separate windows; they are views inside the main window.",
+          "I started from an HTML mockup and brought it into the app in phases: a token-based design system, light and dark modes that follow the system, Lucide icons across the app, a custom context menu, a two-line message list and a cleaner reader. After each batch I ran accessibility and performance audits.",
+          "It is written in TypeScript and React on Electron, with the styles in Less. Each version is a tag on main: GitHub Actions runs lint, type checks and tests and, if they pass, builds the Windows installer and publishes the release. Errors go to its own Sentry.",
         ],
         links: ["Private repository"],
-        gallery: ["Nido’s inbox"],
+        gallery: ["Mail", "Calendar", "Contacts", "Activity", "Settings"],
       },
       "hache-film": {
         kind: "Personal website",

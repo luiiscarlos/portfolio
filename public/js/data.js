@@ -92,7 +92,7 @@ window.SUB = (function () {
     ft.className = "ft3";
     // mismo pie que la portada, más bajo: fondo de capturas desenfocadas, fundido desde el contenido y el cubo de volver arriba
     ft.innerHTML =
-      '<div class="ft-bg" aria-hidden="true"><img src="/img/hache-film.png" alt=""><img src="/img/gomur-home.jpeg" alt=""><img src="/img/nido.png" alt=""></div>' +
+      '<div class="ft-bg" aria-hidden="true"><img src="/img/hache-film.png" alt=""><img src="/img/gomur-home.jpeg" alt=""><img src="/img/nido-correo.webp" alt=""></div>' +
       '<div class="ft2"><div><a class="mail" href="mailto:' +
       D.email +
       '">' +

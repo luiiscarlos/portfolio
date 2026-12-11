@@ -2324,7 +2324,7 @@
       if (MOTION) t += dt;
       physics(dt);
       // el hero sube con el scroll; la capa suelta va con la página
-      var lift = fl ? 0 : Math.min(scrollY / H, 1.2),
+      var lift = fl || !MOTION ? 0 : Math.min(scrollY / H, 1.2), // con reducir movimiento van con la página, sin subir más rápido
         pageY = fl ? so() : 0;
       items.forEach(function (it, i) {
         var o = it.o;

@@ -188,3 +188,34 @@
     transform: none;
   }
 }
+
+/* pie: resumen de todas las páginas de la web (portada y páginas interiores) */
+.sm {
+  display: flex;
+  gap: 48px;
+  margin: 40px 0 6vh;
+}
+.sm nav,
+.ft2 .sm nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--t-label);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.sm h3 {
+  margin: 0 0 4px;
+  font: inherit;
+  color: rgba(255, 255, 255, 0.55);
+}
+.sm a {
+  color: #fff;
+  text-decoration: none;
+}
+.sm a:hover,
+.sm a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

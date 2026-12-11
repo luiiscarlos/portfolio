@@ -1774,6 +1774,25 @@ const FEATURED = [byId["hache-film"], byId.nido];
               >{U.cv}</a
             >
           </div>
+          <div class="sm">
+            <nav aria-label={U.sitemap.pages}>
+              <h3>{U.sitemap.pages}</h3>
+              <a href={D.paths.home} data-shuffle>{U.sitemap.home}</a>
+              <a href={D.paths.trabajo} data-shuffle>{U.nav.trabajo}</a>
+              <a href={D.paths.trayectoria} data-shuffle>{U.nav.trayectoria}</a>
+              <a href={D.paths.contacto} data-shuffle>{U.nav.contacto}</a>
+            </nav>
+            <nav aria-label={U.sitemap.projects}>
+              <h3>{U.sitemap.projects}</h3>
+              {
+                D.projects.map((p) => (
+                  <a href={D.paths.proyecto + "?p=" + p.id} data-shuffle>
+                    {p.n}
+                  </a>
+                ))
+              }
+            </nav>
+          </div>
         </div>
         <div>
           <p class="big"><span>Luis</span> <span class="it">Carlos</span></p><div class="legal">

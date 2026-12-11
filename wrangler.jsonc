@@ -1,0 +1,10 @@
+// Web estática: Cloudflare Workers sirve el contenido de dist/ (sale de `npm run build`).
+// Las cabeceras están en public/_headers.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "luiiscarlos-portfolio",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./dist"
+  }
+}

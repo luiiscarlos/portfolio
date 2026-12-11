@@ -29,3 +29,6 @@ pnpm-debug.log*
 CLAUDE.md
 TODO.md
 HANDOFF.md
+
+# wrangler
+.wrangler/

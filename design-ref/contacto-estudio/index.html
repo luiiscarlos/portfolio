@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuestas: contacto, ronda 2</title>
+<meta name="claude:search" content="Tres propuestas de página de contacto para un portfolio oscuro, hechas con las mismas piezas que el resto del sitio: título grande que se enfoca, objetos 3D flotantes y pie con capturas desenfocadas. Una elige el motivo en filas, otra envía el mensaje metiendo un balón en una portería y otra escribe el mensaje en letra grande.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/sub.css">
+<style>
+/* VOICE: el mismo Estudio negro que Trabajo y Bio, con un punto de juego
+   IDEA: la página de contacto como una página más del sitio: título enorme, objetos flotantes y filas con línea
+   PICTURE: los objetos 3D del sitio flotando a la derecha; en B el balón se mete en una portería para enviar
+   COLOUR and TYPE: negro y blanco, Inter Tight y Cormorant en cursiva, como el resto
+   LAYOUT: título abajo a la izquierda, contenido en una columna a la izquierda, objetos a la derecha */
+.c-main{position:relative;min-height:100vh;padding:96px var(--gut) 8vh}
+.c-main>:not(.objs):not(.goal){position:relative;z-index:3}
+.objs{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
+.c-main h1{margin:0;font-size:clamp(72px,15vw,260px);line-height:.82;letter-spacing:-.05em;font-weight:400}
+.c-lead{margin:4vh 0 0;font-size:var(--t-m);letter-spacing:-.03em;line-height:1.15;max-width:26ch}
+.c-body{margin-top:8vh;max-width:820px}
+.v{display:none}.v.on{display:block}
+.fld{display:block;margin-bottom:22px}
+.fld span{display:block;font-size:var(--t-label);font-weight:600;color:var(--dim);margin-bottom:6px}
+.fld input,.fld textarea{all:unset;box-sizing:border-box;display:block;width:100%;font-size:var(--t-m);letter-spacing:-.03em;line-height:1.25;padding:4px 0 10px;border-bottom:1px solid var(--line);transition:border-color .3s;white-space:pre-wrap}
+.fld textarea{min-height:3.8em}
+.fld input:focus,.fld textarea:focus{border-color:#fff}
+.fld [aria-invalid]{border-color:#ff8f8f}
+.err{display:block;min-height:1.5em;color:#ff8f8f;font-size:var(--t-sm)}
+.hp{position:absolute;left:-9999px}
+.pill{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;padding:18px 34px;border:1px solid rgba(255,255,255,.5);border-radius:999px;font-size:var(--t-m);letter-spacing:-.03em;transition:background .3s,color .3s}
+.pill:hover,.pill:focus-visible{background:#fff;color:#000}
+.pill[disabled]{opacity:.5;pointer-events:none}
+.done{font-size:var(--t-l);letter-spacing:-.045em;line-height:1;max-width:18ch;margin:0}
+.note{margin:2vh 0 0;color:var(--dim);font-size:var(--t-sm)}
+
+/* A: filas de motivo, como la lista de Trabajo */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows>li{border-bottom:1px solid var(--line)}
+.row{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 3vw;align-items:baseline;padding:3vh 0;transition:opacity .4s}
+.row b{font-weight:400;font-size:var(--t-l);letter-spacing:-.045em;line-height:1;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.row small{color:var(--dim);font-size:var(--t-sm)}
+.rows.focus .row{opacity:.3}.rows.focus li.on .row,.rows.focus .row:hover{opacity:1}
+.row:hover b,.row:focus-visible b{transform:translateX(14px)}
+.row:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.r-form{overflow:hidden;height:0}
+.r-in{padding:1vh 0 5vh}
+
+/* B: portería */
+.goal{position:absolute;right:var(--gut);bottom:10vh;width:min(36vw,440px);aspect-ratio:3/2;z-index:1;pointer-events:none;display:none}
+.v-b-on .goal{display:block}
+.goal svg{width:100%;height:100%;overflow:visible}
+.goal .post{fill:none;stroke:#fff;stroke-width:3}
+.goal .net{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1}
+.goal p{position:absolute;left:0;right:0;top:100%;margin:12px 0 0;text-align:center;font-size:var(--t-sm);color:var(--dim)}
+.b-act{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.b-act small{color:var(--dim);font-size:var(--t-sm);max-width:26ch}
+
+/* C: el mensaje en grande */
+.big{position:relative;font-size:var(--t-l);letter-spacing:-.045em;line-height:1.08;min-height:3.3em;transition:font-size .5s cubic-bezier(.2,.7,.2,1)}
+/* cuanto más escribes, más pequeña la letra, para que un mensaje largo no ocupe pantallas */
+.big.mid{font-size:clamp(28px,3.1vw,50px);letter-spacing:-.035em}
+.big.small{font-size:var(--t-m);letter-spacing:-.025em;line-height:1.2}
+.big textarea,.big .mirror{margin:0;padding:0;font:inherit;letter-spacing:inherit;line-height:inherit;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;width:100%}
+.big textarea{all:unset;position:absolute;inset:0;width:100%;height:100%;color:transparent;caret-color:#fff;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;resize:none;z-index:2}
+.big textarea:focus-visible{outline:none}
+.big:focus-within{box-shadow:0 1px 0 #fff}
+.big .mirror{min-height:3.3em;padding-bottom:.2em}
+.big .mirror span{display:inline}
+.big .ph{color:#4a4a4a}
+.c-two{display:grid;grid-template-columns:1fr 1fr;gap:0 3vw;margin-top:5vh}
+@media(max-width:860px){.c-two{grid-template-columns:1fr}.goal{position:relative;right:auto;bottom:auto;width:100%;margin-top:4vh}.row{grid-template-columns:1fr}}
+
+.sw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:6px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(10,10,10,.85);backdrop-filter:blur(10px);font-size:13px;font-weight:600;max-width:calc(100vw - 24px);overflow-x:auto}
+.sw span{padding:8px 12px;color:var(--dim);white-space:nowrap}
+.sw button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.sw button[aria-pressed="true"]{background:#fff;color:#000}
+.sw button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:600px){.sw span{display:none}}
+</style>
+</head>
+<body>
+<main id="top">
+<section class="c-main" data-objs="contacto">
+<h1>Hablemos</h1>
+<p class="c-lead">Para un puesto, un proyecto freelance o solo para saludar.</p>
+<div class="c-body">
+  <div class="v" id="va"><ol class="rows"></ol></div>
+  <div class="v" id="vb">
+    <form class="fb" novalidate>
+      <label class="fld"><span>Tu nombre</span><input name="name" autocomplete="name"></label>
+      <label class="fld"><span>Tu correo</span><input name="email" type="email" autocomplete="email"></label>
+      <label class="fld"><span>Tu mensaje</span><textarea name="message" rows="2"></textarea></label>
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
+      <span class="err" aria-live="polite"></span>
+      <div class="b-act"><button class="pill" type="submit">Enviar</button><small>O arrastra el balón hasta la portería.</small></div>
+    </form>
+  </div>
+  <div class="v" id="vc">
+    <form class="fc" novalidate>
+      <div class="big"><div class="mirror" aria-hidden="true"><span class="ph">Escribe aquí lo que me quieras contar.</span></div><textarea name="message" aria-label="Tu mensaje"></textarea></div>
+      <div class="c-two"><label class="fld"><span>Tu nombre</span><input name="name" autocomplete="name"></label><label class="fld"><span>Tu correo</span><input name="email" type="email" autocomplete="email"></label></div>
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
+      <span class="err" aria-live="polite"></span>
+      <button class="pill" type="submit">Enviar</button>
+    </form>
+  </div>
+</div>
+<div class="goal" aria-hidden="true"><svg viewBox="0 0 300 200"><g class="net"></g><path class="post" d="M10 200V10h280v190"/></svg><p>Portería</p></div>
+</section>
+</main>
+<div class="sw" role="group" aria-label="Propuestas de contacto"><span>Contacto</span><button type="button" data-v="a">A Filas</button><button type="button" data-v="b">B Portería</button><button type="button" data-v="c">C En grande</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/cube-up.js"></script>
+<script src="js/data.js"></script>
+<script>
+{
+  const S = SUB, g = S.g, MOTION = S.MOTION, esc = S.esc;
+  S.chrome('contacto');
+  const sec = document.querySelector('.c-main');
+
+  // Web3Forms: con la clave real envía de verdad; aquí (sin clave y sin salida a internet) lo simula
+  const W3F_KEY = '';
+  function send(d) {
+    if (!W3F_KEY) return new Promise(r => setTimeout(() => r({ demo: true }), 900));
+    return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: W3F_KEY, subject: 'Mensaje desde el portfolio: ' + d.reason, from_name: d.name, name: d.name, email: d.email, motivo: d.reason, message: d.message, botcheck: d.botcheck }) })
+      .then(r => r.json()).then(j => { if (!j.success) throw new Error(j.message || 'error'); return j; });
+  }
+  const FAIL = 'No se ha podido enviar. Prueba otra vez o escribe a hello@luisworks.dev.';
+  function check(f) {
+    const n = f.name.value.trim(), e = f.email.value.trim(), m = f.message.value.trim();
+    [f.name, f.email, f.message].forEach(x => x.removeAttribute('aria-invalid'));
+    const bad = (x, t) => { x.setAttribute('aria-invalid', 'true'); x.focus({ preventScroll: true }); return t; };
+    if (!n) return bad(f.name, 'Falta tu nombre.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return bad(f.email, 'Ese correo no parece válido.');
+    if (m.length < 5) return bad(f.message, 'Escribe un mensaje, aunque sea corto.');
+    return '';
+  }
+  const data = (f, reason) => ({ name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(), reason, botcheck: f.botcheck.checked });
+  // el mensaje de enviado entra como el resto de textos del sitio: letra a letra desde el desenfoque
+  function done(where, d, res, first) {
+    where.innerHTML = '<p class="done" tabindex="-1">' + first + ', <span class="it">' + esc(d.name) + '</span>. Te contesto a ' + esc(d.email) + '.</p>' + (res.demo ? '<p class="note">Esto es una prueba: el mensaje no se ha enviado a ningún sitio.</p>' : '');
+    const p = where.querySelector('.done'); p.focus({ preventScroll: true });
+    if (MOTION) g.from(S.split(p), { yPercent: 100, opacity: 0, filter: 'blur(12px)', duration: 1.1, stagger: 0.015, ease: 'expo.out' });
+  }
+
+  /* A: tres filas grandes; al elegir una se abre su formulario debajo */
+  {
+    const REASONS = [['Un puesto de trabajo', 'Cuéntame el puesto y la empresa'], ['Un proyecto freelance', 'Cuéntame qué tienes en mente'], ['Solo saludar', 'Lo que quieras']];
+    const list = document.querySelector('.rows');
+    list.innerHTML = REASONS.map((r, i) => '<li><button type="button" class="row" aria-expanded="false" aria-controls="rf' + i + '"><b>' + r[0] + '</b><small>' + r[1] + '</small></button>' +
+      '<div class="r-form" id="rf' + i + '"><form class="r-in" novalidate data-r="' + r[0] + '"><label class="fld"><span>Tu nombre</span><input name="name" autocomplete="name"></label><label class="fld"><span>Tu correo</span><input name="email" type="email" autocomplete="email"></label><label class="fld"><span>Tu mensaje</span><textarea name="message" rows="2"></textarea></label><input class="hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true"><span class="err" aria-live="polite"></span><button class="pill" type="submit">Enviar</button></form></div></li>').join('');
+    const lis = [...list.children];
+    function open(li, on) {
+      li.classList.toggle('on', on); li.querySelector('.row').setAttribute('aria-expanded', String(on));
+      const box = li.querySelector('.r-form');
+      if (MOTION) g.to(box, { height: on ? 'auto' : 0, duration: on ? 0.9 : 0.5, ease: on ? 'expo.out' : 'power2.inOut', overwrite: true });
+      else box.style.height = on ? 'auto' : '0';
+      if (on && MOTION) g.fromTo(box.querySelectorAll('.fld, .pill'), { opacity: 0, y: 16, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, stagger: 0.06, ease: 'expo.out' });
+    }
+    list.addEventListener('click', e => {
+      const b = e.target.closest('.row'); if (!b) return;
+      const li = b.parentNode, on = !li.classList.contains('on');
+      lis.forEach(x => { if (x !== li && x.classList.contains('on')) open(x, false); });
+      open(li, on); list.classList.toggle('focus', on);
+      if (on) setTimeout(() => li.querySelector('input').focus({ preventScroll: true }), 300);
+    });
+    list.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, err = f.querySelector('.err'), p = check(f); err.textContent = p; if (p) return;
+      const b = f.querySelector('.pill'), d = data(f, f.dataset.r); b.disabled = true; b.textContent = 'Enviando';
+      send(d).then(res => done(f, d, res, 'Recibido')).catch(() => { err.textContent = FAIL; b.disabled = false; b.textContent = 'Enviar'; });
+    });
+  }
+
+  /* B: el balón del sitio hace de botón: si lo metes en la portería, se envía */
+  {
+    const f = document.querySelector('.fb'), err = f.querySelector('.err'), goal = document.querySelector('.goal');
+    let net = ''; for (let x = 30; x < 290; x += 20) net += '<path d="M' + x + ' 12V200"/>'; for (let y = 30; y < 200; y += 20) net += '<path d="M12 ' + y + 'H288"/>';
+    goal.querySelector('.net').innerHTML = net;
+    let busy = false, home = null;
+    function shoot() {
+      if (busy) return;
+      const p = check(f); err.textContent = p;
+      if (p) return false;
+      busy = true;
+      const b = f.querySelector('.pill'), d = data(f, 'contacto'); b.disabled = true; b.textContent = 'Enviando';
+      if (MOTION) g.fromTo(goal.querySelectorAll('.net path'), { x: 0 }, { x: () => (Math.random() - 0.5) * 8, duration: 0.08, repeat: 5, yoyo: true, stagger: 0.005, clearProps: 'transform' });
+      send(d).then(res => done(f, d, res, 'Dentro')).catch(() => { err.textContent = FAIL; b.disabled = false; b.textContent = 'Enviar'; busy = false; });
+      return true;
+    }
+    f.addEventListener('submit', e => { e.preventDefault(); shoot(); });
+    // cada fotograma mira si el balón (proyectado a la pantalla) está dentro de la portería
+    const v = new THREE.Vector3();
+    (function watch() {
+      requestAnimationFrame(watch);
+      const O = window.SITE_OBJECTS; if (!O || !document.body.classList.contains('v-b-on') || busy) return;
+      const ball = O.items.find(it => it.n === 'ball'); if (!ball) return;
+      if (!home && ball.pos) home = ball.pos.clone();
+      if (!ball.moved) return;
+      v.copy(ball.h.position).project(O.camera);
+      const r = O.canvas.getBoundingClientRect(), x = r.left + (v.x + 1) / 2 * r.width, y = r.top + (1 - v.y) / 2 * r.height, G = goal.getBoundingClientRect();
+      if (x > G.left + 10 && x < G.right - 10 && y > G.top + 10 && y < G.bottom) {
+        if (shoot() === false && home) { ball.pos.copy(home); ball.moved = false; }
+      }
+    })();
+  }
+
+  /* C: lo que escribes aparece en grande, palabra a palabra desde el desenfoque */
+  {
+    const f = document.querySelector('.fc'), err = f.querySelector('.err'), ta = f.message, mir = f.querySelector('.mirror'), big = f.querySelector('.big');
+    const PH = mir.innerHTML;
+    let prev = [];
+    function paint() {
+      const parts = ta.value.split(/(\s+)/), wordsNow = parts.filter(w => w && !/^\s+$/.test(w));
+      const n = ta.value.length; big.classList.toggle('mid', n > 140 && n <= 360); big.classList.toggle('small', n > 360);
+      if (!ta.value) { mir.innerHTML = PH; prev = []; return; }
+      mir.innerHTML = parts.map(w => /^\s+$/.test(w) ? esc(w) : w ? '<span>' + esc(w) + '</span>' : '').join('') + '​';
+      const spans = mir.querySelectorAll('span');
+      // solo la palabra nueva (o la que estás escribiendo) se enfoca
+      wordsNow.forEach((w, i) => { if (MOTION && w !== prev[i] && i === wordsNow.length - 1 && !prev[i]) g.from(spans[i], { opacity: 0, filter: 'blur(10px)', duration: 0.6, ease: 'expo.out' }); });
+      prev = wordsNow;
+    }
+    ta.addEventListener('input', paint);
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const p = check(f); err.textContent = p; if (p) return;
+      const b = f.querySelector('.pill'), d = data(f, 'contacto'); b.disabled = true; b.textContent = 'Enviando';
+      send(d).then(res => {
+        const out = () => done(f, d, res, 'Enviado');
+        MOTION ? g.to([...mir.querySelectorAll('span'), ...f.querySelectorAll('.c-two, .pill')], { y: -60, opacity: 0, filter: 'blur(14px)', duration: 0.7, stagger: 0.02, ease: 'power2.in', onComplete: out }) : out();
+      }).catch(() => { err.textContent = FAIL; b.disabled = false; b.textContent = 'Enviar'; });
+    });
+  }
+
+  /* entrada de la página, igual que en Trabajo y Bio */
+  if (MOTION) {
+    const chs = S.split(sec.querySelector('h1'));
+    document.fonts.ready.then(() => {
+      g.timeline({ defaults: { ease: 'expo.out' } })
+        .from(chs, { yPercent: 100, opacity: 0, filter: 'blur(20px)', duration: 1.5, stagger: 0.04 }, 0.1)
+        .from('.c-lead', { opacity: 0, y: 20, filter: 'blur(10px)', duration: 1.2 }, 0.6);
+    });
+  }
+
+  /* selector de propuestas */
+  const sw = document.querySelector('.sw');
+  function pick(v) {
+    document.querySelectorAll('.v').forEach(s => s.classList.toggle('on', s.id === 'v' + v));
+    document.body.classList.toggle('v-b-on', v === 'b');
+    sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    try { history.replaceState(null, '', '#' + v); } catch (e) {}
+    if (MOTION) g.fromTo(document.querySelectorAll('#v' + v + ' .rows > li, #v' + v + ' .fld, #v' + v + ' .big, #v' + v + ' .b-act, #v' + v + ' > form > .pill' + (v === 'b' ? ', .goal' : '')), { opacity: 0, y: 30, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1, stagger: 0.07, ease: 'expo.out', delay: 0.3 });
+  }
+  sw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.v); });
+  pick(['a', 'b', 'c'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'a');
+}
+</script>
+<script src="js/objects.js"></script>
+</body>
+</html>

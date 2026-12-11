@@ -49,7 +49,7 @@ const en = {
   "experience.subtitle": "My professional journey in software development",
   "experience.parker.role": "SOFTWARE DEVELOPER",
   "experience.parker.location": "Murcia, Spain",
-  "experience.parker.duration": "Apr 2025 - Present",
+  "experience.parker.duration": "Apr 2025 - Feb 2026",
   "experience.parker.description": [
     "Participated in full development of features, collaborating closely with the team to meet project goals.",
     "Enhanced teamwork and adaptability skills by integrating into an established system without starting from scratch.",
@@ -58,7 +58,7 @@ const en = {
   ],
 
   "experience.hospital.role": "WEB DEVELOPER",
-  "experience.hospital.location": "Córdoba, Spain",
+  "experience.hospital.location": "Murcia, Spain",
   "experience.hospital.duration": "Jun 2024 - Mar 2025",
   "experience.hospital.description": [
     "Developed and maintained web applications for hospital management systems.",
@@ -68,7 +68,7 @@ const en = {
   ],
 
   "experience.quo.role": "JUNIOR DEVELOPER",
-  "experience.quo.location": "Córdoba, Spain",
+  "experience.quo.location": "Murcia, Spain",
   "experience.quo.duration": "Jan 2024 - May 2024",
   "experience.quo.description": [
     "Assisted in development of telecom software solutions.",
@@ -234,7 +234,7 @@ const es: Dict = {
   "experience.subtitle": "Mi trayectoria profesional en desarrollo de software",
   "experience.parker.role": "DESARROLLADOR DE SOFTWARE",
   "experience.parker.location": "Murcia, España",
-  "experience.parker.duration": "Abr 2025 - Actualidad",
+  "experience.parker.duration": "Abr 2025 - Feb 2026",
   "experience.parker.description": [
     "Participé en el desarrollo completo de funcionalidades, colaborando de cerca con el equipo para cumplir los objetivos del proyecto.",
     "Mejoré mi trabajo en equipo y mi capacidad de adaptación al integrarme en un sistema ya establecido, sin partir de cero.",
@@ -243,7 +243,7 @@ const es: Dict = {
   ],
 
   "experience.hospital.role": "DESARROLLADOR WEB",
-  "experience.hospital.location": "Córdoba, España",
+  "experience.hospital.location": "Murcia, España",
   "experience.hospital.duration": "Jun 2024 - Mar 2025",
   "experience.hospital.description": [
     "Desarrollé y mantuve aplicaciones web para los sistemas de gestión hospitalaria.",
@@ -253,7 +253,7 @@ const es: Dict = {
   ],
 
   "experience.quo.role": "DESARROLLADOR JUNIOR",
-  "experience.quo.location": "Córdoba, España",
+  "experience.quo.location": "Murcia, España",
   "experience.quo.duration": "Ene 2024 - May 2024",
   "experience.quo.description": [
     "Colaboré en el desarrollo de soluciones software para telecomunicaciones.",

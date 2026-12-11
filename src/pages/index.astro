@@ -1,5 +1,16 @@
 ---
-import Home from "@components/Home.astro";
+// La raíz no tiene contenido: manda a /es/ si el idioma del navegador (el del sistema) es español y a /en/ en cualquier otro caso. Sin JavaScript, a /en/.
 ---
-
-<Home lang="en" />
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Luis Carlos</title>
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="es" href="https://luisworks.dev/es/">
+<link rel="alternate" hreflang="en" href="https://luisworks.dev/en/">
+<script is:inline>location.replace(/^es(-|$)/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? '/es/' : '/en/');</script>
+<noscript><meta http-equiv="refresh" content="0; url=/en/"></noscript>
+</head>
+<body style="background:#000"></body>
+</html>

@@ -45,7 +45,7 @@ const PROJECTS = [
     n: "Nido",
     shape: "landscape",
     stack: ["TypeScript", "Electron", "React", "Less", "GitHub Actions"],
-    links: [""],
+    links: ["https://github.com/luiiscarlos/nido"],
     gallery: [
       "/img/nido-correo.webp",
       "/img/nido-calendario.webp",
@@ -160,7 +160,7 @@ const TEXT = {
       nido: {
         kind: "Cliente de correo",
         role: "Fork, rediseño y funciones nuevas",
-        status: "v0.3.0",
+        status: "v0.4.0",
         intro:
           "Mi cliente de correo para Windows, un fork de Mailspring 1.26.2 rediseñado para que la pantalla muestre solo lo necesario y todo lo demás viva en Ajustes.",
         body: [
@@ -169,7 +169,7 @@ const TEXT = {
           "Partí de una maqueta en HTML y la llevé a la app por fases, con un sistema de diseño de tokens, modo claro y oscuro que sigue al sistema, iconos de Lucide en toda la app, menú contextual propio, lista de correos en dos líneas y un lector más limpio. Al terminar cada tanda pasé auditorías de accesibilidad y de rendimiento.",
           "Está hecho en TypeScript y React sobre Electron, con los estilos en Less. Cada versión es una etiqueta en main. GitHub Actions pasa el lint, los tipos y las pruebas y, si todo va bien, compila el instalador de Windows y publica la release. Los errores van a su propio Sentry.",
         ],
-        links: ["Repositorio privado"],
+        links: ["Código en GitHub"],
         gallery: ["Correo", "Calendario", "Contactos", "Actividad", "Ajustes"],
       },
       "hache-film": {
@@ -606,7 +606,7 @@ const TEXT = {
       nido: {
         kind: "Email client",
         role: "Fork, redesign and new features",
-        status: "v0.3.0",
+        status: "v0.4.0",
         intro:
           "My email client for Windows, a fork of Mailspring 1.26.2 redesigned so the screen shows only what is needed and everything else lives in Settings.",
         body: [
@@ -615,7 +615,7 @@ const TEXT = {
           "I started from an HTML mockup and brought it into the app in phases, with a token-based design system, light and dark modes that follow the system, Lucide icons across the app, a custom context menu, a two-line message list and a cleaner reader. After each batch I ran accessibility and performance audits.",
           "It is written in TypeScript and React on Electron, with the styles in Less. Each version is a tag on main. GitHub Actions runs lint, type checks and tests and, if they pass, builds the Windows installer and publishes the release. Errors go to its own Sentry.",
         ],
-        links: ["Private repository"],
+        links: ["Code on GitHub"],
         gallery: ["Mail", "Calendar", "Contacts", "Activity", "Settings"],
       },
       "hache-film": {

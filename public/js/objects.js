@@ -13,6 +13,8 @@
   canvas.className = 'objs';
   canvas.setAttribute('role', 'img');
   var NAMES = { car: 'un Fórmula 1', dragon: 'un dragón verde de bloques', ball: 'un balón de fútbol', clapper: 'una claqueta de cine' };
+  // aparece con un fundido cuando ya ha pintado el primer fotograma
+  canvas.style.opacity = '0'; canvas.style.transition = 'opacity 1.2s ease';
   hero.appendChild(canvas);
 
   var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
@@ -271,5 +273,6 @@
     renderer.render(scene, camera);
   }
   frame();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { canvas.style.opacity = '1'; }); });
   window.SITE_OBJECTS = { items: items, renderer: renderer, camera: camera, canvas: canvas };
 })();

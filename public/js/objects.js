@@ -1,6 +1,6 @@
 // Cosas que le gustan a Luis, como objetos 3D sueltos bajo luz de estudio.
 // La portada los lleva todos; Bio y Trabajo, dos cada una (data-objs en el contenedor).
-// Todos son diseños propios: un Fórmula 1 clásico genérico, un dragón verde,
+// Todos son diseños propios: un Fórmula 1 genérico de finales de los ochenta, un dragón verde de bloques,
 // un balón de fútbol y una claqueta con datos de Luis Carlos. Se arrastran con el ratón o el dedo y giran.
 (function () {
   var hero = document.querySelector('[data-objs]') || document.querySelector('.hb');
@@ -51,27 +51,6 @@
     for (var x = -h; x < w + h; x += h * 1.6) { ctx.beginPath(); ctx.moveTo(x, h); ctx.lineTo(x + h * 0.8, h); ctx.lineTo(x + h * 1.6, 0); ctx.lineTo(x + h * 0.8, 0); ctx.fill(); }
   }
 
-  // tubo de radio variable a lo largo de una curva; rad(t) da el radio, fy/fz aplastan la sección
-  function tube(pts, rad, opt) {
-    opt = opt || {};
-    var curve = new T.CatmullRomCurve3(pts.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); }), false, 'catmullrom', 0.5);
-    var seg = opt.seg || 96, rs = opt.radial || 20, fr = curve.computeFrenetFrames(seg, false);
-    var pos = [], uv = [], idx = [], P = new T.Vector3();
-    for (var i = 0; i <= seg; i++) {
-      var t = i / seg; curve.getPointAt(t, P);
-      var r = rad(t), N = fr.normals[i], B = fr.binormals[i];
-      for (var j = 0; j <= rs; j++) {
-        var a = j / rs * Math.PI * 2, cy = Math.cos(a) * r * (opt.fy || 1), cz = Math.sin(a) * r * (opt.fz || 1);
-        pos.push(P.x + N.x * cy + B.x * cz, P.y + N.y * cy + B.y * cz, P.z + N.z * cy + B.z * cz);
-        uv.push(t * (opt.rep || 1), j / rs);
-      }
-    }
-    for (i = 0; i < seg; i++) for (j = 0; j < rs; j++) { var a0 = i * (rs + 1) + j, b0 = a0 + rs + 1; idx.push(a0, b0, a0 + 1, b0, b0 + 1, a0 + 1); }
-    var geo = new T.BufferGeometry();
-    geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
-    geo.setIndex(idx); geo.computeVertexNormals();
-    geo.userData.curve = curve; return geo;
-  }
   // interpola una lista de [t, valor] con curva suave
   function ramp(keys) {
     return function (t) {
@@ -80,58 +59,67 @@
     };
   }
 
-  // --- coche: un Fórmula 1 clásico de los años sesenta, genérico, sin la librea ni el diseño de ningún coche real ---
+  // --- coche: un Fórmula 1 de finales de los ochenta, genérico, sin la librea ni el diseño de ningún coche real ---
+  // morro bajo, pontones planos, toma de aire sobre el casco, alerón trasero alto y ruedas lisas anchas
   function car() {
     var g = new T.Group();
-    var paint = new T.MeshPhysicalMaterial({ color: 0xf0f0ec, metalness: 0.1, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.06 });
-    var black = new T.MeshStandardMaterial({ color: 0x0b0b0b, roughness: 0.6 });
-    var rubber = new T.MeshStandardMaterial({ color: 0x111111, roughness: 0.85 });
-    var chrome = new T.MeshStandardMaterial({ color: 0xd9d9d9, metalness: 1, roughness: 0.15 });
-    var alloy = new T.MeshStandardMaterial({ color: 0x8a8a8a, metalness: 0.9, roughness: 0.35 });
-    // carrocería de puro: de perfil, el radio crece desde el morro y se cierra en la cola
-    var body = new T.Mesh(tube([[4.1, 0.62, 0], [3.4, 0.66, 0], [2.2, 0.72, 0], [0.8, 0.76, 0], [-0.6, 0.74, 0], [-2.0, 0.7, 0], [-3.1, 0.66, 0], [-3.7, 0.64, 0]],
-      ramp([[0, 0.24], [0.08, 0.36], [0.3, 0.5], [0.55, 0.55], [0.8, 0.46], [0.95, 0.3], [1, 0.12]]), { seg: 120, radial: 36, fy: 0.85 }), paint);
-    g.add(body);
-    // boca del morro y su rejilla
-    var mouth = new T.Mesh(new T.CircleGeometry(0.21, 40), black); mouth.position.set(4.11, 0.62, 0); mouth.rotation.y = Math.PI / 2; mouth.scale.y = 0.85; g.add(mouth);
-    var lip = new T.Mesh(new T.TorusGeometry(0.22, 0.025, 10, 40), chrome); lip.position.set(4.1, 0.62, 0); lip.rotation.y = Math.PI / 2; lip.scale.y = 0.85; g.add(lip);
-    // cabina: hueco oscuro, parabrisas curvo, piloto con casco abierto y arco de seguridad
-    var hole = new T.Mesh(new T.SphereGeometry(1, 32, 16), black); hole.scale.set(0.75, 0.12, 0.34); hole.position.set(-0.35, 1.18, 0); g.add(hole);
-    var glass = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.26, 32, 1, true, -Math.PI / 2, Math.PI), new T.MeshPhysicalMaterial({ color: 0xbfd6e0, roughness: 0.05, transmission: 0.6, transparent: true, opacity: 0.45, side: T.DoubleSide }));
-    glass.position.set(0.5, 1.28, 0); glass.rotation.z = -0.35; g.add(glass);
-    var helmet = new T.Mesh(new T.SphereGeometry(0.27, 32, 24), new T.MeshPhysicalMaterial({ color: 0xf6f6f6, roughness: 0.25, clearcoat: 1 })); helmet.position.set(-0.35, 1.45, 0); g.add(helmet);
-    var visor = new T.Mesh(new T.SphereGeometry(0.275, 32, 12, -0.9, 1.8, 1.2, 0.55), black); visor.position.copy(helmet.position); visor.rotation.y = Math.PI / 2; g.add(visor);
-    var hoop = new T.Mesh(new T.TorusGeometry(0.3, 0.035, 10, 32, Math.PI), chrome); hoop.position.set(-0.85, 1.12, 0); hoop.rotation.y = Math.PI / 2; g.add(hoop);
-    // motor al aire detrás del piloto, con sus trompetas y los escapes que suben hacia atrás
-    var block = new T.Mesh(new T.BoxGeometry(1.2, 0.34, 0.62), alloy); block.position.set(-2.0, 1.08, 0); g.add(block);
-    for (var k = 0; k < 4; k++) [1, -1].forEach(function (sd) {
-      var tr = new T.Mesh(new T.CylinderGeometry(0.05, 0.07, 0.22, 16, 1, true), chrome); tr.position.set(-1.55 - k * 0.27, 1.34, sd * 0.16); g.add(tr);
-      var ex = new T.Mesh(tube([[-1.6 - k * 0.26, 0.95, sd * 0.38], [-2.3 - k * 0.1, 0.98, sd * 0.5], [-3.3, 1.05, sd * 0.46], [-4.1, 1.22, sd * (0.42 - k * 0.045)]], function () { return 0.045; }, { seg: 40, radial: 10 }), chrome); g.add(ex);
-    });
-    // número en los costados y en el morro
-    var num = tex(256, 256, function (c, W) { c.fillStyle = '#f6f6f6'; c.beginPath(); c.arc(W / 2, W / 2, W / 2 - 4, 0, 7); c.fill(); c.lineWidth = 10; c.strokeStyle = '#111'; c.stroke(); c.fillStyle = '#111'; c.font = '700 140px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('26', W / 2, W / 2 + 8); });
+    var paint = new T.MeshPhysicalMaterial({ color: 0xf2f2ef, metalness: 0.1, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.05 });
+    var accent = new T.MeshPhysicalMaterial({ color: 0x1c1c1c, metalness: 0.2, roughness: 0.35, clearcoat: 0.8 });
+    var black = new T.MeshStandardMaterial({ color: 0x080808, roughness: 0.7 });
+    var rubber = new T.MeshStandardMaterial({ color: 0x121212, roughness: 0.88 });
+    var metal = new T.MeshStandardMaterial({ color: 0xb5b5b5, metalness: 1, roughness: 0.25 });
+    function ext(pts, depth, bevel, mat, z) {
+      var sh = new T.Shape(); pts.forEach(function (q, i) { i ? sh.lineTo(q[0], q[1]) : sh.moveTo(q[0], q[1]); });
+      var geo = new T.ExtrudeGeometry(sh, { depth: depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 16 });
+      geo.translate(0, 0, -depth / 2 + (z || 0));
+      var m = new T.Mesh(geo, mat); g.add(m); return m;
+    }
+    function box(w, h, d, x, y, z, mat, rz) { var m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); if (rz) m.rotation.z = rz; g.add(m); return m; }
+    // monocasco con la cubierta del motor y la toma de aire encima del piloto
+    ext([[4.35, 0.32], [4.35, 0.42], [3.2, 0.56], [1.9, 0.74], [0.75, 0.92], [0.2, 0.98], [-0.25, 1.05], [-0.45, 1.5], [-1.0, 1.5], [-1.5, 1.28], [-3.1, 0.9], [-3.55, 0.7], [-3.55, 0.3], [4.35, 0.3]], 0.62, 0.1, paint);
+    // franja oscura a lo largo del morro y la cubierta
+    ext([[4.3, 0.44], [3.2, 0.58], [1.9, 0.76], [1.9, 0.7], [3.2, 0.52], [4.3, 0.38]], 0.66, 0.03, accent);
+    box(0.08, 0.32, 0.5, -0.32, 1.3, 0, black); // boca de la toma de aire
+    // pontones planos y anchos, con la boca del radiador delante
+    ext([[1.05, 0.3], [1.05, 0.66], [0.75, 0.74], [-2.3, 0.74], [-3.05, 0.5], [-3.05, 0.3]], 1.9, 0.08, paint);
+    [1, -1].forEach(function (sd) { box(0.06, 0.3, 0.5, 1.12, 0.5, sd * 0.68, black); box(3.0, 0.05, 0.06, -0.8, 0.7, sd * 1.0, accent); });
+    // fondo plano que asoma por los lados
+    box(6.6, 0.05, 2.1, -0.6, 0.27, 0, accent);
+    // cabina abierta, parabrisas pequeño, casco y retrovisores
+    var hole = new T.Mesh(new T.SphereGeometry(1, 28, 12), black); hole.scale.set(0.62, 0.1, 0.3); hole.position.set(0.25, 0.98, 0); g.add(hole);
+    var screen = new T.Mesh(new T.BoxGeometry(0.04, 0.18, 0.5), new T.MeshPhysicalMaterial({ color: 0x9fb4bd, roughness: 0.05, transparent: true, opacity: 0.5 })); screen.position.set(0.82, 1.02, 0); screen.rotation.z = -0.5; g.add(screen);
+    var helmet = new T.Mesh(new T.SphereGeometry(0.25, 32, 24), new T.MeshPhysicalMaterial({ color: 0xf4f4f4, roughness: 0.22, clearcoat: 1 })); helmet.position.set(0.1, 1.2, 0); g.add(helmet);
+    var visor = new T.Mesh(new T.BoxGeometry(0.1, 0.09, 0.34), black); visor.position.set(0.31, 1.22, 0); g.add(visor);
+    var stripe = new T.Mesh(new T.TorusGeometry(0.252, 0.025, 8, 40, Math.PI), accent); stripe.position.copy(helmet.position); stripe.rotation.y = Math.PI / 2; g.add(stripe);
+    [1, -1].forEach(function (sd) { box(0.04, 0.04, 0.25, 0.6, 1.0, sd * 0.42, accent); box(0.06, 0.1, 0.16, 0.6, 1.05, sd * 0.56, accent); });
+    // alerón delantero de dos planos con derivas
+    box(0.75, 0.05, 3.0, 4.2, 0.2, 0, accent); box(0.4, 0.04, 2.9, 3.95, 0.3, 0, paint, 0.22);
+    [1, -1].forEach(function (sd) { box(0.85, 0.34, 0.04, 4.18, 0.3, sd * 1.5, accent); });
+    // alerón trasero alto, de dos planos, con derivas grandes
+    box(0.75, 0.07, 1.95, -3.85, 1.72, 0, accent, -0.12); box(0.45, 0.06, 1.95, -3.62, 1.5, 0, paint, -0.3);
+    box(0.6, 0.05, 1.7, -3.7, 0.55, 0, accent, -0.15);
+    [1, -1].forEach(function (sd) { box(1.0, 1.35, 0.04, -3.75, 1.2, sd * 0.99, paint); box(1.0, 0.18, 0.045, -3.75, 1.78, sd * 0.99, accent); });
+    box(0.12, 0.9, 0.08, -3.4, 1.05, 0, accent);
+    // número
+    var num = tex(256, 256, function (c, W) { c.fillStyle = '#f6f6f6'; c.fillRect(0, 0, W, W); c.fillStyle = '#111'; c.font = '700 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('26', W / 2, W / 2 + 8); });
     var numMat = new T.MeshStandardMaterial({ map: num, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -2 });
-    [1, -1].forEach(function (sd) { var d = new T.Mesh(new T.CircleGeometry(0.3, 40), numMat); d.position.set(1.4, 0.74, sd * 0.535); if (sd < 0) d.rotation.y = Math.PI; g.add(d); });
-    var dn = new T.Mesh(new T.CircleGeometry(0.2, 40), numMat); dn.position.set(2.9, 1.07, 0); dn.rotation.set(-Math.PI / 2 + 0.12, 0, -Math.PI / 2); g.add(dn);
-    // ruedas: neumático redondeado y llanta de radios
+    var dn = new T.Mesh(new T.PlaneGeometry(0.42, 0.42), numMat); dn.position.set(2.7, 0.68, 0); dn.rotation.set(-Math.PI / 2 + 0.15, 0, -Math.PI / 2); g.add(dn);
+    // ruedas lisas: las traseras, más grandes y mucho más anchas
     g.userData.wheels = [];
-    [[2.75, 0.56, 0.16, 1.15], [-2.35, 0.62, 0.22, 1.2]].forEach(function (q) {
+    [[2.95, 0.55, 0.5, 1.25], [-2.6, 0.66, 0.78, 1.38]].forEach(function (q) {
       [1, -1].forEach(function (sd) {
-        var wh = new T.Group(), r = q[1];
-        var tyre = new T.Mesh(new T.TorusGeometry(r - q[2], q[2], 20, 56), rubber); tyre.scale.z = 1.25; wh.add(tyre);
-        var rimR = new T.Mesh(new T.TorusGeometry(r - q[2] * 1.6, 0.03, 8, 48), chrome); wh.add(rimR);
-        for (var s = 0; s < 16; s++) { var a = s / 16 * Math.PI * 2, sp = new T.Mesh(new T.CylinderGeometry(0.008, 0.008, r - q[2] * 1.6, 5), chrome); sp.position.set(Math.cos(a) * (r - q[2] * 1.6) / 2, Math.sin(a) * (r - q[2] * 1.6) / 2, (s % 2 ? 0.05 : -0.05)); sp.rotation.z = a - Math.PI / 2; wh.add(sp); }
-        var hub = new T.Mesh(new T.CylinderGeometry(0.08, 0.1, 0.2, 16), chrome); hub.rotation.x = Math.PI / 2; hub.position.z = sd * 0.06; wh.add(hub);
-        var spin = new T.Mesh(new T.BoxGeometry(0.3, 0.04, 0.04), chrome); spin.position.z = sd * 0.16; wh.add(spin);
+        var wh = new T.Group(), r = q[1], w = q[2];
+        var tyre = new T.Mesh(new T.CylinderGeometry(r, r, w, 56), rubber); tyre.rotation.x = Math.PI / 2; wh.add(tyre);
+        [1, -1].forEach(function (e) { var lip = new T.Mesh(new T.TorusGeometry(r - 0.03, 0.04, 10, 56), rubber); lip.position.z = e * w / 2; wh.add(lip); });
+        var rimM = new T.Mesh(new T.CylinderGeometry(r * 0.62, r * 0.62, w + 0.02, 40), metal); rimM.rotation.x = Math.PI / 2; wh.add(rimM);
+        var dish = new T.Mesh(new T.CylinderGeometry(r * 0.5, r * 0.5, w + 0.04, 40), black); dish.rotation.x = Math.PI / 2; wh.add(dish);
+        for (var s = 0; s < 6; s++) { var sp = new T.Mesh(new T.BoxGeometry(r * 0.95, 0.05, 0.04), metal); sp.rotation.z = s / 6 * Math.PI; sp.position.z = sd * (w / 2 + 0.03); wh.add(sp); }
+        var nut = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 0.08, 6), metal); nut.rotation.x = Math.PI / 2; nut.position.z = sd * (w / 2 + 0.06); wh.add(nut);
         wh.position.set(q[0], r, sd * q[3]); g.add(wh); g.userData.wheels.push(wh);
-        // brazos de suspensión de la carrocería a la rueda
-        [0.1, -0.12].forEach(function (dy) { var arm = new T.Mesh(tube([[q[0] + 0.25, r + dy, sd * 0.3], [q[0], r + dy, sd * (q[3] - 0.08)]], function () { return 0.022; }, { seg: 4, radial: 8 }), black); g.add(arm);
-          var arm2 = new T.Mesh(tube([[q[0] - 0.3, r + dy, sd * 0.3], [q[0], r + dy, sd * (q[3] - 0.08)]], function () { return 0.022; }, { seg: 4, radial: 8 }), black); g.add(arm2); });
+        [0.1, -0.1].forEach(function (dy) { var arm = box(0.05, 0.04, q[3] - w / 2 - 0.25, q[0], r + dy, sd * (0.3 + (q[3] - w / 2 - 0.25) / 2), accent); arm.rotation.y = dy > 0 ? 0.12 : -0.12; });
       });
     });
-    // retrovisores
-    [1, -1].forEach(function (sd) { var mr = new T.Mesh(new T.SphereGeometry(0.07, 16, 10), chrome); mr.scale.set(0.5, 1, 1.4); mr.position.set(0.55, 1.2, sd * 0.42); g.add(mr); });
-    g.position.y = -0.9;
+    g.position.y = -0.85;
     var w = new T.Group(); w.add(g); w.rotation.set(0.38, -0.55, 0.04); w.userData.wheels = g.userData.wheels; w.userData.size = 9.0;
     return w;
   }
@@ -167,77 +155,89 @@
     var g = new T.Group(); g.add(m); g.userData.size = 2.7; return g;
   }
 
-  // --- dragón verde, diseño propio: cuerpo continuo con escamas, cuernos, púas, garras y alas de membrana ---
+  // --- dragón verde de bloques, diseño propio: cuerpo, patas y alas hechos de cubos pequeños ---
+  // las formas se definen con curvas y radios y luego se pasan a una rejilla; solo se pintan los cubos de la superficie
   function dragon() {
-    var g = new T.Group();
-    // escamas: una textura de relieve que se repite a lo largo del cuerpo
-    var scales = tex(256, 128, function (c, W, Hh) {
-      c.fillStyle = '#808080'; c.fillRect(0, 0, W, Hh);
-      for (var r = 0; r < 9; r++) for (var q = 0; q < 17; q++) {
-        var x = q * 16 + (r % 2) * 8, y = r * 16, gr = c.createRadialGradient(x, y, 1, x, y, 11);
-        gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.75, '#9a9a9a'); gr.addColorStop(1, '#303030');
-        c.fillStyle = gr; c.beginPath(); c.arc(x, y, 10, 0, 7); c.fill();
+    var g = new T.Group(), s = 0.11;
+    function hash(x, y, z) { var h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); }
+    function grid() { return { m: {}, add: function (x, y, z, c) { this.m[x + ',' + y + ',' + z] = [x, y, z, c]; }, has: function (x, y, z) { return (x + ',' + y + ',' + z) in this.m; } }; }
+    // rellena esferas a lo largo de una curva; col(t, dy) decide el tono de cada cubo
+    function limb(G, pts, rad, col, n) {
+      var curve = new T.CatmullRomCurve3(pts.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); })), P = new T.Vector3();
+      for (var i = 0; i <= n; i++) {
+        var t = i / n; curve.getPointAt(t, P); var r = rad(t), R = Math.ceil(r / s);
+        var cx = Math.round(P.x / s), cy = Math.round(P.y / s), cz = Math.round(P.z / s);
+        for (var x = -R; x <= R; x++) for (var y = -R; y <= R; y++) for (var z = -R; z <= R; z++) {
+          var X = (cx + x) * s - P.x, Y = (cy + y) * s - P.y, Z = (cz + z) * s - P.z;
+          if (X * X + Y * Y + Z * Z <= r * r && !G.has(cx + x, cy + y, cz + z)) G.add(cx + x, cy + y, cz + z, col(t, Y / (r || 1), cx + x, cy + y, cz + z));
+        }
       }
-    });
-    scales.wrapS = scales.wrapT = T.RepeatWrapping; scales.encoding = T.LinearEncoding;
-    var skin = new T.MeshPhysicalMaterial({ color: 0x3c8d50, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.4, bumpMap: scales, bumpScale: 0.025, vertexColors: true });
-    var dark = new T.MeshStandardMaterial({ color: 0x1f4f2e, roughness: 0.55 });
-    var horn = new T.MeshPhysicalMaterial({ color: 0xe8e1cc, roughness: 0.35, clearcoat: 0.5 });
-    var memb = new T.MeshStandardMaterial({ color: 0x2e7444, roughness: 0.7, side: T.DoubleSide, transparent: true, opacity: 0.93 });
-    // vientre más claro: tiñe los vértices que miran hacia abajo
-    function belly(geo) {
-      var n = geo.attributes.normal, c = new Float32Array(n.count * 3), lo = new T.Color(0xc6e6a2), hi = new T.Color(0xffffff), tmp = new T.Color();
-      for (var i = 0; i < n.count; i++) { var f = Math.max(0, -n.getY(i) - 0.2) / 0.8; tmp.copy(hi).lerp(lo, Math.min(1, f)); c[i * 3] = tmp.r; c[i * 3 + 1] = tmp.g; c[i * 3 + 2] = tmp.b; }
-      geo.setAttribute('color', new T.BufferAttribute(c, 3)); return geo;
+      return curve;
     }
-    var spine = [[-4.7, -0.55, -0.9], [-4.0, -0.2, -0.5], [-3.1, 0.15, 0.1], [-2.1, 0.38, 0.15], [-1.0, 0.5, 0], [0.1, 0.55, 0], [0.9, 0.62, 0], [1.45, 0.95, 0], [1.8, 1.5, 0], [2.1, 1.95, 0], [2.55, 2.08, 0], [3.05, 1.98, 0], [3.5, 1.86, 0]];
-    var R = ramp([[0, 0.02], [0.1, 0.07], [0.28, 0.22], [0.42, 0.46], [0.52, 0.55], [0.6, 0.5], [0.68, 0.3], [0.76, 0.2], [0.83, 0.27], [0.88, 0.27], [0.95, 0.16], [1, 0.05]]);
-    var bodyGeo = belly(tube(spine, R, { seg: 180, radial: 28, rep: 14 }));
-    g.add(new T.Mesh(bodyGeo, skin));
-    var curve = bodyGeo.userData.curve;
-    // mandíbula inferior, un poco abierta
-    g.add(new T.Mesh(belly(tube([[2.55, 1.86, 0], [2.95, 1.76, 0], [3.38, 1.66, 0]], ramp([[0, 0.17], [1, 0.05]]), { seg: 24, radial: 16, fz: 1.2 })), skin));
-    // ojos y cuernos
-    [1, -1].forEach(function (sd) {
-      var eye = new T.Mesh(new T.SphereGeometry(0.06, 16, 12), new T.MeshStandardMaterial({ color: 0xffd84a, emissive: 0xffb800, emissiveIntensity: 1.2, roughness: 0.2 })); eye.position.set(2.85, 2.1, sd * 0.19); g.add(eye);
-      g.add(new T.Mesh(tube([[2.55, 2.2, sd * 0.14], [2.25, 2.5, sd * 0.24], [1.85, 2.62, sd * 0.32], [1.55, 2.55, sd * 0.36]], ramp([[0, 0.07], [1, 0.004]]), { seg: 30, radial: 12 }), horn));
-      g.add(new T.Mesh(tube([[2.4, 2.05, sd * 0.22], [2.15, 2.15, sd * 0.36], [1.95, 2.1, sd * 0.44]], ramp([[0, 0.04], [1, 0.003]]), { seg: 16, radial: 10 }), horn));
-    });
-    // púas a lo largo del lomo, más grandes donde el cuerpo es más ancho
-    var P = new T.Vector3();
-    for (var k = 0; k < 22; k++) {
-      var t = 0.12 + k * 0.034; curve.getPointAt(t, P); var r = R(t);
-      var sp = new T.Mesh(new T.ConeGeometry(r * 0.32 + 0.02, r * 0.75 + 0.06, 10), dark);
-      sp.position.set(P.x, P.y + r * 0.82, P.z); sp.rotation.z = 0.5; g.add(sp);
+    // un ala: triángulos de membrana rasterizados en una capa y los huesos encima
+    function tri(G, a, b, c, col) {
+      var n = 60;
+      for (var i = 0; i <= n; i++) for (var j = 0; j <= n - i; j++) {
+        var u = i / n, v = j / n, w = 1 - u - v;
+        G.add(Math.round((a[0] * u + b[0] * v + c[0] * w) / s), Math.round((a[1] * u + b[1] * v + c[1] * w) / s), Math.round((a[2] * u + b[2] * v + c[2] * w) / s), col);
+      }
     }
-    // patas: muslo, pierna y pie con tres garras
-    [[0.85, 0.42, 0.34, [[0.85, 0.42], [1.15, -0.05], [1.0, -0.55], [1.2, -0.68]]], [-1.15, 0.38, 0.42, [[-1.15, 0.38], [-1.6, -0.08], [-1.25, -0.5], [-1.0, -0.66]]]].forEach(function (L) {
+    var C = { top: [0.19, 0.48, 0.26], mid: [0.25, 0.6, 0.31], light: [0.42, 0.72, 0.38], belly: [0.82, 0.86, 0.6], spike: [0.1, 0.28, 0.16], horn: [0.92, 0.88, 0.76], claw: [0.15, 0.15, 0.14], memb: [0.2, 0.52, 0.3], membL: [0.3, 0.62, 0.36], bone: [0.12, 0.33, 0.18] };
+    function skin(t, dy, x, y, z) {
+      if (dy < -0.35) return C.belly;
+      var h = hash(x, y, z);
+      return dy > 0.55 ? C.top : h < 0.18 ? C.light : h > 0.85 ? C.top : C.mid;
+    }
+    // cuerpo: cola larga, tronco, cuello en S y cabeza
+    var B = grid();
+    var spine = [[-4.7, -0.5, -0.8], [-4.0, -0.2, -0.45], [-3.1, 0.15, 0.05], [-2.1, 0.38, 0.12], [-1.0, 0.5, 0], [0.1, 0.55, 0], [0.9, 0.62, 0], [1.45, 0.95, 0], [1.8, 1.5, 0], [2.1, 1.95, 0], [2.55, 2.08, 0], [3.05, 1.98, 0], [3.5, 1.86, 0]];
+    var R = ramp([[0, 0.06], [0.1, 0.09], [0.28, 0.22], [0.42, 0.46], [0.52, 0.55], [0.6, 0.5], [0.68, 0.3], [0.76, 0.2], [0.83, 0.28], [0.88, 0.28], [0.95, 0.18], [1, 0.08]]);
+    var body = limb(B, spine, R, skin, 260);
+    limb(B, [[2.55, 1.85, 0], [2.95, 1.74, 0], [3.35, 1.66, 0]], ramp([[0, 0.17], [1, 0.07]]), function (t, dy) { return dy < 0 ? C.belly : C.mid; }, 30); // mandíbula
+    // patas con garras
+    [[[0.85, 0.42], [1.15, -0.05], [1.0, -0.55], [1.25, -0.7]], [[-1.15, 0.38], [-1.6, -0.08], [-1.25, -0.5], [-0.98, -0.7]]].forEach(function (L) {
       [1, -1].forEach(function (sd) {
-        var pts = L[3].map(function (p, i) { return [p[0], p[1], sd * (L[2] + i * 0.05)]; });
-        g.add(new T.Mesh(belly(tube(pts, ramp([[0, 0.24], [0.4, 0.13], [0.85, 0.09], [1, 0.07]]), { seg: 40, radial: 16 })), skin));
-        var f = pts[pts.length - 1];
-        [-0.08, 0, 0.08].forEach(function (dz) { var cl = new T.Mesh(new T.ConeGeometry(0.035, 0.17, 8), horn); cl.position.set(f[0] + 0.12, f[1] - 0.04, f[2] + dz); cl.rotation.z = -Math.PI / 2 - 0.4; g.add(cl); });
+        var pts = L.map(function (p, i) { return [p[0], p[1], sd * (0.36 + i * 0.05)]; }), f = pts[pts.length - 1];
+        limb(B, pts, ramp([[0, 0.24], [0.4, 0.14], [0.85, 0.1], [1, 0.09]]), skin, 50);
+        [-1, 0, 1].forEach(function (k) { for (var i = 0; i < 3; i++) B.add(Math.round((f[0] + 0.12) / s) + i, Math.round((f[1] - 0.08) / s) - (i > 1 ? 1 : 0), Math.round(f[2] / s) + k * 1, C.claw); });
       });
     });
-    // alas: huesos y una membrana tendida entre ellos; el pivote está en el hombro para batirlas
+    // púas del lomo: columnas de cubos sobre la línea de la espalda, más altas en el tronco
+    var P = new T.Vector3();
+    for (var k = 0; k < 26; k++) {
+      var t = 0.1 + k * 0.03; body.getPointAt(t, P); var r = R(t), hgt = Math.max(1, Math.round(r * 5));
+      var x0 = Math.round(P.x / s), y0 = Math.round((P.y + r) / s), z0 = Math.round(P.z / s);
+      for (var i = 0; i < hgt; i++) B.add(x0 - Math.round(i * 0.5), y0 + i, z0, C.spike);
+    }
+    // cuernos hacia atrás y ojos
+    [1, -1].forEach(function (sd) {
+      for (var i = 0; i < 9; i++) B.add(Math.round(2.5 / s) - i, Math.round(2.2 / s) + Math.round(i * 0.6 - i * i * 0.04), Math.round(sd * 0.15 / s) + sd * Math.round(i / 4), C.horn);
+    });
+    function mesh(G, shine) {
+      var keys = Object.keys(G.m), cells = [];
+      keys.forEach(function (k) { var c = G.m[k], x = c[0], y = c[1], z = c[2];
+        if (!(G.has(x + 1, y, z) && G.has(x - 1, y, z) && G.has(x, y + 1, z) && G.has(x, y - 1, z) && G.has(x, y, z + 1) && G.has(x, y, z - 1))) cells.push(c); });
+      var im = new T.InstancedMesh(new T.BoxGeometry(s * 0.96, s * 0.96, s * 0.96), new T.MeshStandardMaterial({ roughness: shine, metalness: 0.02 }), cells.length);
+      var o = new T.Object3D(), col = new T.Color();
+      cells.forEach(function (c, i) { o.position.set(c[0] * s, c[1] * s, c[2] * s); o.updateMatrix(); im.setMatrixAt(i, o.matrix); col.setRGB(c[3][0], c[3][1], c[3][2]).convertSRGBToLinear(); im.setColorAt(i, col); });
+      return im;
+    }
+    g.add(mesh(B, 0.55));
+    [1, -1].forEach(function (sd) {
+      var eye = new T.Mesh(new T.BoxGeometry(s, s, s * 0.6), new T.MeshStandardMaterial({ color: 0xffd84a, emissive: 0xffb800, emissiveIntensity: 1.4 }));
+      eye.position.set(Math.round(2.88 / s) * s, Math.round(2.1 / s) * s, sd * (Math.round(0.2 / s) * s + s * 0.3)); g.add(eye);
+    });
+    // alas: pivote en el hombro; membrana en dos tonos y huesos más oscuros
     g.userData.wings = [];
     [1, -1].forEach(function (sd) {
+      var W = grid(), Z = function (p) { return [p[0], p[1], sd * p[2]]; };
+      var sh = [0, 0, 0.1], el = [-0.5, 0.95, 1.0], wr = [0.1, 1.5, 2.2], t1 = [-1.4, 0.95, 3.7], t2 = [-2.3, 0.3, 3.0], t3 = [-2.6, -0.1, 1.8], bd = [-1.8, -0.15, 0.3];
+      [[wr, t1, t2], [wr, t2, t3], [wr, t3, bd], [wr, bd, el], [el, bd, sh]].forEach(function (q, i) { tri(W, Z(q[0]), Z(q[1]), Z(q[2]), i % 2 ? C.membL : C.memb); });
+      [[sh, el], [el, wr], [wr, t1], [wr, t2], [wr, t3]].forEach(function (b) {
+        for (var i = 0; i <= 40; i++) { var u = i / 40, p = Z([b[0][0] + (b[1][0] - b[0][0]) * u, b[0][1] + (b[1][1] - b[0][1]) * u, b[0][2] + (b[1][2] - b[0][2]) * u]); W.add(Math.round(p[0] / s), Math.round(p[1] / s) + 1, Math.round(p[2] / s), C.bone); }
+      });
       var piv = new T.Group(); piv.position.set(0.55, 0.95, sd * 0.28);
-      var Z = function (p) { return [p[0], p[1], sd * p[2]]; };
-      var sh = [0, 0, 0], el = [-0.5, 0.95, 1.0], wr = [0.1, 1.5, 2.2], t1 = [-1.4, 0.95, 3.7], t2 = [-2.3, 0.3, 3.0], t3 = [-2.6, -0.1, 1.8], body = [-1.8, -0.15, 0.15];
-      [[sh, el], [el, wr], [wr, t1], [wr, t2], [wr, t3]].forEach(function (b, i) {
-        piv.add(new T.Mesh(tube([Z(b[0]), Z([(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2 + 0.06, (b[0][2] + b[1][2]) / 2]), Z(b[1])], ramp([[0, i < 2 ? 0.07 : 0.045], [1, i < 2 ? 0.05 : 0.012]]), { seg: 16, radial: 10 }), dark));
-      });
-      // membrana: abanico desde la muñeca, con el borde de salida algo hundido entre dedos
-      var tri = [[wr, t1, t2], [wr, t2, t3], [wr, t3, body], [wr, body, el], [el, body, sh]], v = [];
-      function mid(a, b, s) { return [(a[0] + b[0]) / 2 + s, (a[1] + b[1]) / 2 + s, (a[2] + b[2]) / 2]; }
-      tri.forEach(function (q, i) {
-        if (i < 3) { var m = mid(q[1], q[2], 0.25); [[q[0], q[1], m], [q[0], m, q[2]]].forEach(function (tq) { tq.forEach(function (p) { v.push.apply(v, Z(p)); }); }); }
-        else q.forEach(function (p) { v.push.apply(v, Z(p)); });
-      });
-      var mg = new T.BufferGeometry(); mg.setAttribute('position', new T.Float32BufferAttribute(v, 3)); mg.computeVertexNormals();
-      piv.add(new T.Mesh(mg, memb));
-      g.add(piv); g.userData.wings.push({ p: piv, sd: sd });
+      piv.add(mesh(W, 0.7)); g.add(piv); g.userData.wings.push({ p: piv, sd: sd });
     });
     var bb = new T.Box3().setFromObject(g), c = bb.getCenter(new T.Vector3());
     g.children.forEach(function (ch) { ch.position.sub(c); });

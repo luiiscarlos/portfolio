@@ -118,7 +118,7 @@ const TEXT = {
       nav: { trabajo: 'Trabajo', trayectoria: 'Bio', contacto: 'Contacto' },
       pagesAria: 'Páginas', sectionsAria: 'Secciones', linksAria: 'Enlaces', langAria: 'Idioma', other: 'English',
       cv: 'Currículum', up: 'Volver arriba', place: 'Murcia, España', loading: 'Cargando la página', and: ' y ',
-      things: 'Cosas que me gustan', objects: { car: 'un Fórmula 1 clásico', dragon: 'un dragón verde', ball: 'un balón de fútbol', clapper: 'una claqueta de cine' },
+      things: 'Cosas que me gustan', objects: { car: 'un Fórmula 1 de finales de los ochenta', dragon: 'un dragón verde de bloques', ball: 'un balón de fútbol', clapper: 'una claqueta de cine' },
       // claqueta: título y cuatro casillas [etiqueta, valor]; {n} es el número de proyectos
       clapper: { title: 'LUIS CARLOS', cells: [['PROGRAMANDO DESDE', '2021'], ['PROYECTOS', '{n}'], ['PROYECTO FINAL DAM', '10/10'], ['RODADO EN', 'MURCIA']] },
       corner: 'Disponible para proyectos freelance',
@@ -221,7 +221,7 @@ const TEXT = {
       nav: { trabajo: 'Work', trayectoria: 'Bio', contacto: 'Contact' },
       pagesAria: 'Pages', sectionsAria: 'Sections', linksAria: 'Links', langAria: 'Language', other: 'Español',
       cv: 'CV', up: 'Back to top', place: 'Murcia, Spain', loading: 'Loading the page', and: ' and ',
-      things: 'Things I like', objects: { car: 'a classic Formula 1 car', dragon: 'a green dragon', ball: 'a football', clapper: 'a film clapperboard' },
+      things: 'Things I like', objects: { car: 'a late-eighties Formula 1 car', dragon: 'a green block dragon', ball: 'a football', clapper: 'a film clapperboard' },
       clapper: { title: 'LUIS CARLOS', cells: [['CODING SINCE', '2021'], ['PROJECTS', '{n}'], ['DAM FINAL PROJECT', '10/10'], ['SHOT IN', 'MURCIA']] },
       corner: 'Available for freelance projects',
       home: {

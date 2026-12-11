@@ -13,6 +13,6 @@
   "vars": {
     // adónde me llegan los mensajes y desde qué dirección salen (tiene que ser del dominio verificado en Resend)
     "CONTACT_TO": "hello@luisworks.dev",
-    "CONTACT_FROM": "hello@luisworks.dev"
+    "CONTACT_FROM": "no-reply@luisworks.dev"
   }
 }

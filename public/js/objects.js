@@ -110,6 +110,9 @@
       g.add(new T.Mesh(geo, new T.MeshPhysicalMaterial({ vertexColors: true, metalness: 0.1, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05, side: T.DoubleSide })));
     })();
     [1, -1].forEach(function (sd) { box(0.06, 0.3, 0.5, 1.12, 0.5, sd * 0.68, black); box(3.0, 0.05, 0.06, -0.8, 0.7, sd * 1.0, trim); });
+    // parte de abajo del coche en gris oscuro: solo bajo la carrocería, sin asomar por los lados
+    var under = new T.MeshStandardMaterial({ color: 0x2b2b2f, roughness: 0.7 });
+    box(4.15, 0.04, 1.85, -1.0, 0.17, 0, under); box(2.5, 0.04, 0.72, 2.2, 0.17, 0, under);
     // cabina abierta, parabrisas pequeño, casco y retrovisores
     var hole = new T.Mesh(new T.SphereGeometry(1, 28, 12), black); hole.scale.set(0.82, 0.12, 0.37); hole.position.set(0.2, 0.99, 0); // cabina más amplia g.add(hole);
     // parabrisas pequeño y curvo delante del piloto, ahumado
@@ -120,10 +123,10 @@
     var stripe = new T.Mesh(new T.TorusGeometry(0.252, 0.025, 8, 40, Math.PI), red); stripe.position.copy(helmet.position); stripe.rotation.y = Math.PI / 2; g.add(stripe);
     [1, -1].forEach(function (sd) { box(0.04, 0.04, 0.25, 0.6, 1.0, sd * 0.42, accent); box(0.06, 0.1, 0.16, 0.6, 1.05, sd * 0.56, accent); });
     // alerón delantero de dos planos con derivas
-    box(0.75, 0.05, 3.0, 3.6, 0.2, 0, accent); box(0.4, 0.04, 2.9, 3.35, 0.3, 0, paint, 0.22);
+    box(0.75, 0.05, 3.0, 3.6, 0.2, 0, paint); box(0.4, 0.04, 2.9, 3.35, 0.3, 0, paint, 0.22); // alerón delantero blanco
     [1, -1].forEach(function (sd) { box(0.85, 0.34, 0.04, 3.58, 0.3, sd * 1.5, paint); });
     // alerón trasero alto, de dos planos, con derivas grandes
-    var rw = box(0.75, 0.07, 1.95, -3.85, 1.72, 0, paint, -0.12); box(0.45, 0.06, 1.95, -3.62, 1.5, 0, paint, -0.3);
+    var rw = box(0.75, 0.07, 1.95, -3.85, 1.72, 0, paint, -0.12); box(0.45, 0.06, 1.95, -3.62, 1.5, 0, red, -0.3); // plano de abajo rojo, el de arriba blanco con patrocinador
     box(0.6, 0.05, 1.7, -3.7, 0.55, 0, accent, -0.15);
     [1, -1].forEach(function (sd) { box(1.0, 1.35, 0.04, -3.75, 1.2, sd * 0.99, red); box(1.0, 0.18, 0.045, -3.75, 1.78, sd * 0.99, red); box(1.0, 0.05, 0.05, -3.75, 1.66, sd * 0.99, trim); });
     box(0.12, 0.9, 0.08, -3.4, 1.05, 0, accent);
@@ -144,7 +147,12 @@
       decal('JAVA', 0.8, 0.22, '#111111', -3.75, 1.15, sd * 1.015, ry);     // derivas del alerón trasero
       decal('DOCKER', 0.72, 0.18, '#111111', 3.58, 0.3, sd * 1.525, ry);    // derivas del alerón delantero
       decal('ASTRO', 0.95, 0.34, '#111111', -0.95, 1.27, sd * 0.255, ry);  // grande, en la toma de aire
+      decal('POSTGRESQL', 0.72, 0.13, '#111111', 2.3, 0.5, sd * 0.425, ry); // pequeño, en el costado del morro
+      decal('GSAP', 0.42, 0.13, '#111111', -3.75, 0.74, sd * 1.015, ry);     // pequeño, bajo JAVA en las derivas
+      decal('SANITY', 0.66, 0.18, '#111111', 3.62, 0.228, sd * 0.92, 0, -Math.PI / 2, Math.PI / 2); // encima del alerón delantero
     });
+    decal('KAFKA', 0.44, 0.12, '#111111', 3.08, 0.712, 0, 0, -Math.PI / 2 + 0.12, -Math.PI / 2); // pequeño, en la punta del morro
+    decal('TAILWIND', 1.25, 0.24, '#111111', 3.62, 0.228, 0, 0, -Math.PI / 2, Math.PI / 2);    // grande, en el centro del alerón delantero
     decal('TYPESCRIPT', 1.7, 0.36, '#111111', 0, 0.037, 0, 0, -Math.PI / 2, Math.PI / 2, rw); // encima del alerón trasero
     [1, -1].forEach(function (sd) { var sn = new T.Mesh(new T.PlaneGeometry(0.58, 0.58), numMat); sn.position.set(-0.4, 0.52, sd * 1.045); if (sd < 0) sn.rotation.y = Math.PI; g.add(sn); });
     // ruedas lisas: las traseras, solo un poco más grandes y anchas que las delanteras

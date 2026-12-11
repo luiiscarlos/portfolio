@@ -208,6 +208,80 @@
     var w = new T.Group(); w.add(g); w.rotation.set(0.25, 0.15, 0.2); w.userData.size = 3.0; return w;
   }
 
+  // perfume: frasco de cristal grueso con el líquido naranja dorado oscuro, tapón redondo plateado pegado al frasco
+  function perfume() {
+    function rounded(w, h, r) {
+      var s = new T.Shape(), x = -w / 2, y = -h / 2;
+      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+    }
+    function slab(w, h, d, r, mat) {
+      var geo = new T.ExtrudeGeometry(rounded(w, h, r), { depth: d, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 4, curveSegments: 10 });
+      geo.translate(0, 0, -d / 2); return new T.Mesh(geo, mat);
+    }
+    var g = new T.Group();
+    var glass = new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.22, envMapIntensity: 2.5, depthWrite: false });
+    var juice = new T.MeshStandardMaterial({ color: 0x7a3304, roughness: 0.22, metalness: 0.45 });
+    var silver = new T.MeshStandardMaterial({ color: 0xd6d7db, roughness: 0.2, metalness: 1 });
+    var liquid = slab(1.66, 1.9, 0.66, 0.26, juice); liquid.position.y = -0.04; g.add(liquid);
+    var bottle = slab(1.8, 2.1, 0.8, 0.3, glass); bottle.renderOrder = 2; g.add(bottle);
+    var collar = new T.Mesh(new T.CylinderGeometry(0.3, 0.3, 0.06, 40), silver); collar.position.y = 1.16; g.add(collar);
+    var cap = new T.Mesh(new T.CylinderGeometry(0.4, 0.4, 0.55, 48), silver); cap.position.y = 1.465; g.add(cap);
+    var top = new T.Mesh(new T.SphereGeometry(0.4, 48, 12, 0, Math.PI * 2, 0, Math.PI / 2), silver); top.scale.y = 0.18; top.position.y = 1.74; g.add(top);
+    g.position.y = -0.3;
+    var w = new T.Group(); w.add(g); w.rotation.set(0.12, -0.5, 0.1); w.userData.size = 3.2; return w;
+  }
+
+  // ratón inalámbrico blanco y ergonómico: frontal plano, lomo alto hacia atrás, laterales algo hundidos,
+  // dos botones separados por una ranura, rueda en medio y «LC» en el lomo
+  function mouse() {
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    // z va del frontal (-1) a la cola (1); H es la altura del lomo y W la media anchura
+    function H(z) { var b = 0.26 + 0.18 * Math.sin(clamp((z + 1) / 1.2) * Math.PI / 2); return z > 0.2 ? b * Math.sqrt(Math.max(0, 1 - Math.pow((z - 0.2) / 0.8, 2))) : b; }
+    function W(z) { var b = 0.48 - 0.04 * Math.exp(-Math.pow((z + 0.15) / 0.35, 2)) + 0.08 * clamp((z + 0.15) / 0.6); return z > 0.45 ? b * Math.sqrt(Math.max(0, 1 - Math.pow((z - 0.45) / 0.55, 2))) : b; }
+    // sección: superelipse por arriba; el lateral entra hacia dentro a media altura (agarre)
+    function sec(z, t) { // t de 0 (lateral derecho, abajo) a 1 (lateral izquierdo, abajo)
+      var a = t * Math.PI, c = Math.cos(a), s = Math.sin(a), ys = Math.pow(Math.abs(s), 2 / 3);
+      var x = W(z) * Math.sign(c) * Math.pow(Math.abs(c), 2 / 3) * (1 - 0.1 * Math.sin(Math.PI * ys));
+      return [x, H(z) * ys];
+    }
+    var NZ = 90, NT = 48, pos = [], idx = [];
+    for (var i = 0; i <= NZ; i++) for (var j = 0; j <= NT; j++) { var z = -1 + 2 * i / NZ, p = sec(z, j / NT); pos.push(p[0], p[1], z); }
+    for (i = 0; i < NZ; i++) for (j = 0; j < NT; j++) { var a = i * (NT + 1) + j, b = a + NT + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    var shell = new T.BufferGeometry(); shell.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); shell.setIndex(idx); shell.computeVertexNormals();
+    var white = new T.MeshStandardMaterial({ color: 0xf2f2f0, roughness: 0.32, metalness: 0, side: T.DoubleSide });
+    var g = new T.Group(); g.add(new T.Mesh(shell, white));
+    // frontal plano
+    var fs = new T.Shape(); for (j = 0; j <= NT; j++) { var q = sec(-1, j / NT); if (j) fs.lineTo(q[0], q[1]); else fs.moveTo(q[0], q[1]); }
+    var front = new T.Mesh(new T.ShapeGeometry(fs), white); front.position.z = -1; front.rotation.y = Math.PI; front.scale.x = -1; g.add(front);
+    // base gris oscura
+    var bs = new T.Shape(); bs.moveTo(W(-1), -1);
+    for (i = 1; i <= NZ; i++) { z = -1 + 2 * i / NZ; bs.lineTo(W(z), z); }
+    for (i = NZ; i >= 0; i--) { z = -1 + 2 * i / NZ; bs.lineTo(-W(z), z); }
+    var base = new T.Mesh(new T.ShapeGeometry(bs), new T.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.8 })); base.rotation.x = Math.PI / 2; base.position.y = 0.001; g.add(base);
+    // ranuras: la que separa los dos botones (de delante hasta la rueda y de la rueda hasta el final de los botones)
+    // y la que cierra los botones por detrás, siguiendo la curva del lomo
+    var dark = new T.MeshStandardMaterial({ color: 0x9c9c9c, roughness: 0.6 }), ZB = -0.12;
+    function groove(points) { g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points), 64, 0.007, 6, false), dark)); }
+    var mid1 = [], mid2 = [], back = [];
+    for (i = 0; i <= 20; i++) { z = -1 + (-0.66 + 1) * i / 20; mid1.push(new T.Vector3(0, H(z) + 0.002, z)); }
+    for (i = 0; i <= 20; i++) { z = -0.44 + (ZB + 0.44) * i / 20; mid2.push(new T.Vector3(0, H(z) + 0.002, z)); }
+    for (j = 0; j <= 30; j++) { var r = sec(ZB, 0.2 + 0.6 * j / 30); back.push(new T.Vector3(r[0] * 1.004, r[1] + 0.002, ZB)); }
+    groove(mid1); groove(mid2); groove(back);
+    // rueda, medio hundida en su hueco
+    var wheel = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.075, 28), new T.MeshStandardMaterial({ color: 0x8a8a8a, roughness: 0.55 }));
+    wheel.rotation.z = Math.PI / 2; wheel.position.set(0, H(-0.55) - 0.045, -0.55); g.add(wheel);
+    // «LC» en el lomo, inclinado con la pendiente de la superficie
+    var cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+    var cx = cv.getContext('2d'); cx.fillStyle = '#3a3a3a'; cx.font = '600 92px "Inter Tight", Arial, sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('LC', 128, 68);
+    var tex = new T.CanvasTexture(cv); tex.encoding = T.sRGBEncoding; tex.anisotropy = 4;
+    var ZL = 0.5, slope = (H(ZL + 0.01) - H(ZL - 0.01)) / 0.02;
+    var lc = new T.Mesh(new T.PlaneGeometry(0.34, 0.17), new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 }));
+    lc.position.set(0, H(ZL) + 0.006, ZL); lc.rotation.x = -Math.PI / 2 - Math.atan(slope); g.add(lc);
+    g.position.y = -0.22;
+    var w = new T.Group(); w.add(g); w.rotation.set(0.5, 0.6, 0); w.userData.size = 2.4; return w;
+  }
+
   function ball() {
     var phi = (1 + Math.sqrt(5)) / 2, C = [];
     [[-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0], [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi], [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]]
@@ -542,16 +616,16 @@
   }
 
   // posición en fracción del ancho/alto visible (0,0 es el centro); escala respecto al ancho
-  var MAKE = { lemon: lemon, car: car, dragon: dragon, ball: ball, clapper: clapper, laptop: laptop, pad: pad };
+  var MAKE = { lemon: lemon, perfume: perfume, mouse: mouse, car: car, dragon: dragon, ball: ball, clapper: clapper, laptop: laptop, pad: pad };
   var PRESETS = {
     home: [['car', -0.27, 0.2, 0.27], ['dragon', 0.21, 0.24, 0.25], ['ball', 0.02, 0.2, 0.08], ['pad', 0.3, 0.01, 0.15], ['laptop', -0.06, -0.02, 0.19]],
     bio: [['ball', 0.41, 0.36, 0.07], ['car', 0.415, -0.12, 0.13]],
     trabajo: [['laptop', 0.27, 0.2, 0.15], ['pad', 0.07, 0.1, 0.11]],
     contacto: [['dragon', 0.3, 0.3, 0.15], ['ball', 0.3, -0.02, 0.08]],
     // portada, por el camino: uno en cada hueco
-    'spot-dragon': [['dragon', 0, 0, 0.45]],
-    'spot-lemon': [['lemon', 0, 0, 0.3]],
-    'spot-pad': [['pad', 0, 0, 0.36]]
+    'spot-lemon': [['lemon', 0, 0, 0.32]],
+    'spot-perfume': [['perfume', 0, 0, 0.26]],
+    'spot-mouse': [['mouse', 0, 0, 0.5]]
   };
   var items = (PRESETS[preset] || PRESETS.home).map(function (p) { return { n: p[0], o: MAKE[p[0]](), fx: p[1], fy: p[2], k: p[3] }; });
   canvas.setAttribute('aria-label', U.things + ': ' + items.map(function (it) { return NAMES[it.n]; }).join(', ').replace(/, ([^,]*)$/, U.and + '$1'));
@@ -619,6 +693,8 @@
     drag = null; canvas.style.cursor = '';
   }
   canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+  // en los huecos sueltos, arrastrar un objeto no cuenta como clic en la tarjeta de proyecto de debajo
+  if (spot) canvas.addEventListener('click', function (e) { e.stopPropagation(); });
 
   // inercia y choques: lo que se suelta sigue con la velocidad del gesto y frena; rebota en los bordes y entre objetos.
   // Los choques empiezan con el primer arrastre, para que la composición inicial no se mueva sola.

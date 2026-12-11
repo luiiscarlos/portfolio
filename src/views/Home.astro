@@ -116,12 +116,14 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
 .win.tall img{aspect-ratio:9/16;object-fit:cover;object-position:top}
 .win .ph-scr{aspect-ratio:4/3}
 .hb .objs{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
-/* objetos sueltos por el camino, en huecos vacíos a la derecha */
-.spot{position:absolute;right:var(--gut);width:min(38vw,560px);height:46vh;z-index:2}
+/* objetos sueltos por el camino, en zigzag (izquierda, derecha...) y por encima del contenido */
+.spot{position:absolute;width:min(34vw,500px);height:34vh;z-index:6}
 .spot .objs{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.spot-d{bottom:-23vh}.spot-b,.spot-p{top:calc(var(--sec) - 12vh)}
-.yr,.wk,.b1{position:relative}
-@media(max-width:860px){.spot{width:55vw;height:32vh}.spot-d{bottom:-12vh}}
+.spot-d{left:calc(var(--gut) + 4vw);bottom:-27vh;height:24vh}
+.spot-b{right:var(--gut);top:calc(var(--sec) - 10vh);height:40vh}
+.spot-p{left:0;top:calc(100% - 4vh)}
+.yr,.wk,.b1,.case{position:relative}
+@media(max-width:860px){.spot{width:46vw;height:24vh}.spot-d{bottom:-22vh}}
 .hb .win{z-index:3}
 .hb .nm{z-index:1;bottom:40px;pointer-events:none}
 /* C · Galaxia */
@@ -262,7 +264,7 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
 <section class="st" aria-label={H.about}>
 <p id="stmt" set:html={H.stmt}></p>
 <figure class="portrait"><img src="/img/retrato.jpg" alt="Luis Carlos Caicedo Giraldo" width="1086" height="1448"></figure>
-<div class="spot spot-d" data-objs="spot-dragon"></div>
+<div class="spot spot-d" data-objs="spot-mouse"></div>
 </section>
 <section class="yr" id="bio">
 <div class="spot spot-b" data-objs="spot-lemon"></div>
@@ -275,9 +277,8 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
 </div>
 </section>
 <section class="wk" id="proyectos">
-<div class="spot spot-p" data-objs="spot-pad"></div>
 <h2 class="wk-h">{U.work.title}</h2>
-{FEATURED.map((p) => <article class="case"><div class="case-top"><span>{p.kind}</span><span>{p.status}</span></div>
+{FEATURED.map((p, i) => <article class="case">{i === 1 && <div class="spot spot-p" data-objs="spot-perfume"></div>}<div class="case-top"><span>{p.kind}</span><span>{p.status}</span></div>
 <div class="media"><div class="in"><div class="lap"><div class="scr"><img src={p.gallery[0][0]} alt={H.shot + p.n} /></div><div class="base"></div></div></div><div class="cap"><span>{p.kind}<br>{p.role}</span><span>{p.stack.join(', ')}</span><span>{p.links[0][1] ? <a class="lk" href={p.links[0][1]} target="_blank" rel="noopener">{p.links[0][0]}</a> : <span class="lk priv">{p.links[0][0]}</span>}</span></div></div>
 <h3>{p.nIt ? <Fragment>{p.n.slice(0, -p.nIt.length)}<span class="it">{p.nIt}</span></Fragment> : p.n}</h3><p>{p.body[0]}</p></article>)}<article class="case more-card"></article>
 </section>

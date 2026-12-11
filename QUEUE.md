@@ -24,6 +24,8 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 
 ## Hechas
 
+- [x] **sitemap.xml y robots.txt** (2026-12-11). /sitemap.xml sale de src/pages/sitemap.xml.js con todas las páginas de /es/ y /en/ (sustituye a @astrojs/sitemap y su sitemap-index.xml); public/robots.txt lo enlaza. Publicado en main con tag v1.0.1.
+
 - [x] **Hosting: de Netlify a Cloudflare Workers** (2026-12-11). wrangler.jsonc sirve dist/ como web estática; cabeceras en public/_headers y Node 22 en .node-version; netlify.toml borrado. En Cloudflare: build `npm run build`, deploy `npx wrangler deploy`. Fusionado develop en main con tag v1.0.0.
 
 - [x] **Páginas de privacidad y aviso legal** (2026-12-11), por el formulario de contacto. En ES y EN (/es/privacidad/, /es/aviso-legal/, /en/privacy/, /en/legal-notice/), enlazadas en el pie de todas las páginas y con una nota bajo el formulario. Textos en src/i18n/site.mjs. Sin NIF ni domicilio completo: no los tenemos.

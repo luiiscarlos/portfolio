@@ -2117,6 +2117,8 @@
     var tgt = fl ? document : canvas,
       curEl = fl ? document.documentElement : canvas;
     function grabAt(e) {
+      // con el menú del móvil abierto, los toques son para el menú
+      if (document.documentElement.classList.contains("mn-open")) return null;
       pick(e);
       var h = ray.intersectObjects(scene.children, true)[0];
       return h && h.object.userData.item;

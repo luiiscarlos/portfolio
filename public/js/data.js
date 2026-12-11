@@ -44,7 +44,11 @@ window.SUB = (function () {
     hd.innerHTML =
       '<a class="brand" href="' +
       D.paths.home +
-      '">Luis Carlos</a><nav aria-label="' +
+      '">Luis Carlos</a>' +
+      '<button class="mn-btn" type="button" aria-expanded="false" aria-controls="mn" aria-label="' +
+      U.menu +
+      '"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 9h16"/><path class="l2" d="M4 15h16"/></svg></button>' +
+      '<nav id="mn" aria-label="' +
       U.pagesAria +
       '">' +
       nav

@@ -22,6 +22,7 @@ const FEATURED = [byId["hache-film"], byId.nido];
     <meta name="description" content={U.description} />
     <I18n lang={lang} page="home" />
     <script is:inline src="/js/loader.js"></script>
+    <script is:inline src="/js/menu.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link
       rel="preconnect"
       href="https://fonts.gstatic.com"
@@ -1477,13 +1478,15 @@ const FEATURED = [byId["hache-film"], byId.nido];
           display: none;
         }
       }
+      .mn-btn {
+        display: none;
+      }
       /* móvil: va al final para ganar a las reglas de arriba */
       @media (max-width: 699px) {
         :root {
           --sec: 14vh;
         }
-        /* cabecera con fondo (sin mezcla) para que el texto que pasa por debajo no se lea a través;
-           el nombre queda en el limón para que quepan los enlaces y el idioma, todos de 44 px de alto */
+        /* cabecera con fondo (sin mezcla) para que el texto que pasa por debajo no se lea a través */
         .hd {
           mix-blend-mode: normal;
           background: linear-gradient(#000 62%, rgba(0, 0, 0, 0));
@@ -1494,23 +1497,92 @@ const FEATURED = [byId["hache-film"], byId.nido];
           align-items: center;
           min-height: 44px;
         }
-        .hd .brand {
-          font-size: 0;
-          min-width: 44px;
-          padding-left: 0;
+        /* menú: el nombre con el limón a la izquierda y el botón a la derecha; la navegación ocupa toda la pantalla */
+        .mn-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          margin-right: -10px;
+          padding: 0;
+          border: 0;
+          background: none;
+          color: #fff;
+          cursor: pointer;
+        }
+        .mn-btn svg {
+          width: 24px;
+          height: 24px;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1.8;
+          overflow: visible;
+        }
+        .mn-btn path {
+          transform-box: fill-box;
+          transform-origin: center;
+          transition: transform 0.35s cubic-bezier(0.7, 0, 0.2, 1);
+        }
+        .hd.open .mn-btn .l1 {
+          transform: translateY(3px) rotate(45deg);
+        }
+        .hd.open .mn-btn .l2 {
+          transform: translateY(-3px) rotate(-45deg);
         }
         .hd nav {
-          gap: 8px;
+          position: fixed;
+          inset: 0;
+          z-index: -1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+          gap: 0;
+          padding: 96px var(--gut) 48px;
+          background: #000;
+          font-size: clamp(44px, 13vw, 64px);
+          font-weight: 400;
+          letter-spacing: -0.045em;
+          text-transform: none;
+          opacity: 0;
+          visibility: hidden;
+          transition:
+            opacity 0.35s ease,
+            visibility 0s 0.35s;
+        }
+        .hd.open nav {
+          opacity: 1;
+          visibility: visible;
+          transition: opacity 0.35s ease;
         }
         .hd nav a {
-          min-width: 44px;
-          justify-content: center;
+          min-height: 0;
+          padding: 4px 0;
+          line-height: 1.05;
         }
-        .hd .lang {
+        .hd nav .lang {
           display: inline-flex;
+          margin-top: 28px;
+          padding: 12px 0;
+          border: 0;
+          font-size: 15px;
+          font-weight: 600;
+          letter-spacing: 0;
+          text-transform: uppercase;
         }
+        .mn-open,
+        .mn-open body {
+          overflow: hidden;
+        }
+        /* la foto antes que el texto */
+        .portrait {
+          order: -1;
+          margin: 0 0 4vh;
+        }
+        /* pie: el correo, volver arriba y los enlaces arriba del todo; el nombre y lo legal siguen abajo */
         .ft {
-          min-height: calc(80vh + 26vh);
+          padding-top: calc(26vh + 226px);
         }
         .mk {
           top: 14px;
@@ -1534,7 +1606,7 @@ const FEATURED = [byId["hache-film"], byId.nido];
         .ft .up {
           left: var(--gut);
           right: auto;
-          top: calc(46vh - 84px);
+          top: calc(26vh + 142px);
         }
         .ft .legal a,
         .ct-row a {
@@ -1553,7 +1625,18 @@ const FEATURED = [byId["hache-film"], byId.nido];
     </script>
     <header class="hd">
       <a class="brand" href="#top">Luis Carlos</a>
-      <nav aria-label={U.sectionsAria}>
+      <button
+        class="mn-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mn"
+        aria-label={U.menu}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path class="l1" d="M4 9h16"></path><path class="l2" d="M4 15h16"></path></svg
+        >
+      </button>
+      <nav id="mn" aria-label={U.sectionsAria}>
         <a href={D.paths.trabajo}>{U.nav.trabajo}</a><a href={D.paths.trayectoria}
           >{U.nav.trayectoria}</a
         ><a href={D.paths.contacto}>{U.nav.contacto}</a>

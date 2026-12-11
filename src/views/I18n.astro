@@ -1,11 +1,12 @@
 ---
 // Cabecera común de idioma: enlaces hreflang, canónica y los datos del idioma para los scripts (window.DATA).
-import { PATHS, dataScript } from '../i18n/site.mjs';
+import { PATHS, dataScript } from "../i18n/site.mjs";
 const { lang, page } = Astro.props;
-const site = 'https://luisworks.dev';
+const site = "https://luisworks.dev";
 ---
-<link rel="canonical" href={site + PATHS[page][lang]}>
-<link rel="alternate" hreflang="es" href={site + PATHS[page].es}>
-<link rel="alternate" hreflang="en" href={site + PATHS[page].en}>
-<link rel="alternate" hreflang="x-default" href={site + PATHS[page].en}>
-<script is:inline set:html={dataScript(lang)}></script>
+
+<link rel="canonical" href={site + PATHS[page][lang]} />
+<link rel="alternate" hreflang="es" href={site + PATHS[page].es} />
+<link rel="alternate" hreflang="en" href={site + PATHS[page].en} />
+<link rel="alternate" hreflang="x-default" href={site + PATHS[page].en} />
+<script is:inline set:html={dataScript(lang)} />

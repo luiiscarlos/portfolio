@@ -348,20 +348,45 @@
       for (var k = R.length - 1; k >= 0; k--) { var st = k ? R[k - 1][2] : [0, 0.98], c = R[k], c2 = P(c[1], -1), c1 = P(c[0], -1), e = P(st, -1); sh.bezierCurveTo(c2[0], c2[1], c1[0], c1[1], e[0], e[1]); }
       return sh;
     }
-    var geo = new T.ExtrudeGeometry(outline(1, 0), { depth: 0.5, bevelEnabled: true, bevelThickness: 0.24, bevelSize: 0.2, bevelSegments: 16, curveSegments: 96 });
-    geo.translate(0, 0, -0.25); g.add(new T.Mesh(geo, shell));
-    // las empuñaduras engordan por detrás, como en los mandos de verdad
-    [1, -1].forEach(function (sd) {
-      var gs = new T.Shape(); gs.moveTo(sd * 1.62, -0.55); gs.bezierCurveTo(sd * 2.3, -0.5, sd * 2.42, -1.2, sd * 2.28, -1.6); gs.bezierCurveTo(sd * 2.15, -1.95, sd * 1.8, -1.98, sd * 1.68, -1.7); gs.bezierCurveTo(sd * 1.55, -1.4, sd * 1.4, -0.9, sd * 1.62, -0.55);
-      var gg = new T.ExtrudeGeometry(gs, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.22, bevelSize: 0.16, bevelSegments: 14, curveSegments: 64 });
-      gg.translate(0, 0, -0.62); g.add(new T.Mesh(gg, shell));
-    });
-    var Zf = 0.49; // cara delantera
-    function F() { return Zf; }
+    // se extruye la silueta, se subdivide en triángulos pequeños y se deforma: cara algo abombada,
+    // empuñaduras mucho más gruesas, redondas y echadas hacia atrás al bajar
+    function sstep(a, b, v) { var t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
+    var Zf = 0.49;
+    function D(x, y, z) {
+      var grip = sstep(-0.25, -1.5, y) * sstep(0.85, 1.55, Math.abs(x));
+      var zz = z * (1 + 0.6 * grip) - 0.32 * grip;
+      if (z > 0) zz += 0.14 * Math.max(0, 1 - (x / 2.5) * (x / 2.5) - ((y - 0.2) / 1.7) * ((y - 0.2) / 1.7)) * (z / Zf);
+      return zz;
+    }
+    function F(x, y) { return D(x, y, Zf); }
+    function smoothBody(geo, maxLen) {
+      var a = Array.prototype.slice.call(geo.attributes.position.array), tris = [];
+      for (var k = 0; k < a.length; k += 9) tris.push(a.slice(k, k + 9));
+      var out = [], d2 = maxLen * maxLen, guard = 0;
+      while (tris.length && guard++ < 200000) {
+        var t = tris.pop(), e = [[0, 3], [3, 6], [6, 0]], best = -1, bl = d2;
+        e.forEach(function (q, n) { var dx = t[q[0]] - t[q[1]], dy = t[q[0] + 1] - t[q[1] + 1], dz = t[q[0] + 2] - t[q[1] + 2], l = dx * dx + dy * dy + dz * dz; if (l > bl) { bl = l; best = n; } });
+        if (best < 0) { out.push(t); continue; }
+        var A = e[best][0], B = e[best][1], C = 9 - A - B - 0, m = [(t[A] + t[B]) / 2, (t[A + 1] + t[B + 1]) / 2, (t[A + 2] + t[B + 2]) / 2];
+        C = [0, 3, 6].filter(function (v) { return v !== A && v !== B; })[0];
+        var P = function (o) { return [t[o], t[o + 1], t[o + 2]]; };
+        tris.push([].concat(P(A), m, P(C)), [].concat(m, P(B), P(C)));
+      }
+      var map = {}, pos = [], idx = [];
+      out.forEach(function (t) { for (var o = 0; o < 9; o += 3) {
+        var key = Math.round(t[o] * 1e4) + ',' + Math.round(t[o + 1] * 1e4) + ',' + Math.round(t[o + 2] * 1e4);
+        if (!(key in map)) { map[key] = pos.length / 3; pos.push(t[o], t[o + 1], D(t[o], t[o + 1], t[o + 2])); }
+        idx.push(map[key]);
+      } });
+      var g2 = new T.BufferGeometry(); g2.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g2.setIndex(idx); g2.computeVertexNormals(); return g2;
+    }
+    var raw = new T.ExtrudeGeometry(outline(1, 0), { depth: 0.5, bevelEnabled: true, bevelThickness: 0.24, bevelSize: 0.2, bevelSegments: 16, curveSegments: 96 });
+    raw.translate(0, 0, -0.25);
+    g.add(new T.Mesh(smoothBody(raw, 0.14), shell));
     function cyl(r, h, x, y, dz, mat, seg) { var m = new T.Mesh(new T.CylinderGeometry(r, r, h, seg || 48), mat); m.rotation.x = Math.PI / 2; m.position.set(x, y, F(x, y) + dz); g.add(m); return m; }
     // panel táctil arriba, con una línea de luz debajo
-    var tp = new T.Mesh(new T.BoxGeometry(1.1, 0.52, 0.05), new T.MeshPhysicalMaterial({ color: 0x141417, roughness: 0.5, clearcoat: 0.3 })); tp.position.set(0, 0.56, Zf + 0.015); g.add(tp);
-    var bar = new T.Mesh(new T.BoxGeometry(0.44, 0.028, 0.02), new T.MeshStandardMaterial({ color: 0xa64dff, emissive: 0xa64dff, emissiveIntensity: 1.5 })); bar.position.set(0, 0.22, Zf + 0.01); g.add(bar);
+    var tp = new T.Mesh(new T.BoxGeometry(1.1, 0.52, 0.05), new T.MeshPhysicalMaterial({ color: 0x141417, roughness: 0.5, clearcoat: 0.3 })); tp.position.set(0, 0.56, F(0, 0.56) + 0.01); g.add(tp);
+    var bar = new T.Mesh(new T.BoxGeometry(0.44, 0.028, 0.02), new T.MeshStandardMaterial({ color: 0xa64dff, emissive: 0xa64dff, emissiveIntensity: 1.5 })); bar.position.set(0, 0.22, F(0, 0.22) + 0.01); g.add(bar);
     [-0.74, 0.74].forEach(function (x) { cyl(0.05, 0.08, x, 0.66, 0.0, dark, 16); }); // botones de menú a los lados del panel
     // cruceta
     var dx = -1.5, dy = 0.3, dzz = F(dx, dy);
@@ -382,7 +407,7 @@
     // botón central con sus iniciales, entre las palancas
     var lc = tex(256, 256, function (c, W) { c.fillStyle = '#1b1b1e'; c.fillRect(0, 0, W, W); c.fillStyle = '#f2f2ef'; c.font = '700 110px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('LC', W / 2, W / 2 + 6); });
     cyl(0.14, 0.05, 0, -0.2, 0.0, dark, 48);
-    var home = new T.Mesh(new T.CircleGeometry(0.14, 40), new T.MeshStandardMaterial({ map: lc, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 })); home.position.set(0, -0.2, Zf + 0.026); g.add(home);
+    var home = new T.Mesh(new T.CircleGeometry(0.14, 40), new T.MeshStandardMaterial({ map: lc, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 })); home.position.set(0, -0.2, F(0, -0.2) + 0.026); g.add(home);
     // gatillos y botones de hombro en el borde de arriba
     [-1, 1].forEach(function (sd) {
       var bump = new T.Mesh(new T.BoxGeometry(0.85, 0.12, 0.4), dark); bump.position.set(sd * 1.55, 1.2, 0.02); bump.rotation.z = sd * -0.12; g.add(bump);
@@ -454,8 +479,15 @@
     var lid = new T.Mesh(new T.BoxGeometry(3.2, 2.05, 0.08), shell); lid.position.set(0, 1.03, 0); hinge.add(lid);
     var bezel = new T.Mesh(new T.PlaneGeometry(3.14, 1.99), dark); bezel.position.set(0, 1.03, 0.041); hinge.add(bezel);
     var scr = new T.Mesh(new T.PlaneGeometry(3.08, 1.925), new T.MeshBasicMaterial({ map: screenTex, toneMapped: false })); scr.position.set(0, 1.03, 0.043); hinge.add(scr); // marco fino
-    // sus iniciales en la parte de atrás de la tapa, como la marca de un portátil
-    var logo = tex(256, 256, function (c, W) { c.fillStyle = '#ffffff'; c.font = '800 150px Inter Tight, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('LC', W / 2, W / 2 + 8); });
+    // un limón en la parte de atrás de la tapa, como la marca de un portátil
+    var logo = tex(256, 256, function (c) {
+      c.fillStyle = '#ffffff'; c.save(); c.translate(116, 150); c.rotate(-0.35);
+      c.beginPath(); c.ellipse(0, 0, 78, 58, 0, 0, Math.PI * 2); c.fill();                // cuerpo
+      c.beginPath(); c.moveTo(-70, -16); c.quadraticCurveTo(-100, 0, -70, 16); c.fill();  // puntas del limón
+      c.beginPath(); c.moveTo(70, -16); c.quadraticCurveTo(100, 0, 70, 16); c.fill();
+      c.restore();
+      c.beginPath(); c.moveTo(196, 116); c.quadraticCurveTo(198, 70, 242, 60); c.quadraticCurveTo(238, 106, 196, 116); c.fill(); // hoja, saliendo de la punta
+    });
     var lg = new T.Mesh(new T.PlaneGeometry(0.62, 0.62), new T.MeshPhysicalMaterial({ map: logo, color: 0xc9c9d2, metalness: 1, roughness: 0.15, clearcoat: 1, transparent: true }));
     lg.position.set(0, 1.03, -0.042); lg.rotation.y = Math.PI; hinge.add(lg);
     g.position.y = -0.9;

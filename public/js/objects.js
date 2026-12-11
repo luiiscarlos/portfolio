@@ -83,8 +83,7 @@
     // toma de aire detrás del piloto, más estrecha que el monocasco vista de frente
     ext([[-0.2, 1.0], [-0.45, 1.5], [-1.0, 1.5], [-1.75, 1.13], [-1.75, 1.0]], 0.36, 0.07, paint);
     // franja oscura a lo largo del morro y la cubierta
-    // punta del morro en rojo y una línea roja que sigue hacia la cabina; más ancha que el monocasco para que asome
-    ext([[3.45, 0.22], [3.68, 0.3], [3.8, 0.41], [3.76, 0.53], [3.56, 0.64], [2.95, 0.7], [2.95, 0.22]], 0.84, 0.03, red);
+    // morro: solo una banda roja transversal delante de la cabina; más ancha que el monocasco para que asome
     ext([[1.3, 0.19], [1.3, 0.96], [1.72, 0.91], [1.72, 0.19]], 0.84, 0.03, red); // banda roja que cruza el morro de lado a lado, delante de la cabina
     box(0.08, 0.3, 0.3, -0.33, 1.3, 0, black); // boca de la toma de aire
     // pontones planos y anchos, con la boca del radiador delante

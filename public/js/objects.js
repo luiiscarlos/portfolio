@@ -68,8 +68,8 @@
     var black = new T.MeshStandardMaterial({ color: 0x080808, roughness: 0.7 });
     var rubber = new T.MeshStandardMaterial({ color: 0x121212, roughness: 0.88 });
     var metal = new T.MeshStandardMaterial({ color: 0xb5b5b5, metalness: 1, roughness: 0.25 });
-    // colores al estilo del coche de Senna de 1988: blanco arriba, rojo fluorescente abajo y el 21; sin logotipos ni patrocinadores
-    var red = new T.MeshPhysicalMaterial({ color: 0xff1505, emissive: 0x5a0500, metalness: 0.05, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.05 });
+    // colores al estilo del coche de Senna de 1988: blanco arriba, rojo abajo y el 21; sin logotipos ni patrocinadores
+    var red = new T.MeshPhysicalMaterial({ color: 0xb8000a, emissive: 0x1a0000, metalness: 0.05, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.05 });
     var trim = new T.MeshPhysicalMaterial({ color: 0xf2f2ef, metalness: 0.1, roughness: 0.3, clearcoat: 1 });
     function ext(pts, depth, bevel, mat, z) {
       var sh = new T.Shape(); pts.forEach(function (q, i) { i ? sh.lineTo(q[0], q[1]) : sh.moveTo(q[0], q[1]); });

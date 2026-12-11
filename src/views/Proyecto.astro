@@ -2343,7 +2343,10 @@ const D = site(lang),
           esc(P.status.toLowerCase()) +
           "</span></div>" +
           '<h1 class="dn-name">' +
-          esc(P.n) +
+          // la última palabra en cursiva, como en el listado de Trabajo y en la portada
+          (P.nIt
+            ? esc(P.n.slice(0, -P.nIt.length)) + '<span class="it">' + esc(P.nIt) + "</span>"
+            : esc(P.n)) +
           "</h1>" +
           '<div class="dn-grid"><div class="dn-lead"><p>' +
           esc(P.intro) +

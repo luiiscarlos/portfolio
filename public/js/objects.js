@@ -342,7 +342,7 @@
       [[0.6, 0.98], [1.2, 1.08], [1.6, 1.05]], [[2.05, 1.02], [2.3, 0.7], [2.35, 0.2]], [[2.42, -0.4], [2.55, -1.2], [2.4, -1.65]],
       [[2.25, -2.05], [1.75, -2.1], [1.6, -1.75]], [[1.45, -1.4], [1.35, -0.85], [0.95, -0.62]], [[0.7, -0.5], [0.3, -0.5], [0, -0.5]]];
     function outline(sc, dy) {
-      var sh = new T.Shape(), P = function (q, m) { return [q[0] * m * sc, q[1] * sc + dy]; }, prev = [0, 0.98];
+      var sh = new T.Shape(), P = function (q, m) { var y = q[1] < -0.5 ? -0.5 + (q[1] + 0.5) * 0.72 : q[1]; return [q[0] * m * sc, y * sc + dy]; }, prev = [0, 0.98];
       var a = P(prev, 1); sh.moveTo(a[0], a[1]);
       R.forEach(function (c) { var c1 = P(c[0], 1), c2 = P(c[1], 1), e = P(c[2], 1); sh.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], e[0], e[1]); });
       for (var k = R.length - 1; k >= 0; k--) { var st = k ? R[k - 1][2] : [0, 0.98], c = R[k], c2 = P(c[1], -1), c1 = P(c[0], -1), e = P(st, -1); sh.bezierCurveTo(c2[0], c2[1], c1[0], c1[1], e[0], e[1]); }
@@ -353,7 +353,7 @@
     function sstep(a, b, v) { var t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
     var Zf = 0.49;
     function D(x, y, z) {
-      var grip = sstep(-0.25, -1.5, y) * sstep(0.85, 1.55, Math.abs(x));
+      var grip = sstep(-0.25, -1.2, y) * sstep(0.85, 1.55, Math.abs(x));
       var zz = z * (1 + 0.6 * grip) - 0.32 * grip;
       if (z > 0) zz += 0.14 * Math.max(0, 1 - (x / 2.5) * (x / 2.5) - ((y - 0.2) / 1.7) * ((y - 0.2) / 1.7)) * (z / Zf);
       return zz;
@@ -363,7 +363,8 @@
       var a = Array.prototype.slice.call(geo.attributes.position.array), tris = [];
       for (var k = 0; k < a.length; k += 9) tris.push(a.slice(k, k + 9));
       var out = [], d2 = maxLen * maxLen, guard = 0;
-      while (tris.length && guard++ < 200000) {
+      while (tris.length) {
+        if (++guard > 3000000) { out = out.concat(tris); break; }
         var t = tris.pop(), e = [[0, 3], [3, 6], [6, 0]], best = -1, bl = d2;
         e.forEach(function (q, n) { var dx = t[q[0]] - t[q[1]], dy = t[q[0] + 1] - t[q[1] + 1], dz = t[q[0] + 2] - t[q[1] + 2], l = dx * dx + dy * dy + dz * dz; if (l > bl) { bl = l; best = n; } });
         if (best < 0) { out.push(t); continue; }
@@ -380,7 +381,7 @@
       } });
       var g2 = new T.BufferGeometry(); g2.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g2.setIndex(idx); g2.computeVertexNormals(); return g2;
     }
-    var raw = new T.ExtrudeGeometry(outline(1, 0), { depth: 0.5, bevelEnabled: true, bevelThickness: 0.24, bevelSize: 0.2, bevelSegments: 16, curveSegments: 96 });
+    var raw = new T.ExtrudeGeometry(outline(1, 0), { depth: 0.5, bevelEnabled: true, bevelThickness: 0.24, bevelSize: 0.2, bevelSegments: 10, curveSegments: 40 });
     raw.translate(0, 0, -0.25);
     g.add(new T.Mesh(smoothBody(raw, 0.14), shell));
     function cyl(r, h, x, y, dz, mat, seg) { var m = new T.Mesh(new T.CylinderGeometry(r, r, h, seg || 48), mat); m.rotation.x = Math.PI / 2; m.position.set(x, y, F(x, y) + dz); g.add(m); return m; }

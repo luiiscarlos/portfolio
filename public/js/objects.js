@@ -2143,6 +2143,8 @@
     var tgt = fl ? document : canvas,
       curEl = fl ? document.documentElement : canvas;
     function grabAt(e) {
+      // con «reducir movimiento» los objetos se quedan quietos: no se pueden coger ni lanzar
+      if (!MOTION) return null;
       // con el menú del móvil abierto, los toques son para el menú
       if (document.documentElement.classList.contains("mn-open")) return null;
       // la capa suelta sin pintar deja sus objetos en el centro, invisibles: no se pueden coger (si no, ningún toque hace scroll)

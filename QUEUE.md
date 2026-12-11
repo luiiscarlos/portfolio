@@ -25,6 +25,8 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 
 ## Hechas
 
+- [x] **Icono y logo nuevos** (2026-12-11). Limón en diagonal con hoja verde (propuestas en https://claude.ai/artifact/VwqF8d4G2Grn6tjFfE7EKF). Es el favicon (public/favicon.svg, enlazado desde todas las vistas con ?v=3) y va junto al nombre en la cabecera, como imagen fija fuera de .hd para que el mix-blend-mode no le cambie los colores. Publicado en main con tag v1.2.0.
+
 - [x] **sitemap.xml y robots.txt** (2026-12-11). /sitemap.xml sale de src/pages/sitemap.xml.js con todas las páginas de /es/ y /en/ (sustituye a @astrojs/sitemap y su sitemap-index.xml); public/robots.txt lo enlaza. Publicado en main con tag v1.0.1.
 
 - [x] **Hosting: de Netlify a Cloudflare Workers** (2026-12-11). wrangler.jsonc sirve dist/ como web estática; cabeceras en public/_headers y Node 22 en .node-version; netlify.toml borrado. En Cloudflare: build `npm run build`, deploy `npx wrangler deploy`. Fusionado develop en main con tag v1.0.0.

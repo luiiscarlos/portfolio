@@ -189,12 +189,11 @@
   }
 }
 
-/* pie: resumen de todas las páginas. En la portada cuelga del nombre: empieza donde empieza «Carlos»
-   (--carlos lo pone el script que ajusta el nombre al ancho); en las interiores va entre el correo y el cubo */
+/* pie: resumen de todas las páginas, entre el correo y el cubo de volver arriba */
 .sm {
   display: flex;
   gap: 72px;
-  margin: 0 0 4vh var(--carlos, 0);
+  margin: 0;
 }
 .sm nav,
 .ft2 .sm nav {
@@ -226,9 +225,6 @@
 .sm a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.ft2 .sm {
-  margin: 0;
 }
 @media (max-width: 860px) {
   .sm,

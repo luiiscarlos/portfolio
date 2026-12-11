@@ -1243,8 +1243,21 @@ const FEATURED = [byId["hache-film"], byId.nido];
         position: relative;
         z-index: 1;
       }
+      /* correo a la izquierda, índice en el centro; a la derecha queda el hueco del cubo, que va suelto a la misma altura */
       .ct {
         text-align: left;
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr) 200px;
+        align-items: start;
+        gap: 0 64px;
+      }
+      .ct .sm {
+        justify-self: center;
+      }
+      @media (max-width: 860px) {
+        .ct {
+          display: block;
+        }
       }
       .ct h2 {
         color: rgba(255, 255, 255, 0.7);
@@ -1767,8 +1780,6 @@ const FEATURED = [byId["hache-film"], byId.nido];
         <div class="ct">
           <h2 class="vh">{H.contact}</h2>
           <a class="mail" href={"mailto:" + D.email} data-shuffle>{D.email}</a>
-        </div>
-        <div>
           <div class="sm">
             <nav aria-label={U.sitemap.pages}>
               <h3>{U.sitemap.pages}</h3>
@@ -1803,6 +1814,8 @@ const FEATURED = [byId["hache-film"], byId.nido];
               >
             </nav>
           </div>
+        </div>
+        <div>
           <p class="big"><span>Luis</span> <span class="it">Carlos</span></p><div class="legal">
             <small>© 2026 Luis Carlos Caicedo Giraldo</small><nav
               class="lg-nav"
@@ -2028,11 +2041,6 @@ const FEATURED = [byId["hache-film"], byId.nido];
             range.selectNodeContents(el);
             var w = range.getBoundingClientRect().width;
             if (w > 0) el.style.fontSize = ((parseFloat(cs.fontSize) * avail) / w) * 0.995 + "px";
-            // el índice del pie empieza justo donde empieza «Carlos»
-            el.closest(".ft").style.setProperty(
-              "--carlos",
-              el.querySelector(".it").offsetLeft + "px"
-            );
           });
         }
         fitBig();

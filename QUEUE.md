@@ -24,6 +24,8 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 
 ## Hechas
 
+- [x] **Retoques de los objetos 3D de la portada** (2026-12-11; parte llegó desde la sesión de Jorge Hache Film). Dragón: ojos en su sitio y morado oscuro, bloques más grandes. Portátil: teclas en relieve con distribución real, touchpad apenas más oscuro que la carcasa, marco fino e iniciales «LC» en la tapa. Coche: cubierta del motor lisa desde los pontones hasta la toma de aire, ruedas y llantas más oscuras, parabrisas pequeño y cabina más amplia. Mando rehecho con forma de mando moderno (cuerpo de una pieza, empuñaduras largas, panel táctil).
+
 - [x] **Traducciones ES/EN de todo el sitio** (2026-12-11). Todas las URL llevan el idioma: https://luisworks.dev/es/... y https://luisworks.dev/en/... Slugs en inglés: /en/work, /en/bio, /en/project, /en/contact. La raíz manda a /es/ o /en/ según el navegador. Selector ES/EN en la cabecera. Hecha el 2026-12-11: textos y datos en src/i18n/site.mjs (ES y EN, con autocomprobación de que no falte nada), vistas en src/views y rutas en src/pages/es y src/pages/en. Las direcciones antiguas sin idioma llevan a /es/.
 
 - [x] **Ronda 18** (2026-12-10). Estudio se queda intacto con el inicio B (Escritorio). Hacer dos propuestas nuevas (2 y 3) que mezclen conceptos y animaciones de las referencias (temrysh, Walkman, Amos, Puca, Tapa y Sistema), sobrias, minimalistas y con el estilo de Estudio. Hecha el 2026-12-10 en el scratchpad (r18/out, puerto 8718): 1 Estudio con inicio B, 2 Capítulos, 3 Lanzamiento. Esperando opinión del usuario. Elegida el 2026-12-10: Estudio con el inicio B (Escritorio). Sin pasar a Figma. Publicada como artifact privado para iterar: https://claude.ai/artifact/5h7FnoYY76rcamDKNuMsvd (fuente en design-ref/).

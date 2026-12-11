@@ -229,11 +229,11 @@
     var silver = new T.MeshStandardMaterial({ color: 0xeaeaee, roughness: 0.26, metalness: 0.85 });
     var liquid = slab(1.66, 1.9, 0.66, 0.26, juice); liquid.position.y = -0.04; g.add(liquid);
     var bottle = slab(1.8, 2.1, 0.8, 0.3, glass); bottle.renderOrder = 2; g.add(bottle);
-    // tapón: una bola plateada sostenida por una columna de aros, como una bufanda enrollada
-    [[0.26, 1.19], [0.23, 1.29], [0.2, 1.38], [0.18, 1.46]].forEach(function (r) {
+    // tapón: una bola plateada sostenida por dos aros iguales, rectos
+    [[0.22, 1.19], [0.22, 1.3]].forEach(function (r) {
       var ring = new T.Mesh(new T.TorusGeometry(r[0], 0.055, 16, 48), silver); ring.rotation.x = Math.PI / 2; ring.position.y = r[1]; g.add(ring);
     });
-    var knob = new T.Mesh(new T.SphereGeometry(0.34, 48, 32), silver); knob.position.y = 1.8; g.add(knob);
+    var knob = new T.Mesh(new T.SphereGeometry(0.34, 48, 32), silver); knob.position.y = 1.65; g.add(knob);
     // etiqueta en el frente: «working with you» en el centro, con «you» grande, y «Luis Carlos» abajo
     var lc = document.createElement('canvas'); lc.width = 512; lc.height = 600;
     var lx = lc.getContext('2d'), ltex = new T.CanvasTexture(lc); ltex.encoding = T.sRGBEncoding; ltex.anisotropy = 4;

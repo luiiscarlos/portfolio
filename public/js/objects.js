@@ -2,12 +2,15 @@
 // La portada los lleva todos; Bio y Trabajo, dos cada una (data-objs en el contenedor).
 // Todos son diseños propios: un Fórmula 1 genérico de finales de los ochenta, un dragón negro y gris de bloques,
 // un balón de fútbol, un mando de videojuegos y un portátil con el editor abierto (la claqueta queda apartada). Se arrastran con el ratón o el dedo y giran.
-// Cada contenedor con data-objs (o el .hb de la portada) lleva su propia escena; los «spot-» son huecos sueltos por la página.
+// Cada contenedor con data-objs (o el .hb de la portada) lleva su propia escena. Los «spot-» solo marcan dónde
+// empieza cada objeto suelto: todos van en una capa fija por encima de la página y se pueden arrastrar por toda ella.
 (function () {
   if (!window.THREE) return;
-  [].forEach.call(document.querySelectorAll('[data-objs], .hb'), mount);
-  function mount(hero, idx) {
-  var preset = hero.dataset.objs || 'home', spot = /^spot-/.test(preset);
+  var spots = [];
+  [].forEach.call(document.querySelectorAll('[data-objs], .hb'), function (el, i) { if (/^spot-/.test(el.dataset.objs || '')) spots.push(el); else mount(el, i); });
+  if (spots.length) mount(null, -1, spots);
+  function mount(hero, idx, anchors) {
+  var fl = !!anchors, preset = fl ? '' : hero.dataset.objs || 'home';
   var T = THREE;
   var MOTION = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -17,7 +20,8 @@
   var U = window.DATA.ui, NAMES = U.objects, CL = U.clapper;
   // aparece con un fundido cuando ya ha pintado el primer fotograma
   canvas.style.opacity = '0'; canvas.style.transition = 'opacity 1.2s ease';
-  hero.appendChild(canvas);
+  if (fl) { canvas.style.cssText += ';position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40'; document.body.appendChild(canvas); }
+  else hero.appendChild(canvas);
 
   var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -232,13 +236,14 @@
     var w = new T.Group(); w.add(g); w.rotation.set(0.12, -0.5, 0.1); w.userData.size = 3.2; return w;
   }
 
-  // ratón inalámbrico blanco y ergonómico: frontal plano, lomo alto hacia atrás, laterales algo hundidos,
+  // ratón inalámbrico blanco y ergonómico: frontal recto de perfil y redondeado visto desde arriba, lomo alto hacia atrás, laterales algo hundidos,
   // dos botones separados por una ranura, rueda en medio y «LC» en el lomo
   function mouse() {
     function clamp(v) { return Math.max(0, Math.min(1, v)); }
     // z va del frontal (-1) a la cola (1); H es la altura del lomo y W la media anchura
     function H(z) { var b = 0.26 + 0.18 * Math.sin(clamp((z + 1) / 1.2) * Math.PI / 2); return z > 0.2 ? b * Math.sqrt(Math.max(0, 1 - Math.pow((z - 0.2) / 0.8, 2))) : b; }
-    function W(z) { var b = 0.48 - 0.04 * Math.exp(-Math.pow((z + 0.15) / 0.35, 2)) + 0.08 * clamp((z + 0.15) / 0.6); return z > 0.45 ? b * Math.sqrt(Math.max(0, 1 - Math.pow((z - 0.45) / 0.55, 2))) : b; }
+    function W(z) { var b = 0.48 - 0.04 * Math.exp(-Math.pow((z + 0.15) / 0.35, 2)) + 0.08 * clamp((z + 0.15) / 0.6); if (z < -0.6) b *= Math.pow(Math.max(0, 1 - Math.pow((-0.6 - z) / 0.4, 2.2)), 1 / 2.2); // frontal redondeado visto desde arriba (squircle)
+      return z > 0.45 ? b * Math.sqrt(Math.max(0, 1 - Math.pow((z - 0.45) / 0.55, 2))) : b; }
     // sección: superelipse por arriba; el lateral entra hacia dentro a media altura (agarre)
     function sec(z, t) { // t de 0 (lateral derecho, abajo) a 1 (lateral izquierdo, abajo)
       var a = t * Math.PI, c = Math.cos(a), s = Math.sin(a), ys = Math.pow(Math.abs(s), 2 / 3);
@@ -251,9 +256,6 @@
     var shell = new T.BufferGeometry(); shell.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); shell.setIndex(idx); shell.computeVertexNormals();
     var white = new T.MeshStandardMaterial({ color: 0xf2f2f0, roughness: 0.32, metalness: 0, side: T.DoubleSide });
     var g = new T.Group(); g.add(new T.Mesh(shell, white));
-    // frontal plano
-    var fs = new T.Shape(); for (j = 0; j <= NT; j++) { var q = sec(-1, j / NT); if (j) fs.lineTo(q[0], q[1]); else fs.moveTo(q[0], q[1]); }
-    var front = new T.Mesh(new T.ShapeGeometry(fs), white); front.position.z = -1; front.rotation.y = Math.PI; front.scale.x = -1; g.add(front);
     // base gris oscura
     var bs = new T.Shape(); bs.moveTo(W(-1), -1);
     for (i = 1; i <= NZ; i++) { z = -1 + 2 * i / NZ; bs.lineTo(W(z), z); }
@@ -627,7 +629,8 @@
     'spot-perfume': [['perfume', 0, 0, 0.26]],
     'spot-mouse': [['mouse', 0, 0, 0.5]]
   };
-  var items = (PRESETS[preset] || PRESETS.home).map(function (p) { return { n: p[0], o: MAKE[p[0]](), fx: p[1], fy: p[2], k: p[3] }; });
+  var items = fl ? anchors.map(function (el) { var p = PRESETS[el.dataset.objs][0]; return { n: p[0], o: MAKE[p[0]](), fx: p[1], fy: p[2], k: p[3], anchor: el }; })
+    : (PRESETS[preset] || PRESETS.home).map(function (p) { return { n: p[0], o: MAKE[p[0]](), fx: p[1], fy: p[2], k: p[3] }; });
   canvas.setAttribute('aria-label', U.things + ': ' + items.map(function (it) { return NAMES[it.n]; }).join(', ').replace(/, ([^,]*)$/, U.and + '$1'));
   items.forEach(function (it, i) {
     var holder = new T.Group(); holder.add(it.o); scene.add(holder);
@@ -636,11 +639,23 @@
   });
 
   var visW = 1, visH = 1, W = 1, H = 1;
+  // capa suelta: posiciones en coordenadas de página (y hacia abajo en negativo); so es el desplazamiento del scroll
+  function so() { return (scrollY + H / 2) * visH / H; }
+  function home(it) { // centro del hueco de partida
+    var r = it.anchor.getBoundingClientRect();
+    it.pos.set((r.left + r.width / 2 - W / 2) / W * visW, -(r.top + scrollY + r.height / 2) * visH / H, 0);
+  }
   function layout() {
-    W = hero.clientWidth; H = hero.clientHeight;
+    W = fl ? innerWidth : hero.clientWidth; H = fl ? innerHeight : hero.clientHeight;
     renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
     visH = 2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * camera.position.z; visW = visH * camera.aspect;
     var narrow = W < 700;
+    if (fl) { items.forEach(function (it) {
+      var sz = it.anchor.clientWidth * it.k / W * visW;
+      it.r = sz * 0.36; it.h.scale.setScalar(sz / it.o.userData.size);
+      if (!it.pos) it.pos = new T.Vector3();
+      if (!it.moved) home(it);
+    }); return; }
     items.forEach(function (it) {
       var k = it.k * (narrow ? 1.5 : 1);
       it.r = visW * k * 0.36; // radio de choque, algo menor que el objeto
@@ -651,7 +666,7 @@
     });
   }
   layout();
-  new ResizeObserver(layout).observe(hero);
+  if (fl) addEventListener('resize', layout); else new ResizeObserver(layout).observe(hero);
 
   // arrastrar: el objeto sigue al puntero y gira con la velocidad del gesto
   var ray = new T.Raycaster(), ndc = new T.Vector2(), plane = new T.Plane(new T.Vector3(0, 0, 1), 0), hit = new T.Vector3(), drag = null;
@@ -660,23 +675,27 @@
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     ray.setFromCamera(ndc, camera);
   }
-  canvas.addEventListener('pointerdown', function (e) {
-    pick(e);
-    var h = ray.intersectObjects(scene.children, true)[0];
-    if (!h) return;
-    var it = h.object.userData.item; if (!it) return;
-    ray.ray.intersectPlane(plane, hit);
+  function onPlane() { ray.ray.intersectPlane(plane, hit); if (fl) hit.y -= so(); }
+  // la capa suelta no recibe el ratón (deja pasar los clics a la página): se escucha en el documento
+  var tgt = fl ? document : canvas, curEl = fl ? document.documentElement : canvas;
+  function grabAt(e) { pick(e); var h = ray.intersectObjects(scene.children, true)[0]; return h && h.object.userData.item; }
+  tgt.addEventListener('pointerdown', function (e) {
+    var it = grabAt(e); if (!it) return;
+    onPlane();
     drag = { it: it, off: it.pos.clone().sub(hit), x: e.clientX, y: e.clientY, t: performance.now() };
     it.vel.set(0, 0); active = true;
-    it.moved = true; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing';
-    e.preventDefault();
-  });
-  canvas.addEventListener('pointermove', function (e) {
+    it.moved = true; if (!fl) canvas.setPointerCapture(e.pointerId); curEl.style.cursor = 'grabbing';
+    e.preventDefault(); if (fl) e.stopPropagation();
+  }, fl);
+  // en el móvil, tocar un objeto no hace scroll
+  if (fl) document.addEventListener('touchstart', function (e) { if (grabAt(e.touches[0])) e.preventDefault(); }, { passive: false });
+  tgt.addEventListener('pointermove', function (e) {
     if (!drag) {
-      pick(e); canvas.style.cursor = ray.intersectObjects(scene.children, true).length ? 'grab' : '';
+      if (fl && e.pointerType !== 'mouse') return;
+      curEl.style.cursor = grabAt(e) ? 'grab' : '';
       return;
     }
-    pick(e); ray.ray.intersectPlane(plane, hit);
+    pick(e); onPlane();
     var now = performance.now(), px = drag.it.pos.x, py = drag.it.pos.y, el = Math.max((now - drag.t) / 1000, 0.008);
     drag.it.pos.copy(hit.add(drag.off)); drag.it.pos.z = 0;
     // velocidad del gesto, suavizada, para lanzarlo al soltar
@@ -690,11 +709,13 @@
       if (performance.now() - drag.t > 90) v.set(0, 0); // se paró antes de soltar: se queda donde está
       else if (v.length() > max) v.setLength(max);
     }
-    drag = null; canvas.style.cursor = '';
+    if (drag && fl) { dragged = true; setTimeout(function () { dragged = false; }, 0); }
+    drag = null; curEl.style.cursor = '';
   }
-  canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
-  // en los huecos sueltos, arrastrar un objeto no cuenta como clic en la tarjeta de proyecto de debajo
-  if (spot) canvas.addEventListener('click', function (e) { e.stopPropagation(); });
+  var dragged = false;
+  tgt.addEventListener('pointerup', release); tgt.addEventListener('pointercancel', release);
+  // soltar un objeto encima de un enlace o una tarjeta no cuenta como clic
+  if (fl) document.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
 
   // inercia y choques: lo que se suelta sigue con la velocidad del gesto y frena; rebota en los bordes y entre objetos.
   // Los choques empiezan con el primer arrastre, para que la composición inicial no se mueva sola.
@@ -706,8 +727,10 @@
       it.pos.x += it.vel.x * dt; it.pos.y += it.vel.y * dt; it.vel.multiplyScalar(fr);
       it.vy += it.vel.x * dt * 0.02; it.vx -= it.vel.y * dt * 0.02; // gira un poco al deslizar
       var mx = visW / 2 - it.r * 0.6, my = visH / 2 - it.r * 0.6;
+      // la capa suelta rebota en los bordes de la página entera, no de la pantalla
+      var top = fl ? -it.r * 0.6 : my, bot = fl ? -document.documentElement.scrollHeight * visH / H + it.r * 0.6 : -my;
       if (it.pos.x > mx || it.pos.x < -mx) { it.pos.x = Math.max(-mx, Math.min(mx, it.pos.x)); it.vel.x *= -0.6; }
-      if (it.pos.y > my || it.pos.y < -my) { it.pos.y = Math.max(-my, Math.min(my, it.pos.y)); it.vel.y *= -0.6; }
+      if (it.pos.y > top || it.pos.y < bot) { it.pos.y = Math.max(bot, Math.min(top, it.pos.y)); it.vel.y *= -0.6; }
     });
     if (!active) return;
     var n = new T.Vector2();
@@ -727,22 +750,28 @@
   }
 
   var visible = true;
-  new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
+  if (!fl) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
   var clock = new T.Clock(), t = 0;
   function frame() {
     requestAnimationFrame(frame);
+    if (fl) { // los que no se han tocado siguen a su hueco (la página puede moverse al cargar); solo se pinta si alguno se ve
+      var off = so();
+      visible = false;
+      items.forEach(function (it) { if (!it.moved) home(it); if (Math.abs(it.pos.y + off) < visH / 2 + it.r * 2) visible = true; });
+      if (!visible && !drag) { renderer.clear(); return; }
+    }
     if (!visible) return;
     var dt = Math.min(clock.getDelta(), 0.05); if (MOTION) t += dt;
     physics(dt);
-    // el hero sube con el scroll; los huecos sueltos se quedan en su sitio
-    var lift = spot ? 0 : Math.min(scrollY / H, 1.2);
+    // el hero sube con el scroll; la capa suelta va con la página
+    var lift = fl ? 0 : Math.min(scrollY / H, 1.2), pageY = fl ? so() : 0;
     items.forEach(function (it, i) {
       var o = it.o;
       o.rotation.y += it.vy; o.rotation.x += it.vx; it.vy *= 0.94; it.vx *= 0.94;
       // el portátil no gira solo para que la pantalla se lea; se puede girar arrastrándolo
       if (MOTION && it.n !== 'laptop') o.rotation.y += dt * (it.n === 'ball' ? 0.5 : 0.12);
       var bob = MOTION ? Math.sin(t * 0.9 + it.ph) * visH * 0.008 : 0;
-      it.h.position.set(it.pos.x, it.pos.y + bob + lift * visH * (0.45 + i * 0.1), MOTION ? Math.sin(t * 0.8 + it.ph) * 0.4 : 0);
+      it.h.position.set(it.pos.x, it.pos.y + pageY + bob + lift * visH * (0.45 + i * 0.1), MOTION ? Math.sin(t * 0.8 + it.ph) * 0.4 : 0);
     });
     items.forEach(function (it) {
       var u = it.o.userData;
@@ -757,5 +786,6 @@
   frame();
   requestAnimationFrame(function () { requestAnimationFrame(function () { canvas.style.opacity = '1'; }); });
   if (!idx) window.SITE_OBJECTS = { items: items, renderer: renderer, camera: camera, canvas: canvas };
+  if (fl) window.FLOAT_OBJECTS = { items: items };
   }
 })();

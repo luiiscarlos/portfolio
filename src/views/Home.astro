@@ -116,9 +116,8 @@ body{font:16px/1.5 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
 .win.tall img{aspect-ratio:9/16;object-fit:cover;object-position:top}
 .win .ph-scr{aspect-ratio:4/3}
 .hb .objs{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
-/* objetos sueltos por el camino, en zigzag (izquierda, derecha...) y por encima del contenido */
-.spot{position:absolute;width:min(34vw,500px);height:34vh;z-index:6}
-.spot .objs{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+/* huecos de partida de los objetos sueltos, en zigzag; los objetos van en una capa fija por encima (objects.js) */
+.spot{position:absolute;width:min(34vw,500px);height:34vh;pointer-events:none}
 .spot-d{left:calc(var(--gut) + 4vw);bottom:-27vh;height:24vh}
 .spot-b{right:var(--gut);top:calc(var(--sec) - 10vh);height:40vh}
 .spot-p{left:0;top:calc(100% - 4vh)}

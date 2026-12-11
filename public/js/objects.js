@@ -408,12 +408,12 @@
     function torso(t, dy, x, y, z) { return dy < -0.35 ? C.top : skin(t, dy, x, y, z); }
     var body = limb(B, spine, R, torso, 260);
     limb(B, [[2.55, 1.05, 0], [2.95, 0.94, 0], [3.35, 0.86, 0]], ramp([[0, 0.17], [1, 0.07]]), function (t, dy) { return dy < 0 ? C.top : C.mid; }, 30); // mandíbula
-    // patas con garras
-    [[[0.85, 0.42], [0.92, -0.05], [0.95, -0.5], [1.12, -0.64]], [[-1.15, 0.38], [-1.25, -0.08], [-1.2, -0.5], [-1.02, -0.64]]].forEach(function (L) {
+    // patas cortas con garras pequeñas
+    [[[0.85, 0.42], [0.9, 0.08], [0.93, -0.26], [1.02, -0.36]], [[-1.15, 0.38], [-1.22, 0.04], [-1.18, -0.27], [-1.08, -0.36]]].forEach(function (L) {
       [1, -1].forEach(function (sd) {
         var pts = L.map(function (p, i) { return [p[0], p[1], sd * 0.38]; }), f = pts[pts.length - 1];
         limb(B, pts, ramp([[0, 0.24], [0.4, 0.14], [0.85, 0.1], [1, 0.09]]), skin, 50);
-        [-1, 0, 1].forEach(function (k) { for (var i = 0; i < 3; i++) B.add(Math.round((f[0] + 0.12) / s) + i, Math.round((f[1] - 0.08) / s) - (i > 1 ? 1 : 0), Math.round(f[2] / s) + k * 1, C.claw); });
+        [-1, 0, 1].forEach(function (k) { for (var i = 0; i < 2; i++) B.add(Math.round((f[0] + 0.04) / s) + i, Math.round((f[1] - 0.06) / s), Math.round(f[2] / s) + k * 1, C.claw); });
       });
     });
     // púas del lomo: columnas de cubos sobre la línea de la espalda, más altas en el tronco

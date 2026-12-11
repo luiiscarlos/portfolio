@@ -24,6 +24,8 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 
 ## Hechas
 
+- [x] **Hosting: de Netlify a Cloudflare Workers** (2026-12-11). wrangler.jsonc sirve dist/ como web estática; cabeceras en public/_headers y Node 22 en .node-version; netlify.toml borrado. En Cloudflare: build `npm run build`, deploy `npx wrangler deploy`. Fusionado develop en main con tag v1.0.0.
+
 - [x] **Páginas de privacidad y aviso legal** (2026-12-11), por el formulario de contacto. En ES y EN (/es/privacidad/, /es/aviso-legal/, /en/privacy/, /en/legal-notice/), enlazadas en el pie de todas las páginas y con una nota bajo el formulario. Textos en src/i18n/site.mjs. Sin NIF ni domicilio completo: no los tenemos.
 
 - [x] **Retoques de los objetos 3D de la portada** (2026-12-11; parte llegó desde la sesión de Jorge Hache Film). Dragón: ojos en su sitio y morado oscuro, bloques más grandes. Portátil: teclas en relieve con distribución real, touchpad apenas más oscuro que la carcasa, marco fino e iniciales «LC» en la tapa. Coche: cubierta del motor lisa desde los pontones hasta la toma de aire, ruedas y llantas más oscuras, parabrisas pequeño y cabina más amplia. Mando rehecho con forma de mando moderno (cuerpo de una pieza, empuñaduras largas, panel táctil).

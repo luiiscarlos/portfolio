@@ -1,0 +1,8 @@
+# Astro genera hashes en los nombres de fichero de los assets, así que son
+# inmutables y se pueden cachear indefinidamente.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

@@ -1,6 +1,5 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
-import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 // Los alias de rutas (@, @components) se declaran en `paths` de tsconfig.json.
@@ -18,7 +17,6 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    sitemap({ filter: (page) => page !== "https://luisworks.dev/" }),
   ],
   vite: {
     plugins: [tailwindcss()],

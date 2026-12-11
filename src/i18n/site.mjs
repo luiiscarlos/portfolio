@@ -90,8 +90,8 @@ const PROJECTS = [
     id: "portfolio",
     n: "Portfolio",
     shape: "landscape",
-    stack: ["Astro", "React", "GSAP", "Tailwind", "TypeScript"],
-    links: ["https://luisworks.dev", "https://github.com/luiiscarlos/luiiscarlos-portfolio"],
+    stack: ["Astro", "Three.js", "GSAP", "Lenis", "Cloudflare Workers"],
+    links: ["https://luisworks.dev", "https://github.com/luiiscarlos/portfolio"],
     gallery: [
       "/img/portfolio-inicio.webp",
       "/img/portfolio-sobre-mi.webp",
@@ -205,16 +205,17 @@ const TEXT = {
         gallery: [],
       },
       portfolio: {
-        kind: "Frontend",
-        role: "La versión anterior de esta web",
-        status: "En GitHub",
+        kind: "Web personal",
+        role: "Diseño y desarrollo",
+        status: "En producción",
         intro:
-          "Hecho con Astro, React y TypeScript. Soy sobre todo backend; aquí tocó pelearse con el frontend.",
+          "Mi web personal, diseñada y programada por mí: Astro, objetos 3D con Three.js que se pueden arrastrar, animaciones con GSAP y un Cloudflare Worker para el formulario de contacto.",
         body: [
-          "Este sitio es un build estático de Astro con islas de React: solo envía JavaScript lo que de verdad lo necesita. El hero hidrata al cargar, todo lo que queda bajo el fold hidrata al entrar en pantalla, y la sección de formación no envía ni un byte de JavaScript.",
-          "Es bilingüe sin librería de i18n en tiempo de ejecución. El inglés vive en / y el español en /es/, los dos construidos en compilación desde el mismo árbol de componentes, así que las dos versiones no pueden divergir y Google indexa ambas. Los hechos neutros al idioma viven en ficheros de datos, la prosa en un diccionario tipado, y un desajuste entre idiomas rompe el chequeo de tipos en vez de romper en el navegador.",
-          "El sistema de diseño es un puñado de tokens semánticos de color declarados una sola vez en CSS. El modo claro y el oscuro son los mismos componentes leyendo variables distintas, aplicadas antes del primer pintado para que no haya destello del tema equivocado.",
-          "Las animaciones son GSAP, siempre con el scope del componente que las crea y siempre revertidas al desmontar, y todas pasan por una comprobación de movimiento reducido.",
+          "Es un build estático de Astro. Cada página es una vista con su propio CSS y JavaScript sin framework, así que solo carga lo que usa.",
+          "Los objetos de la portada (el coche, el balón, el dragón, el portátil, el mando…) están modelados en código con Three.js, sin archivos de modelos. Se pueden coger y lanzar: tienen inercia y chocan entre ellos y con los bordes. En las demás páginas van en una capa por encima de todo y se pueden llevar a cualquier parte.",
+          "Está en español y en inglés, en /es/ y /en/, y las dos versiones salen del mismo diccionario. Si a un idioma le falta un texto, la build falla.",
+          "El scroll suave es Lenis y las animaciones son GSAP, y respetan la preferencia de movimiento reducido. En el móvil, la cabecera se convierte en un menú a pantalla completa.",
+          "Todo se sirve desde un Cloudflare Worker, que también recibe el formulario de contacto: lo valida, comprueba Turnstile y manda los correos con Resend.",
         ],
         links: ["luisworks.dev", "Código en GitHub"],
         gallery: [
@@ -627,16 +628,17 @@ const TEXT = {
         gallery: [],
       },
       portfolio: {
-        kind: "Frontend",
-        role: "The previous version of this site",
-        status: "On GitHub",
+        kind: "Personal website",
+        role: "Design and development",
+        status: "Live",
         intro:
-          "Built with Astro, React and TypeScript. I’m mostly a backend developer; here I had to wrestle with the frontend.",
+          "My personal website, designed and built by me: Astro, draggable 3D objects with Three.js, GSAP animations and a Cloudflare Worker for the contact form.",
         body: [
-          "This site is a static Astro build with React islands: only what really needs JavaScript ships it. The hero hydrates on load, everything below the fold hydrates when it comes into view, and the education section ships no JavaScript at all.",
-          "It is bilingual with no runtime i18n library. English lives at / and Spanish at /es/, both built at compile time from the same component tree, so the two versions can’t drift apart and Google indexes both. Language-neutral facts live in data files and prose in a typed dictionary, so a mismatch between languages breaks the type check instead of breaking in the browser.",
-          "The design system is a handful of semantic colour tokens declared once in CSS. Light and dark mode are the same components reading different variables, applied before the first paint so there is no flash of the wrong theme.",
-          "The animations are GSAP, always scoped to the component that creates them and always reverted on unmount, and all of them go through a reduced-motion check.",
+          "It is a static Astro build. Each page is a view with its own CSS and framework-free JavaScript, so it only loads what it uses.",
+          "The objects on the home page (the car, the ball, the dragon, the laptop, the controller…) are modelled in code with Three.js, with no model files. You can grab and throw them: they have inertia and bounce off each other and the edges. On the other pages they sit in a layer above everything and can be moved anywhere.",
+          "It is in Spanish and English, at /es/ and /en/, and both versions come from the same dictionary. If a language is missing a text, the build fails.",
+          "Smooth scrolling is Lenis and the animations are GSAP, and they respect the reduced-motion setting. On phones, the header becomes a full-screen menu.",
+          "Everything is served from a Cloudflare Worker, which also handles the contact form: it validates it, checks Turnstile and sends the emails with Resend.",
         ],
         links: ["luisworks.dev", "Code on GitHub"],
         gallery: [

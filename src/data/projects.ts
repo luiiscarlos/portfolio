@@ -69,8 +69,8 @@ export const projects: ProjectEntry[] = [
   {
     id: "portfolio",
     type: "frontend",
-    tech: ["Astro", "React", "GSAP", "Tailwind", "TypeScript"],
-    github: "https://github.com/luiiscarlos/luiiscarlos-portfolio",
+    tech: ["Astro", "Three.js", "GSAP", "Lenis", "Cloudflare Workers"],
+    github: "https://github.com/luiiscarlos/portfolio",
     demo: "https://luisworks.dev",
     gallery: [
       "/img/portfolio-inicio.webp",

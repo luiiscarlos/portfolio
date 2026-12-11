@@ -17,6 +17,7 @@ const D = site(lang),
     <meta name="description" content={U.description} />
     <I18n lang={lang} page="proyecto" />
     <script is:inline src="/js/loader.js"></script>
+    <script is:inline src="/js/menu.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link
       rel="preconnect"
       href="https://fonts.gstatic.com"
@@ -2197,7 +2198,24 @@ const D = site(lang),
           width: auto;
         }
       }
+      /* móvil: la cabecera del proyecto va de arriba abajo; pegada al final, el nombre pisaba «Volver» y el tipo */
+      @media (max-width: 699px) {
+        .dn-hero {
+          min-height: 0;
+          justify-content: flex-start;
+          padding-top: 84px;
+        }
+        .dn-top {
+          position: static;
+          margin-bottom: 6vh;
+        }
+        .dc-back {
+          display: inline-block;
+          padding: 12px 0;
+        }
+      }
     </style>
+    <link rel="stylesheet" href="/css/menu.css" />
   </head>
   <body>
     <main id="top"></main>

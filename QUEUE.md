@@ -25,6 +25,10 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha
 
 ## Hechas
 
+- [x] **Web en móvil** (2026-12-11), en la rama `feat/responsive`. Primero revisar la web en móvil y decir qué falla, sin tocar nada; luego arreglarlo. 2026-12-11: arreglados en móvil (≤699 px) la cabecera (fondo en vez de mezcla, solo el limón como enlace a inicio, idioma también en la portada, enlaces de 44 px), los textos que se pisaban (esquinas del inicio, título del proyecto, «Volver arriba» sobre el correo), los objetos del inicio más grandes y más abajo, el perfume fuera del texto, el dragón y el balón de Contacto fuera del formulario, y menos hueco entre secciones y en el pie. Después, también en móvil: menú en un botón (nombre y limón a la izquierda, icono a la derecha, navegación a pantalla completa; public/js/menu.js), la foto antes que el texto en la portada, y en el pie de la portada el correo, volver arriba y los enlaces arriba. En tablet (hasta 860 px) la foto de la portada va antes que el texto y centrada. Fusionado en develop y en main con tag v1.3.0.
+
+- [x] **Objetos 3D por toda la página en Bio, Trabajo y Contacto** (2026-12-11), como en la portada. objects.js pone los objetos de esos contenedores en la capa fija de encima (z-index 40) en lugar de en una escena dentro del contenedor, así que pasan por encima del contenido y se arrastran por toda la página. Commit en develop, sin subir.
+
 - [x] **Icono y logo nuevos** (2026-12-11). Limón en diagonal con hoja verde (propuestas en https://claude.ai/artifact/VwqF8d4G2Grn6tjFfE7EKF). Es el favicon (public/favicon.svg, enlazado desde todas las vistas con ?v=3) y va junto al nombre en la cabecera, como imagen fija fuera de .hd para que el mix-blend-mode no le cambie los colores. Publicado en main con tag v1.2.0.
 
 - [x] **sitemap.xml y robots.txt** (2026-12-11). /sitemap.xml sale de src/pages/sitemap.xml.js con todas las páginas de /es/ y /en/ (sustituye a @astrojs/sitemap y su sitemap-index.xml); public/robots.txt lo enlaza. Publicado en main con tag v1.0.1.

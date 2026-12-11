@@ -349,3 +349,25 @@ img {
     transition: none !important;
   }
 }
+
+/* móvil: cabecera con fondo (sin mezcla) para que el texto que pasa por debajo no se lea a través */
+@media (max-width: 699px) {
+  .hd {
+    mix-blend-mode: normal;
+    background: linear-gradient(#000 62%, rgba(0, 0, 0, 0));
+    padding: 4px var(--gut) 16px;
+  }
+  .hd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .mk {
+    top: 14px;
+  }
+  .legal2 a,
+  .ft2 nav a {
+    display: inline-block;
+    padding: 12px 0;
+  }
+}

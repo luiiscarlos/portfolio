@@ -1,0 +1,190 @@
+/* Menú del móvil (menu.js lo abre y lo cierra). Va al final del <head> para ganar a los estilos de cada página.
+   En pantalla ancha no existe: la cabecera enseña los enlaces como siempre. */
+.mn-btn,
+.mn-x {
+  display: none;
+}
+
+@media (max-width: 699px) {
+  /* el nombre con el limón a la izquierda y el botón a la derecha */
+  .mn-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+  }
+  .mn-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    overflow: visible;
+  }
+  .mn-btn path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .hd.open .mn-btn .l1 {
+    transform: translateY(3px) rotate(45deg);
+  }
+  .hd.open .mn-btn .l2 {
+    transform: translateY(-3px) rotate(-45deg);
+  }
+
+  /* la navegación ocupa toda la pantalla: las páginas en grande en el centro, el contacto abajo.
+     El brillo de abajo a la derecha es el mismo gris de luz de estudio que el pie */
+  .hd nav {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 96px var(--gut, 16px) 28px;
+    background:
+      radial-gradient(90% 45% at 100% 100%, rgba(255, 255, 255, 0.13), transparent 70%),
+      radial-gradient(60% 30% at 0% 30%, rgba(255, 255, 255, 0.05), transparent 70%), #000;
+    font-size: clamp(48px, 15vw, 72px);
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    text-transform: none;
+    color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s ease,
+      visibility 0s 0.35s;
+  }
+  .hd.open nav {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s ease;
+  }
+  .hd nav > a:first-child {
+    margin-top: auto;
+  }
+  .hd nav > a {
+    min-height: 0;
+    padding: 2px 0;
+    line-height: 1.02;
+    text-decoration: none;
+  }
+  /* la página en la que estás, y la que tocas, en cursiva serif, como «Carlos» en el nombre */
+  .hd nav > a[aria-current="page"],
+  .hd nav > a:not(.lang):hover,
+  .hd nav > a:not(.lang):focus-visible {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 1.08em;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .hd nav .lang {
+    display: inline-flex;
+    margin-top: 20px;
+    padding: 12px 0;
+    border: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* abajo: el correo, los enlaces y Murcia con la hora */
+  .mn-x {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+  .mn-x .mn-mail {
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    text-transform: none;
+  }
+  .mn-x p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 22px;
+    margin: 0;
+  }
+  .mn-x a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #fff;
+    text-decoration: none;
+  }
+  .mn-x a:hover,
+  .mn-x a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .mn-x .mn-meta {
+    justify-content: space-between;
+    color: rgba(255, 255, 255, 0.6);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* al abrir, cada línea sale del desenfoque una detrás de otra */
+  .hd nav > * {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px);
+    transition:
+      opacity 0.5s ease,
+      filter 0.5s ease,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .hd.open nav > * {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  .hd.open nav > :nth-child(2) {
+    transition-delay: 0.06s;
+  }
+  .hd.open nav > :nth-child(3) {
+    transition-delay: 0.12s;
+  }
+  .hd.open nav > :nth-child(4) {
+    transition-delay: 0.2s;
+  }
+  .hd.open nav > :nth-child(5) {
+    transition-delay: 0.26s;
+  }
+
+  .mn-open,
+  .mn-open body {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 699px) and (prefers-reduced-motion: reduce) {
+  .hd nav,
+  .hd nav > *,
+  .mn-btn path {
+    transition: none;
+    filter: none;
+    transform: none;
+  }
+}

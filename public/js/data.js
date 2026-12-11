@@ -44,7 +44,11 @@ window.SUB = (function () {
     hd.innerHTML =
       '<a class="brand" href="' +
       D.paths.home +
-      '">Luis Carlos</a><nav aria-label="' +
+      '">Luis Carlos</a>' +
+      '<button class="mn-btn" type="button" aria-expanded="false" aria-controls="mn" aria-label="' +
+      U.menu +
+      '"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 9h16"/><path class="l2" d="M4 15h16"/></svg></button>' +
+      '<nav id="mn" aria-label="' +
       U.pagesAria +
       '">' +
       nav
@@ -61,6 +65,20 @@ window.SUB = (function () {
         })
         .join("") +
       langLink() +
+      // abajo del menú del móvil: el correo, los enlaces y Murcia con la hora (menu.css lo oculta en pantalla ancha)
+      '<div class="mn-x"><a class="mn-mail" href="mailto:' +
+      D.email +
+      '">' +
+      D.email +
+      '</a><p><a href="' +
+      D.github +
+      '" target="_blank" rel="noopener">GitHub</a><a href="' +
+      D.linkedin +
+      '" target="_blank" rel="noopener">LinkedIn</a><a href="/cv-luis-carlos.pdf" download="Luis-Carlos-Caicedo-CV.pdf">' +
+      U.cv +
+      '</a></p><p class="mn-meta"><span>' +
+      U.place +
+      '</span><span class="mn-time"></span></p></div>' +
       "</nav>";
     document.body.prepend(hd);
     // fuera de .hd para que su mix-blend-mode no le cambie los colores al limón

@@ -423,7 +423,7 @@
     var base = new T.Mesh(new T.BoxGeometry(3.2, 0.12, 2.2), shell); g.add(base);
     // teclado con teclas en relieve y la distribución de un portátil: fila de funciones, tabulador, mayúsculas, espacio y flechas
     var ROWS = [[0.55, [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]], [1, [1,1,1,1,1,1,1,1,1,1,1,1,1,2]], [1, [1.5,1,1,1,1,1,1,1,1,1,1,1,1,1.5]],
-      [1, [1.75,1,1,1,1,1,1,1,1,1,1,1,2.25]], [1, [2.25,1,1,1,1,1,1,1,1,1,1,2.75]], [1, [1,1,1,1.25,5.5,1.25,1,1,1]]];
+      [1, [1.75,1,1,1,1,1,1,1,1,1,1,1,2.25]], [1, [2.25,1,1,1,1,1,1,1,1,1,1,2.75]], [1, [1,1,1,1.25,5.5,1.25,1,1,1,1]]]; // cada fila suma 15 unidades
     var U = 2.8 / 15, gap = 0.028, rowD = 0.172, kz = -0.92, list = [];
     ROWS.forEach(function (row) {
       var d = rowD * row[0], kx = -1.4;
@@ -433,7 +433,7 @@
     var keyIm = new T.InstancedMesh(new T.BoxGeometry(1, 0.03, 1), new T.MeshStandardMaterial({ color: 0x101013, roughness: 0.55 }), list.length), ko = new T.Object3D();
     list.forEach(function (k, i) { ko.position.set(k[0], 0.075, k[1]); ko.scale.set(k[2], 1, k[3]); ko.updateMatrix(); keyIm.setMatrixAt(i, ko.matrix); });
     g.add(keyIm);
-    var well = new T.Mesh(new T.PlaneGeometry(2.86, 1.2), new T.MeshStandardMaterial({ color: 0x1c1c20, roughness: 0.7 })); well.rotation.x = -Math.PI / 2; well.position.set(0, 0.061, -0.33); g.add(well); // hueco del teclado
+    var well = new T.Mesh(new T.PlaneGeometry(2.86, kz + 0.96), new T.MeshStandardMaterial({ color: 0x1c1c20, roughness: 0.7 })); well.rotation.x = -Math.PI / 2; well.position.set(0, 0.061, (kz - 0.96) / 2); g.add(well); // hueco del teclado, justo del tamaño de las teclas
     var pad = new T.Mesh(new T.PlaneGeometry(1.25, 0.68), new T.MeshPhysicalMaterial({ color: 0x252529, metalness: 0.7, roughness: 0.3, clearcoat: 0.4 })); pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.062, 0.66); g.add(pad); // apenas más oscuro que la carcasa
     // tapa con la pantalla, abierta unos 105 grados
     var hinge = new T.Group(); hinge.position.set(0, 0.06, -1.1); hinge.rotation.x = -0.28; g.add(hinge);

@@ -159,7 +159,7 @@ const TEXT = {
       },
       nido: {
         kind: "Cliente de correo",
-        role: "Fork y rediseño",
+        role: "Fork, rediseño y funciones nuevas",
         status: "v0.3.0",
         intro:
           "Mi cliente de correo para Windows, un fork de Mailspring 1.26.2 rediseñado para que la pantalla muestre solo lo necesario y todo lo demás viva en Ajustes.",
@@ -604,7 +604,7 @@ const TEXT = {
       },
       nido: {
         kind: "Email client",
-        role: "Fork and redesign",
+        role: "Fork, redesign and new features",
         status: "v0.3.0",
         intro:
           "My email client for Windows, a fork of Mailspring 1.26.2 redesigned so the screen shows only what is needed and everything else lives in Settings.",

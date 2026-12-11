@@ -280,8 +280,14 @@
     var ZL = 0.5, slope = (H(ZL + 0.01) - H(ZL - 0.01)) / 0.02;
     var lc = new T.Mesh(new T.PlaneGeometry(0.34, 0.17), new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 }));
     lc.position.set(0, H(ZL) + 0.006, ZL); lc.rotation.x = -Math.PI / 2 - Math.atan(slope); g.add(lc);
-    g.position.y = -0.22;
-    var w = new T.Group(); w.add(g); w.rotation.set(0.5, 0.6, 0); w.userData.size = 2.4; return w;
+    // patines (gliders) de teflón bajo la base: uno ancho delante y otro detrás, asomando un poco
+    var skate = new T.MeshStandardMaterial({ color: 0x1c1c1c, roughness: 0.25 });
+    [[-0.66, 0.3, 0.12], [0.62, 0.32, 0.14]].forEach(function (f) {
+      var pad = new T.Mesh(new T.CylinderGeometry(1, 1, 0.025, 32), skate); pad.scale.set(f[1], 1, f[2]); pad.position.set(0, -0.012, f[0]); g.add(pad);
+    });
+    g.scale.z = 0.84; // un poco más corto de delante a atrás
+    g.position.y = -0.2;
+    var w = new T.Group(); w.add(g); w.rotation.set(0.5, 0.6, 0); w.userData.size = 2.2; return w;
   }
 
   function ball() {

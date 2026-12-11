@@ -111,10 +111,24 @@ window.SUB = (function () {
         "</h3>" +
         D.projects
           .map(function (p) {
-            return a(D.paths.proyecto + "?p=" + p.id, esc(p.n));
+            var n = p.nIt
+              ? esc(p.n.slice(0, -p.nIt.length)) + '<span class="it">' + esc(p.nIt) + "</span>"
+              : esc(p.n);
+            return a(D.paths.proyecto + "?p=" + p.id, n);
           })
           .join("") +
-        "</nav></div>"
+        '</nav><nav aria-label="' +
+        M.links +
+        '"><h3>' +
+        M.links +
+        "</h3>" +
+        '<a href="' +
+        D.github +
+        '" target="_blank" rel="noopener">GitHub</a><a href="' +
+        D.linkedin +
+        '" target="_blank" rel="noopener">LinkedIn</a><a href="/cv-luis-carlos.pdf" download="Luis-Carlos-Caicedo-CV.pdf">' +
+        U.cv +
+        "</a></nav></div>"
       );
     }
     var ft = document.createElement("footer");
@@ -126,17 +140,9 @@ window.SUB = (function () {
       D.email +
       '">' +
       D.email +
-      '</a><nav aria-label="' +
-      U.linksAria +
-      '"><a href="' +
-      D.github +
-      '" target="_blank" rel="noopener">GitHub</a><a href="' +
-      D.linkedin +
-      '" target="_blank" rel="noopener">LinkedIn</a><a href="/cv-luis-carlos.pdf" download="Luis-Carlos-Caicedo-CV.pdf">' +
-      U.cv +
-      "</a></nav>" +
+      "</a></div>" +
       sitemap() +
-      '</div><a class="up" href="#top"><span class="cube-s" aria-hidden="true"><span class="cube"><i class="f0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><i class="f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><i class="f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><i class="f3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><i class="f4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><i class="f5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></span></span><span class="up-t">' +
+      '<a class="up" href="#top"><span class="cube-s" aria-hidden="true"><span class="cube"><i class="f0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><i class="f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><i class="f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><i class="f3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><i class="f4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i><i class="f5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></span></span><span class="up-t">' +
       U.up +
       '</span></a></div><div class="legal2"><span>© 2026 Luis Carlos Caicedo Giraldo</span><nav aria-label="' +
       U.legal.aria +

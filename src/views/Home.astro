@@ -1767,13 +1767,8 @@ const FEATURED = [byId["hache-film"], byId.nido];
         <div class="ct">
           <h2 class="vh">{H.contact}</h2>
           <a class="mail" href={"mailto:" + D.email} data-shuffle>{D.email}</a>
-          <div class="ct-row">
-            <a href={D.github} target="_blank" rel="noopener" data-shuffle>GitHub</a>
-            <a href={D.linkedin} target="_blank" rel="noopener" data-shuffle>LinkedIn</a>
-            <a href="/cv-luis-carlos.pdf" download="Luis-Carlos-Caicedo-CV.pdf" data-shuffle
-              >{U.cv}</a
-            >
-          </div>
+        </div>
+        <div>
           <div class="sm">
             <nav aria-label={U.sitemap.pages}>
               <h3>{U.sitemap.pages}</h3>
@@ -1787,14 +1782,27 @@ const FEATURED = [byId["hache-film"], byId.nido];
               {
                 D.projects.map((p) => (
                   <a href={D.paths.proyecto + "?p=" + p.id} data-shuffle>
-                    {p.n}
+                    {p.nIt ? (
+                      <Fragment>
+                        {p.n.slice(0, -p.nIt.length)}
+                        <span class="it">{p.nIt}</span>
+                      </Fragment>
+                    ) : (
+                      p.n
+                    )}
                   </a>
                 ))
               }
             </nav>
+            <nav aria-label={U.sitemap.links}>
+              <h3>{U.sitemap.links}</h3>
+              <a href={D.github} target="_blank" rel="noopener" data-shuffle>GitHub</a>
+              <a href={D.linkedin} target="_blank" rel="noopener" data-shuffle>LinkedIn</a>
+              <a href="/cv-luis-carlos.pdf" download="Luis-Carlos-Caicedo-CV.pdf" data-shuffle
+                >{U.cv}</a
+              >
+            </nav>
           </div>
-        </div>
-        <div>
           <p class="big"><span>Luis</span> <span class="it">Carlos</span></p><div class="legal">
             <small>© 2026 Luis Carlos Caicedo Giraldo</small><nav
               class="lg-nav"
@@ -2020,6 +2028,11 @@ const FEATURED = [byId["hache-film"], byId.nido];
             range.selectNodeContents(el);
             var w = range.getBoundingClientRect().width;
             if (w > 0) el.style.fontSize = ((parseFloat(cs.fontSize) * avail) / w) * 0.995 + "px";
+            // el índice del pie empieza justo donde empieza «Carlos»
+            el.closest(".ft").style.setProperty(
+              "--carlos",
+              el.querySelector(".it").offsetLeft + "px"
+            );
           });
         }
         fitBig();

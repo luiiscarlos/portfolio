@@ -354,7 +354,7 @@
     var Zf = 0.49;
     function D(x, y, z) {
       var grip = sstep(-0.25, -1.2, y) * sstep(0.85, 1.55, Math.abs(x));
-      var zz = z * (1 + 0.6 * grip) - 0.32 * grip;
+      var zz = z * (1 + 0.25 * grip) - 0.1 * grip; // empuñaduras poco más gruesas que el cuerpo: tumbado, el mando queda bajo
       if (z > 0) zz += 0.14 * Math.max(0, 1 - (x / 2.5) * (x / 2.5) - ((y - 0.2) / 1.7) * ((y - 0.2) / 1.7)) * (z / Zf);
       return zz;
     }

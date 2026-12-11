@@ -4,8 +4,23 @@
   var d = document;
   var mq = matchMedia("(max-width: 699px)");
 
+  // la hora de Murcia abajo del menú, viva solo mientras está abierto
+  var tick = 0,
+    fmt = new Intl.DateTimeFormat("es-ES", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      timeZone: "Europe/Madrid",
+    });
+  function clock(hd) {
+    var t = hd.querySelector(".mn-time");
+    if (t) t.textContent = fmt.format(new Date());
+  }
+
   function set(hd, open) {
     hd.classList.toggle("open", open);
+    clearInterval(tick);
+    if (open) (clock(hd), (tick = setInterval(clock, 1000, hd)));
     d.documentElement.classList.toggle("mn-open", open);
     hd.querySelector(".mn-btn").setAttribute("aria-expanded", open ? "true" : "false");
     if (open) hd.querySelector("nav a").focus({ preventScroll: true });

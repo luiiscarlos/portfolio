@@ -118,8 +118,10 @@ const TEXT = {
       nav: { trabajo: 'Trabajo', trayectoria: 'Bio', contacto: 'Contacto' },
       pagesAria: 'Páginas', sectionsAria: 'Secciones', linksAria: 'Enlaces', langAria: 'Idioma', other: 'English',
       cv: 'Currículum', up: 'Volver arriba', place: 'Murcia, España', loading: 'Cargando la página', and: ' y ',
-      things: 'Cosas que me gustan', objects: { car: 'un Fórmula 1', dragon: 'un dragón verde de bloques', ball: 'un balón de fútbol', clapper: 'una claqueta de cine' },
-      clapper: ['PELIS Y SERIES', 'ESCENA', 'TOMA', 'FAVORITAS', 'POR VER'],
+      things: 'Cosas que me gustan', objects: { car: 'un Fórmula 1 clásico', dragon: 'un dragón verde', ball: 'un balón de fútbol', clapper: 'una claqueta de cine' },
+      // claqueta: título y cuatro casillas [etiqueta, valor]; {n} es el número de proyectos
+      clapper: { title: 'LUIS CARLOS', cells: [['PROGRAMANDO DESDE', '2021'], ['PROYECTOS', '{n}'], ['PROYECTO FINAL DAM', '10/10'], ['RODADO EN', 'MURCIA']] },
+      corner: 'Disponible para proyectos freelance',
       home: {
         start: 'Inicio', about: 'Sobre mí', lead: 'Desarrollador de software: <span class="it">backend, apps</span> y webs.', dev: 'Desarrollador', years: '2021 a 2026',
         edition: 'Portfolio, edición 2026', time: 'Hora en España', from: 'Backend, apps y webs desde Murcia', tip: 'Mueve el ratón por las partículas',
@@ -219,8 +221,9 @@ const TEXT = {
       nav: { trabajo: 'Work', trayectoria: 'Bio', contacto: 'Contact' },
       pagesAria: 'Pages', sectionsAria: 'Sections', linksAria: 'Links', langAria: 'Language', other: 'Español',
       cv: 'CV', up: 'Back to top', place: 'Murcia, Spain', loading: 'Loading the page', and: ' and ',
-      things: 'Things I like', objects: { car: 'a Formula 1 car', dragon: 'a green block dragon', ball: 'a football', clapper: 'a film clapperboard' },
-      clapper: ['FILMS & SHOWS', 'SCENE', 'TAKE', 'FAVOURITES', 'TO WATCH'],
+      things: 'Things I like', objects: { car: 'a classic Formula 1 car', dragon: 'a green dragon', ball: 'a football', clapper: 'a film clapperboard' },
+      clapper: { title: 'LUIS CARLOS', cells: [['CODING SINCE', '2021'], ['PROJECTS', '{n}'], ['DAM FINAL PROJECT', '10/10'], ['SHOT IN', 'MURCIA']] },
+      corner: 'Available for freelance projects',
       home: {
         start: 'Home', about: 'About me', lead: 'Software developer: <span class="it">backend, apps</span> and websites.', dev: 'Developer', years: '2021 to 2026',
         edition: 'Portfolio, 2026 edition', time: 'Time in Spain', from: 'Backend, apps and websites from Murcia', tip: 'Move your mouse through the particles',

@@ -138,7 +138,7 @@
           0.02
         )
         .fromTo(m, { yPercent: 6 }, { yPercent: -6, duration: 1 }, 0)
-        .to([m, t], { opacity: 0.25, filter: "blur(6px)", duration: 0.12 }, 0.88);
+        .to([m, t], { opacity: 0.25, duration: 0.12 }, 0.88); // sin desenfoque: sobre capturas grandes repinta en cada fotograma
     });
     g.from(btn.children, {
       opacity: 0,

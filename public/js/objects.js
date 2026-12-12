@@ -35,7 +35,7 @@
     } else hero.appendChild(canvas);
 
     var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); // a 2× se pintan el doble de píxeles sin que se note en objetos tan pequeños
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
@@ -2074,15 +2074,25 @@
     function so() {
       return ((scrollY + H / 2) * visH) / H;
     }
+    // la caja de cada hueco, en coordenadas de página. Se mide al cargar, al cambiar el tamaño y cuando cambia la
+    // altura de la página, nunca en cada fotograma: medir ahí obliga al navegador a recalcular la página entera
+    function measure() {
+      items.forEach(function (it) {
+        if (!it.anchor) return;
+        var r = it.anchor.getBoundingClientRect();
+        it.rc = { left: r.left, top: r.top + scrollY, width: r.width, height: r.height };
+      });
+    }
     function home(it) {
       // centro del hueco de partida
-      var r = it.anchor.getBoundingClientRect(),
+      if (!it.rc) measure();
+      var r = it.rc,
         nw = it.pre && W < 700; // en el móvil, como hacía la escena del contenedor
       var m = nw && it.m,
         fx = m ? m[0] : it.fx * (nw ? 0.8 : 1),
         fy = m ? m[1] : it.fy * (nw ? 0.7 : 1) + (nw ? 0.08 : 0);
       var cx = r.left + r.width * (0.5 + fx),
-        cy = r.top + scrollY + r.height * (0.5 - fy);
+        cy = r.top + r.height * (0.5 - fy);
       it.pos.set(((cx - W / 2) / W) * visW, (-cy * visH) / H, 0);
     }
     function layout() {
@@ -2119,9 +2129,15 @@
         it.pos = it.h.position.clone();
       });
     }
+    if (fl) {
+      measure();
+      new ResizeObserver(measure).observe(document.body);
+    }
     layout();
     if (fl) addEventListener("resize", layout);
     else new ResizeObserver(layout).observe(hero);
+    // los materiales se preparan ahora, con la página quieta, y no la primera vez que cada objeto entra en pantalla
+    renderer.compile(scene, camera);
 
     // arrastrar: el objeto sigue al puntero y gira con la velocidad del gesto
     var ray = new T.Raycaster(),

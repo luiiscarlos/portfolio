@@ -1378,7 +1378,6 @@ const FEATURED = [byId["hache-film"], byId.nido];
         place-items: center;
         border: 1px solid rgba(255, 255, 255, 0.55);
         background: rgba(0, 0, 0, 0.35);
-        backdrop-filter: blur(2px);
       }
       .cube svg {
         width: 20px;
@@ -2402,10 +2401,10 @@ const FEATURED = [byId["hache-film"], byId.nido];
         if (!M) return;
         g.fromTo(
           words,
-          { opacity: 0.12, filter: "blur(10px)" },
+          // solo opacidad: un filtro animado en cada palabra repinta la frase entera en cada fotograma
+          { opacity: 0.12 },
           {
             opacity: 1,
-            filter: "blur(0px)",
             stagger: 0.1,
             ease: "none",
             scrollTrigger: { trigger: st, start: "top 80%", end: "bottom 45%", scrub: true },

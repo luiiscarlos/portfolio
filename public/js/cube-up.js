@@ -23,6 +23,8 @@ window.cubeUp = function (btn) {
   cube.style.animation = 'none';
   g.set(cube, { rotationX: -22 });
   var spin = g.to(cube, { rotationY: '+=360', duration: 9, ease: 'none', repeat: -1 });
+  // solo gira con el botón a la vista: fuera de pantalla no gasta fotogramas
+  new IntersectionObserver(function (e) { spin.paused(!e[0].isIntersecting); }).observe(box);
   function speed(n) { g.to(spin, { timeScale: n, duration: 0.6, ease: 'power2.out' }); }
   var label = btn.querySelector('.up-t');
   btn.addEventListener('pointerenter', function () { speed(5); if (label) window.shuffleText(label); });
